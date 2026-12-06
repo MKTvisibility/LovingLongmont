@@ -113,11 +113,30 @@ function directoryImage(item, group, visual) {
   return '<img class="ll-listing-image'+(src!==fallback&&asLogo?' ll-listing-logo':'')+'" src="'+escape(src)+'" data-fallback="'+escape(fallback)+'" alt="" loading="lazy" decoding="async" width="240" height="150">';
 }
 
+export function directoryTileMarkup(item, visual = {}, category = categoryFor(item)) {
+  if (!validRoute(item.route)) return '';
+  return '<a class="ll-directory-tile" href="'+escape(item.route)+'">'
+    +directoryImage(item,{id:category},visual)+'<span>'+escape(item.name)+'</span></a>';
+}
+
+export function installDirectoryImageFallback(root) {
+  root.addEventListener('error',event=>{
+    const img = event.target;
+    if (img?.tagName!=='IMG' || !img.dataset.fallback) return;
+    const fallback = img.dataset.fallback;
+    delete img.dataset.fallback;
+    if (img.getAttribute('src')!==fallback) {
+      img.classList.remove('ll-listing-logo');
+      img.src = fallback;
+    }
+  },true);
+}
+
 export function directoryMarkup(groups, visual = {}) {
   return '<nav class="ll-directory-jump" aria-label="Jump to a business category"><ul>'+
     groups.map(g=>'<li><a href="#'+g.id+'">'+escape(g.title)+'</a></li>').join('')+
     '</ul></nav>'+groups.map(g=>'<section id="'+g.id+'" class="ll-name-category" aria-labelledby="'+g.id+'-title"><h2 id="'+g.id+'-title">'+escape(g.title)+'</h2><ul>'+
-      g.items.map(item=>'<li'+(item.route==='mkt-visibility.html'?' id="mkt-visibility"':'')+'><a href="'+escape(item.route)+'">'+directoryImage(item,g,visual)+'<span>'+escape(item.name)+'</span></a></li>').join('')+
+      g.items.map(item=>'<li'+(item.route==='mkt-visibility.html'?' id="mkt-visibility"':'')+'>'+directoryTileMarkup(item,visual,g.id)+'</li>').join('')+
       '</ul></section>').join('');
 }
 
@@ -134,16 +153,7 @@ async function refreshDirectory() {
   const request = {cache:'no-store'};
   const base = 'https://gvmwkltwrlqwbqegieum.supabase.co/rest/v1/';
   const key = 'sb_publishable_SFIrQ_kqkLQJdBNMnaRr3g_w6XWKaBJ';
-  root.addEventListener('error',event=>{
-    const img = event.target;
-    if (!(img instanceof HTMLImageElement) || !img.dataset.fallback) return;
-    const fallback = img.dataset.fallback;
-    delete img.dataset.fallback;
-    if (img.getAttribute('src')!==fallback) {
-      img.classList.remove('ll-listing-logo');
-      img.src = fallback;
-    }
-  },true);
+  installDirectoryImageFallback(root);
   const [catalog, rows, routes, visual] = await Promise.all([
     read(new URL('./category-listings.json',import.meta.url),request),
     read(base+'cc_ll_live_publications?select=business_id,route,public_content,directory,spotlight_pages,active,sites,site_placements',
