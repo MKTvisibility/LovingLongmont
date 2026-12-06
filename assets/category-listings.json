@@ -2427,5 +2427,323 @@
         "caption": ""
       }
     ]
+  },
+  {
+    "business_id": "3af13d0f-b482-5c4e-bb0a-4a13949e88d4",
+    "name": "Abbott & Wallace Distilling",
+    "description": "Abbott & Wallace Distilling operates a distillery and tasting room on Terry Street in downtown Longmont.",
+    "route": "abbott-wallace-distilling.html",
+    "source": "businesses.html",
+    "pages": [
+      "food-drink.html",
+      "businesses.html"
+    ],
+    "gallery": [
+      {
+        "alt": "Abbott & Wallace Distilling",
+        "url": "assets/official/new-listings/abbott-wallace-distilling-photo.webp",
+        "caption": ""
+      }
+    ]
+  },
+  {
+    "business_id": "90f017b2-0797-5969-af3b-04e35e7b8c2a",
+    "name": "Altuza",
+    "description": "Altuza is a Longmont catering business offering farm-to-table menus for private dinners and special events.",
+    "route": "altuza.html",
+    "source": "businesses.html",
+    "pages": [
+      "food-drink.html",
+      "businesses.html"
+    ],
+    "gallery": [
+      {
+        "alt": "Altuza",
+        "url": "assets/official/new-listings/altuza-photo.webp",
+        "caption": ""
+      }
+    ]
+  },
+  {
+    "business_id": "f688b33a-9a85-53e4-9abb-1f7e8941456f",
+    "name": "Bark Me Beautiful",
+    "description": "Bark Me Beautiful provides pet grooming in Longmont. Contact the team directly for appointments and grooming services.",
+    "route": "bark-me-beautiful.html",
+    "source": "businesses.html",
+    "pages": [
+      "animals.html",
+      "businesses.html"
+    ],
+    "gallery": [
+      {
+        "alt": "Bark Me Beautiful",
+        "url": "assets/official/new-listings/bark-me-beautiful-photo.webp",
+        "caption": ""
+      }
+    ]
+  },
+  {
+    "business_id": "ead7fa50-8408-513e-be33-82b464dc3810",
+    "name": "Belle Isa Boutique",
+    "description": "Belle Isa Boutique is a downtown Longmont gift shop on Main Street with a selection of gifts and boutique items.",
+    "route": "belle-isa-boutique.html",
+    "source": "businesses.html",
+    "pages": [
+      "shopping-specialty-stores.html",
+      "businesses.html"
+    ],
+    "gallery": [
+      {
+        "alt": "Belle Isa Boutique",
+        "url": "assets/official/new-listings/belle-isa-boutique-photo.webp",
+        "caption": ""
+      }
+    ]
+  },
+  {
+    "business_id": "897df652-4388-56a3-8754-ab48effd0b72",
+    "name": "Firedrake",
+    "description": "Firedrake makes furniture and other wood creations in Longmont and shows its work at art shows around Colorado.",
+    "route": "firedrake.html",
+    "source": "businesses.html",
+    "pages": [
+      "arts-crafts-makers.html",
+      "businesses.html"
+    ],
+    "gallery": [
+      {
+        "alt": "Firedrake",
+        "url": "assets/official/new-listings/firedrake-photo.webp",
+        "caption": ""
+      }
+    ]
+  },
+  {
+    "business_id": "d8bea2e1-6cb9-5114-bed1-47b63bfdcb40",
+    "name": "Flour Garden Bakery",
+    "description": "Flour Garden Bakery is a Longmont cottage food business offering sourdough and other homemade baked goods.",
+    "route": "flour-garden-bakery.html",
+    "source": "businesses.html",
+    "pages": [
+      "food-drink.html",
+      "businesses.html"
+    ],
+    "gallery": []
+  },
+  {
+    "business_id": "ebcac807-52e3-53cf-828b-1832e6059f5e",
+    "name": "Greenfield Architects",
+    "description": "Greenfield Architects is a Longmont firm providing residential and commercial architecture, interior design and historic renovation services.",
+    "route": "greenfield-architects.html",
+    "source": "businesses.html",
+    "pages": [
+      "professional-business-services.html",
+      "businesses.html"
+    ],
+    "gallery": [
+      {
+        "alt": "Greenfield Architects",
+        "url": "assets/official/new-listings/greenfield-architects-photo.webp",
+        "caption": ""
+      }
+    ]
+  },
+  {
+    "business_id": "ee7c523f-52b1-55c6-bbb1-4ccc9c909615",
+    "name": "Hisco Screenprint & Embroidery",
+    "description": "Hisco is a Longmont shop offering custom screen printing, embroidery and promotional products.",
+    "route": "hisco-screenprint-embroidery.html",
+    "source": "businesses.html",
+    "pages": [
+      "professional-business-services.html",
+      "businesses.html"
+    ],
+    "gallery": []
+  },
+  {
+    "business_id": "089cd7f8-803b-5ac1-a0d9-8f2166e1db83",
+    "name": "Longmont Sign Company",
+    "description": "Longmont Sign Company makes business signage, vehicle graphics, banners and other printed materials from its Main Street shop.",
+    "route": "longmont-sign-company.html",
+    "source": "businesses.html",
+    "pages": [
+      "professional-business-services.html",
+      "businesses.html"
+    ],
+    "gallery": [
+      {
+        "alt": "Longmont Sign Company",
+        "url": "assets/official/new-listings/longmont-sign-company-photo.webp",
+        "caption": ""
+      }
+    ]
+  },
+  {
+    "business_id": "71ba6f75-5eca-5fdf-9490-f73303816777",
+    "name": "Nimbus Coffee Roasters",
+    "description": "Nimbus Coffee Roasters is a Longmont-area roaster on County Road 3. Its website lists coffees and ordering options.",
+    "route": "nimbus-coffee-roasters.html",
+    "source": "businesses.html",
+    "pages": [
+      "food-drink.html",
+      "businesses.html"
+    ],
+    "gallery": []
+  },
+  {
+    "business_id": "41bf0d27-832d-57a5-b1aa-9eeab8a80f3a",
+    "name": "Plume & Furrow",
+    "description": "Plume & Furrow is a floral design studio and gift shop on Francis Street, with arrangements for weddings, events and everyday occasions.",
+    "route": "plume-furrow.html",
+    "source": "businesses.html",
+    "pages": [
+      "home-garden-gifts.html",
+      "businesses.html"
+    ],
+    "gallery": [
+      {
+        "alt": "Plume & Furrow",
+        "url": "assets/official/new-listings/plume-furrow-photo.webp",
+        "caption": ""
+      }
+    ]
+  },
+  {
+    "business_id": "b1892450-b263-5222-881b-2ad3b8330ba6",
+    "name": "Premier Touch Detailing",
+    "description": "Premier Touch Detailing is a family-owned auto detailing business in Longmont.",
+    "route": "premier-touch-detailing.html",
+    "source": "businesses.html",
+    "pages": [
+      "professional-business-services.html",
+      "businesses.html"
+    ],
+    "gallery": [
+      {
+        "alt": "Premier Touch Detailing",
+        "url": "assets/official/new-listings/premier-touch-detailing-photo.webp",
+        "caption": ""
+      }
+    ]
+  },
+  {
+    "business_id": "f0448351-9014-5200-8d16-effcdc2051c4",
+    "name": "Pumphouse Brewery",
+    "description": "Pumphouse Brewery is a brewery and restaurant on Main Street in downtown Longmont.",
+    "route": "pumphouse-brewery.html",
+    "source": "businesses.html",
+    "pages": [
+      "food-drink.html",
+      "businesses.html"
+    ],
+    "gallery": [
+      {
+        "alt": "Pumphouse Brewery",
+        "url": "assets/official/new-listings/pumphouse-brewery-photo.webp",
+        "caption": ""
+      }
+    ]
+  },
+  {
+    "business_id": "1680c236-7ddf-5bb6-ab14-aee228cb5a5c",
+    "name": "Red Mountain Studio",
+    "description": "Red Mountain Studio is a Longmont photography business offering lifestyle sessions for newborns, babies, children and families.",
+    "route": "red-mountain-studio.html",
+    "source": "businesses.html",
+    "pages": [
+      "professional-business-services.html",
+      "businesses.html"
+    ],
+    "gallery": []
+  },
+  {
+    "business_id": "6dfb3ffb-d55a-53d9-ad56-77b8c92f3f40",
+    "name": "resQ Coffees",
+    "description": "resQ Coffees operates a roastery and tasting room on Bramwood Place in Longmont.",
+    "route": "resq-coffees.html",
+    "source": "businesses.html",
+    "pages": [
+      "food-drink.html",
+      "businesses.html"
+    ],
+    "gallery": [
+      {
+        "alt": "resQ Coffees",
+        "url": "assets/official/new-listings/resq-coffees-photo.webp",
+        "caption": ""
+      }
+    ]
+  },
+  {
+    "business_id": "72e65549-17f8-58ca-bf07-98efef6bea37",
+    "name": "The Detail Hub",
+    "description": "The Detail Hub is a Longmont-based mobile auto detailing business.",
+    "route": "the-detail-hub.html",
+    "source": "businesses.html",
+    "pages": [
+      "professional-business-services.html",
+      "businesses.html"
+    ],
+    "gallery": [
+      {
+        "alt": "The Detail Hub",
+        "url": "assets/official/new-listings/the-detail-hub-photo.webp",
+        "caption": ""
+      }
+    ]
+  },
+  {
+    "business_id": "1a6233a8-3384-5923-8668-4d91e2117d80",
+    "name": "The Royal Treatment",
+    "description": "The Royal Treatment offers private ballroom dance lessons and is based in Longmont.",
+    "route": "the-royal-treatment.html",
+    "source": "businesses.html",
+    "pages": [
+      "sports-fitness-equipment.html",
+      "businesses.html"
+    ],
+    "gallery": [
+      {
+        "alt": "The Royal Treatment",
+        "url": "assets/official/new-listings/the-royal-treatment-photo.webp",
+        "caption": ""
+      }
+    ]
+  },
+  {
+    "business_id": "cd1cd26c-3fc1-5369-a548-e835d8468f2e",
+    "name": "Violet Press",
+    "description": "Violet Press is a Longmont letterpress print shop and stationery boutique that also offers wedding invitations.",
+    "route": "violet-press.html",
+    "source": "businesses.html",
+    "pages": [
+      "arts-crafts-makers.html",
+      "businesses.html"
+    ],
+    "gallery": [
+      {
+        "alt": "Violet Press",
+        "url": "assets/official/new-listings/violet-press-photo.webp",
+        "caption": ""
+      }
+    ]
+  },
+  {
+    "business_id": "356574d0-d22e-5fe8-ac18-5964eb18eda2",
+    "name": "Yoga Pod Longmont",
+    "description": "Yoga Pod Longmont is a local yoga studio with group classes and a dedicated Longmont contact.",
+    "route": "yoga-pod-longmont.html",
+    "source": "businesses.html",
+    "pages": [
+      "sports-fitness-equipment.html",
+      "businesses.html"
+    ],
+    "gallery": [
+      {
+        "alt": "Yoga Pod Longmont",
+        "url": "assets/official/new-listings/yoga-pod-longmont-photo.webp",
+        "caption": ""
+      }
+    ]
   }
 ]
