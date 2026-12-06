@@ -2283,5 +2283,149 @@
         "enabled": true
       }
     ]
+  },
+  {
+    "business_id": "504fb871-cb13-4ffc-a0cb-1c101d7e589c",
+    "name": "Duets Bistro & Deli",
+    "description": "Longmont bistro and deli serving French- and American-inspired dishes, with separate dinner and deli menus.",
+    "route": "duets-bistro-deli.html",
+    "source": "businesses.html",
+    "pages": [
+      "food-drink.html",
+      "businesses.html"
+    ],
+    "gallery": [
+      {
+        "alt": "Duets Bistro & Deli",
+        "url": "assets/official/new-listings/duets-bistro-deli-photo.webp",
+        "caption": ""
+      }
+    ]
+  },
+  {
+    "business_id": "ecec041c-438b-4426-9475-ceacf6a7fe59",
+    "name": "Longmont Supply",
+    "description": "An American comfort-food restaurant at the Hotel Longmont with rooftop dining and space for private events.",
+    "route": "longmont-supply.html",
+    "source": "businesses.html",
+    "pages": [
+      "food-drink.html",
+      "businesses.html"
+    ],
+    "gallery": [
+      {
+        "alt": "Longmont Supply",
+        "url": "assets/official/new-listings/longmont-supply-photo.webp",
+        "caption": ""
+      }
+    ]
+  },
+  {
+    "business_id": "b0ce36ba-0787-47c0-86a6-317a86042afa",
+    "name": "Queso Ra",
+    "description": "A band that formed after its members met at open mics in Longmont. Its official site has music, show listings and booking information.",
+    "route": "queso-ra.html",
+    "source": "businesses.html",
+    "pages": [
+      "music-entertainment.html",
+      "businesses.html"
+    ],
+    "gallery": [
+      {
+        "alt": "Queso Ra",
+        "url": "assets/official/new-listings/queso-ra-photo.webp",
+        "caption": ""
+      }
+    ]
+  },
+  {
+    "business_id": "16c62e54-1063-4425-8cd8-79e67dadc8d1",
+    "name": "Westside Art Studio",
+    "description": "An art studio in Longmont’s historic Westside neighborhood offering workshops in pottery and glass art.",
+    "route": "westside-art-studio.html",
+    "source": "businesses.html",
+    "pages": [
+      "arts-crafts-makers.html",
+      "businesses.html"
+    ],
+    "gallery": [
+      {
+        "alt": "Westside Art Studio",
+        "url": "assets/official/new-listings/westside-art-studio-photo.webp",
+        "caption": ""
+      }
+    ]
+  },
+  {
+    "business_id": "9b23a757-3b27-4d26-9c44-9f86a0c814a4",
+    "name": "Two Dog Blooms",
+    "description": "A Longmont florist making bouquets and floral arrangements for gifts, weddings and other events.",
+    "route": "two-dog-blooms.html",
+    "source": "businesses.html",
+    "pages": [
+      "home-garden-gifts.html",
+      "businesses.html"
+    ],
+    "gallery": [
+      {
+        "alt": "Two Dog Blooms",
+        "url": "assets/official/new-listings/two-dog-blooms-photo.webp",
+        "caption": ""
+      }
+    ]
+  },
+  {
+    "business_id": "5ac67db0-aa2c-43e4-b729-798171241f23",
+    "name": "Splendent Stones Jewelry",
+    "description": "Longmont jewelry maker Tammy Helart works with silver, copper, bronze and natural stones to create one-of-a-kind pieces.",
+    "route": "splendent-stones-jewelry.html",
+    "source": "businesses.html",
+    "pages": [
+      "arts-crafts-makers.html",
+      "businesses.html"
+    ],
+    "gallery": [
+      {
+        "alt": "Splendent Stones Jewelry",
+        "url": "assets/official/new-listings/splendent-stones-jewelry-photo.webp",
+        "caption": ""
+      }
+    ]
+  },
+  {
+    "business_id": "7dd1a784-d1a3-432f-bbd4-512cd19b38f2",
+    "name": "Nobilette Cycles",
+    "description": "Longmont framebuilder Mark Nobilette builds custom bicycle frames, with touring, road and expedition bikes shown in his gallery.",
+    "route": "nobilette-cycles.html",
+    "source": "businesses.html",
+    "pages": [
+      "sports-fitness-equipment.html",
+      "businesses.html"
+    ],
+    "gallery": [
+      {
+        "alt": "Nobilette Cycles",
+        "url": "assets/official/new-listings/nobilette-cycles-photo.webp",
+        "caption": ""
+      }
+    ]
+  },
+  {
+    "business_id": "dfdd7916-492d-44f5-ac27-f0d3b49cfb86",
+    "name": "Socios",
+    "description": "A Main Street restaurant serving Jalisco-style birria in Longmont.",
+    "route": "socios.html",
+    "source": "businesses.html",
+    "pages": [
+      "food-drink.html",
+      "businesses.html"
+    ],
+    "gallery": [
+      {
+        "alt": "Socios",
+        "url": "assets/official/new-listings/socios-photo.webp",
+        "caption": ""
+      }
+    ]
   }
 ]
