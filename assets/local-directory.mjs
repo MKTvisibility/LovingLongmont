@@ -56,7 +56,7 @@ export function groupDirectory(seeds, catalog, publications, routeMap) {
     if (!item.pages?.includes('businesses.html') && !byId.has(item.business_id)) continue;
     const old = byId.get(item.business_id);
     const route = item.route || old?.route;
-    if (validRoute(route)) byId.set(item.business_id, {...old, id:item.business_id, name:item.name, route, pages:item.pages});
+    if (validRoute(route)) byId.set(item.business_id, {...old, id:item.business_id, name:item.name, route, pages:item.pages,gallery:item.gallery,image:item.image_url,logo:item.logo_url});
   }
   for (const row of publications) {
     const id = row.business_id;
@@ -73,7 +73,7 @@ export function groupDirectory(seeds, catalog, publications, routeMap) {
     const route = [routeMap[id], old?.route, row.route, 'business.html#id='+id]
       .find(candidate => validRoute(candidate) && !/^business-[0-9a-f-]{36}\.html$/i.test(candidate));
     if (!name || !route) continue;
-    byId.set(id,{...old,id,name,route,categories:row.public_content.categories,pages:[...new Set([...pages,...(old?.pages||[])])]});
+    byId.set(id,{...old,id,name,route,categories:row.public_content.categories,gallery:row.public_content.gallery||old?.gallery,image:row.public_content.image_url||old?.image,logo:row.public_content.logo_url||old?.logo,pages:[...new Set([...pages,...(old?.pages||[])])]});
   }
   const unique = new Map();
   for (const item of byId.values()) if (validRoute(item.route) && item.name) unique.set(item.route,item);
@@ -84,11 +84,40 @@ export function groupDirectory(seeds, catalog, publications, routeMap) {
 }
 
 const escape = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
-export function directoryMarkup(groups) {
+const fallbackImages = {
+  'animals-pets':'assets/art/pets.webp',
+  'arts-crafts-classes':'assets/category-arts-culture-art-small.webp',
+  'books-records-media':'assets/art/learning.webp',
+  'food-drink-restaurants':'assets/category-eat-drink-art-small.webp',
+  'health-wellness':'assets/art/wellness.webp',
+  'music-entertainment':'assets/category-arts-culture-art-small.webp',
+  'outdoor-sports-recreation':'assets/category-get-outside-art-small.webp',
+  'photography':'assets/art/photography.webp'
+};
+
+function directoryImage(item, group, visual) {
+  const fallback = fallbackImages[group.id] || 'assets/category-shop-local-art-small.webp';
+  const key = item.name.toLowerCase().replace(/[^a-z0-9]/g,'');
+  const known = visual.byId?.[item.id] || visual.byName?.[key];
+  const gallery = item.gallery?.find(image=>image?.enabled!==false && image?.url)?.url;
+  const asLogo = !gallery && (item.route==='belle-isa-boutique.html' || Boolean(item.logo) || known?.kind==='logo' || /logo/i.test(item.image||''));
+  const raw = item.route==='belle-isa-boutique.html' ? 'assets/official/new-listings/belle-isa-boutique-logo.webp'
+    : gallery || item.image || item.logo || known?.src;
+  let src = fallback;
+  if (typeof raw === 'string' && !/\.hei[cf](?:[?#]|$)/i.test(raw)) {
+    try {
+      const parsed = new URL(raw,'https://lovinglongmont.com/');
+      if (parsed.protocol==='https:' && !parsed.username && !parsed.password) src=parsed.origin==='https://lovinglongmont.com' ? parsed.pathname+parsed.search : parsed.href;
+    } catch { /* Use category artwork when an image URL is invalid. */ }
+  }
+  return '<img class="ll-listing-image'+(src!==fallback&&asLogo?' ll-listing-logo':'')+'" src="'+escape(src)+'" data-fallback="'+escape(fallback)+'" alt="" loading="lazy" decoding="async" width="240" height="150">';
+}
+
+export function directoryMarkup(groups, visual = {}) {
   return '<nav class="ll-directory-jump" aria-label="Jump to a business category"><ul>'+
     groups.map(g=>'<li><a href="#'+g.id+'">'+escape(g.title)+'</a></li>').join('')+
     '</ul></nav>'+groups.map(g=>'<section id="'+g.id+'" class="ll-name-category" aria-labelledby="'+g.id+'-title"><h2 id="'+g.id+'-title">'+escape(g.title)+'</h2><ul>'+
-      g.items.map(item=>'<li'+(item.route==='mkt-visibility.html'?' id="mkt-visibility"':'')+'><a href="'+escape(item.route)+'">'+escape(item.name)+'</a></li>').join('')+
+      g.items.map(item=>'<li'+(item.route==='mkt-visibility.html'?' id="mkt-visibility"':'')+'><a href="'+escape(item.route)+'">'+directoryImage(item,g,visual)+'<span>'+escape(item.name)+'</span></a></li>').join('')+
       '</ul></section>').join('');
 }
 
@@ -105,14 +134,25 @@ async function refreshDirectory() {
   const request = {cache:'no-store'};
   const base = 'https://gvmwkltwrlqwbqegieum.supabase.co/rest/v1/';
   const key = 'sb_publishable_SFIrQ_kqkLQJdBNMnaRr3g_w6XWKaBJ';
-  const [catalog, rows, routes] = await Promise.all([
+  root.addEventListener('error',event=>{
+    const img = event.target;
+    if (!(img instanceof HTMLImageElement) || !img.dataset.fallback) return;
+    const fallback = img.dataset.fallback;
+    delete img.dataset.fallback;
+    if (img.getAttribute('src')!==fallback) {
+      img.classList.remove('ll-listing-logo');
+      img.src = fallback;
+    }
+  },true);
+  const [catalog, rows, routes, visual] = await Promise.all([
     read(new URL('./category-listings.json',import.meta.url),request),
     read(base+'cc_ll_live_publications?select=business_id,route,public_content,directory,spotlight_pages,active,sites,site_placements',
          {...request,headers:{apikey:key}}),
-    read(new URL('./live/business-routes.json',import.meta.url),request)
+    read(new URL('./live/business-routes.json',import.meta.url),request),
+    read(new URL('./visual-catalog.json',import.meta.url),request)
   ]);
   const groups = groupDirectory(JSON.parse(seed.textContent),catalog,rows,routes);
-  const markup = directoryMarkup(groups);
+  const markup = directoryMarkup(groups,visual);
   if (root.innerHTML !== markup && !root.contains(document.activeElement)) root.innerHTML = markup;
 }
 
