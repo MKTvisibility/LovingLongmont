@@ -2492,13 +2492,7 @@
       "shopping-specialty-stores.html",
       "businesses.html"
     ],
-    "gallery": [
-      {
-        "alt": "Belle Isa Boutique",
-        "url": "assets/official/new-listings/belle-isa-boutique-photo.webp",
-        "caption": ""
-      }
-    ]
+    "gallery": []
   },
   {
     "business_id": "897df652-4388-56a3-8754-ab48effd0b72",
