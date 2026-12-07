@@ -142,7 +142,8 @@
     "pages": [
       "books-comics-games.html",
       "shopping-specialty-stores.html",
-      "things-to-do.html"
+      "things-to-do.html",
+      "music-entertainment.html"
     ],
     "gallery": [
       {
@@ -155,7 +156,10 @@
         "url": "https://static.wixstatic.com/media/0eda35_6e343698029d885d8ef4ffd380ea8009.jpg/v1/fit/w_2500,h_1330,al_c/0eda35_6e343698029d885d8ef4ffd380ea8009.jpg",
         "caption": ""
       }
-    ]
+    ],
+    "listing_type_by_page": {
+      "music-entertainment.html": "Tabletop Games & Comics"
+    }
   },
   {
     "business_id": "f632d5d8-bf5a-5900-b1d5-40c4035db7cb",
@@ -1350,9 +1354,13 @@
     "source": "businesses.html",
     "pages": [
       "books-comics-games.html",
-      "shopping-specialty-stores.html"
+      "shopping-specialty-stores.html",
+      "music-entertainment.html"
     ],
-    "gallery": []
+    "gallery": [],
+    "listing_type_by_page": {
+      "music-entertainment.html": "Tabletop Games & Comics"
+    }
   },
   {
     "business_id": "0157ba72-0571-5e51-a7cb-0530cc3bae16",
@@ -2739,5 +2747,101 @@
         "caption": ""
       }
     ]
+  },
+  {
+    "business_id": "0a743b7a-d665-51c0-b3b8-f1da2634cbd6",
+    "name": "Regal Village at the Peaks",
+    "description": "A 12-screen cinema at Village at the Peaks showing new releases, with an RPX auditorium.",
+    "route": "regal-village-at-the-peaks.html",
+    "source": "music-entertainment.html",
+    "pages": [
+      "music-entertainment.html",
+      "businesses.html"
+    ],
+    "listing_type_by_page": {
+      "music-entertainment.html": "Movie Theaters"
+    },
+    "gallery": []
+  },
+  {
+    "business_id": "9688f2ae-90a6-5781-8fb5-cd022f1c15d7",
+    "name": "Longmont Theatre Company & Trojan Movie House",
+    "description": "The downtown Longmont Performing Arts Center hosts Longmont Theatre Company stage productions and Trojan Movie House film screenings.",
+    "route": "longmont-theatre-company.html",
+    "source": "music-entertainment.html",
+    "pages": [
+      "music-entertainment.html",
+      "businesses.html"
+    ],
+    "listing_type_by_page": {
+      "music-entertainment.html": "Movie Theaters"
+    },
+    "gallery": []
+  },
+  {
+    "business_id": "f6921a16-5787-5c28-a108-3b4f06470095",
+    "name": "Centennial Lanes",
+    "description": "A traditional 32-lane bowling center in Longmont with open bowling and leagues.",
+    "route": "centennial-lanes.html",
+    "source": "music-entertainment.html",
+    "pages": [
+      "music-entertainment.html",
+      "businesses.html"
+    ],
+    "listing_type_by_page": {
+      "music-entertainment.html": "Bowling"
+    },
+    "gallery": []
+  },
+  {
+    "business_id": "e6f2d759-21d1-5aa4-accd-c394a4973280",
+    "name": "Winner’s Circle",
+    "description": "A Longmont entertainment center with arcade games, duckpin bowling, mini golf, axe throwing, and a restaurant and bar.",
+    "route": "winners-circle.html",
+    "source": "music-entertainment.html",
+    "pages": [
+      "music-entertainment.html",
+      "businesses.html"
+    ],
+    "listing_type_by_page": {
+      "music-entertainment.html": "Arcades & Entertainment Centers"
+    },
+    "gallery": []
+  },
+  {
+    "business_id": "a3ed31ae-f2ba-5276-a3a5-b5678e6c02da",
+    "name": "Get Air Longmont",
+    "description": "An indoor trampoline park in Longmont with jump activities and party bookings.",
+    "route": "get-air-longmont.html",
+    "source": "music-entertainment.html",
+    "pages": [
+      "music-entertainment.html",
+      "businesses.html"
+    ],
+    "listing_type_by_page": {
+      "music-entertainment.html": "Indoor Recreation"
+    },
+    "gallery": [
+      {
+        "alt": "Get Air Longmont",
+        "url": "assets/official/new-listings/get-air-longmont-photo.webp",
+        "caption": ""
+      }
+    ]
+  },
+  {
+    "business_id": "66ced289-72b5-58be-86fe-104682627d34",
+    "name": "Axe Me Out",
+    "description": "A Longmont venue offering axe throwing, rage-room sessions and arcade games.",
+    "route": "axe-me-out.html",
+    "source": "music-entertainment.html",
+    "pages": [
+      "music-entertainment.html",
+      "businesses.html"
+    ],
+    "listing_type_by_page": {
+      "music-entertainment.html": "Indoor Recreation"
+    },
+    "gallery": []
   }
 ]

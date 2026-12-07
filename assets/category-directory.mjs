@@ -20,6 +20,103 @@ function profileTile(doc,row,visual,routes,knownRoutes) {
  return card;
 }
 
+const typeRules = {
+ 'music-entertainment.html': [
+  ['Movie Theaters',/movie|cinema|rpx/],
+  ['Arcades & Entertainment Centers',/arcade|entertainment center|mini golf/],
+  ['Bowling',/bowling|bowling center/],
+  ['Indoor Recreation',/indoor recreation|trampoline|axe throwing|escape room|rage room/],
+  ['Live Music Venues',/bricks on main|drifters|music venue|live entertainment/],
+  ['Musicians & Bands',/queso ra|band|musician|singer|songwriter/],
+  ['Music Lessons & Studios',/lessons|music studio|recording studio/],
+  ['Records & Audio',/vinyl|stereo|record store|audio/],
+  ['Theaters & Performing Arts',/theatr|performing arts/]
+ ],
+ 'food-drink.html': [
+  ['Bakeries & Sweets',/bakery|bread|cake|dessert|ice cream|chocolate|sweets/],
+  ['Breweries, Distilleries & Wine Bars',/brewery|brewing|distill|taproom|wine bar|cidery/],
+  ['Coffee Shops & Roasters',/coffee|café|cafe|roaster/],
+  ['Markets & Specialty Foods',/grocery|specialty food|market|cheese importers/],
+  ['Catering',/cater|private dining/],
+  ['Restaurants & Bars',/restaurant|bistro|deli|kitchen|pizz|food|bar|dining/]
+ ],
+ 'animals.html': [
+  ['Veterinary Care',/veterinar|animal hospital|pet hospital|pet clinic/],
+  ['Grooming, Boarding & Training',/groom|boarding|kennel|training|daycare|pet resort|pet sitt/],
+  ['Pet Supplies',/pet supplies|pet store/],
+  ['Rescues, Shelters & Animal Services',/rescue|shelter|animal control|humane|wildlife|refuge/]
+ ],
+ 'arts-crafts-makers.html': [
+  ['Art Studios & Galleries',/art studio|gallery|art collective|art center/],
+  ['Pottery, Ceramics & Glass',/potter|ceramic|glass|clay/],
+  ['Craft Supplies & Workshops',/supplies|classes|workshop|yarn|textile/],
+  ['Makers & Handmade Goods',/jewel|handmade|maker|furniture|letterpress|woodwork/]
+ ],
+ 'sports-fitness-equipment.html': [
+  ['Bike Shops & Services',/bicycl|cycl|bike|suspension/],
+  ['Fitness, Yoga & Dance',/fitness|yoga|dance|gym|pilates/],
+  ['Recreation Facilities',/recreation|skating|rink|batting|climb/],
+  ['Sporting Goods',/sporting goods|equipment|skate shop/]
+ ],
+ 'professional-business-services.html': [
+  ['Architecture & Design',/architect|interior design/],
+  ['Marketing, Print & Signs',/marketing|print|embroidery|sign company/],
+  ['Photography',/photograph/],
+  ['Auto Services',/detail|automotive|auto repair/],
+  ['Staffing & Employment',/staffing|employment|personnel/]
+ ],
+ 'home-garden-gifts.html': [
+  ['Florists & Garden Shops',/florist|flower|garden|plant/],
+  ['Home Décor & Furnishings',/furniture|furnish|decor|décor|rugs/],
+  ['Gifts & Specialty Shops',/gift|boutique|jewel|candle|shopping/]
+ ],
+ 'shopping-specialty-stores.html': [
+  ['Apparel & Boutiques',/apparel|clothing|boutique/],
+  ['Books, Records & Games',/book|comics|game|vinyl|records/],
+  ['Food & Specialty Markets',/market|grocery|cheese|food/],
+  ['Gifts, Décor & Handmade Goods',/gift|jewel|candle|handmade|home décor/],
+  ['Outdoor & Sporting Goods',/bike|bicycle|skate|sport/]
+ ],
+ 'books-comics-games.html': [['Bookshops & Libraries',/book|librar/],['Comics & Games',/comic|game|card/],['Records & Media',/record|vinyl|media/]],
+ 'classes-learning.html': [['Arts, Crafts & Music',/art|craft|pottery|music|studio/],['Fitness, Dance & Recreation',/dance|recreation|yoga|fitness/],['Training & Education',/learn|class|school|education|training/]],
+ 'faith-spirituality.html': [['Churches & Congregations',/church|parish|congregation/],['Meditation & Spiritual Centers',/meditation|buddhist|temple|spiritual/]],
+ 'farms-local-essentials.html': [['Farms & Orchards',/farm|orchard|ranch/],['Farmers Markets & Local Food',/market|local food|produce/],['Garden & Farm Supplies',/garden|supply|nursery/]],
+ 'food-assistance-basic-needs.html': [['Food Pantries & Meals',/pantry|meal|food bank|food rescue/],['Community Assistance',/assistance|resource|outreach|community|center/]],
+ 'health-wellness.html': [['Fitness & Movement',/fitness|yoga|movement|pilates/],['Wellness & Personal Care',/wellness|massage|spa/],['Healthcare & Counseling',/clinic|health|counsel/]],
+ 'outdoor-recreation-adventure.html': [['Parks, Trails & Open Space',/park|trail|open space|pond|reservoir/],['Outdoor Experiences',/farm|skydiv|adventure|outdoor/],['Outdoor Gear & Services',/bike|gear|equipment|rental/]],
+ 'jobs.html': [['Staffing Agencies',/staff|employment professional|personnel|labor/],['Career Resources',/career|workforce|training|jobs/]],
+ 'community.html': [['Community Resources',/library|resource|community|senior/],['Nonprofits & Services',/nonprofit|assistance|rescue|outreach|volunteer/],['Local Attractions',/museum|farm|historic|heritage/]],
+ 'things-to-do.html': [['Entertainment & Indoor Fun',/arcade|entertainment|theat|bowling|trampoline/],['Arts, Culture & History',/art|museum|historic|history|culture/],['Outdoor & Family Activities',/farm|park|recreation|outdoor/]]
+};
+
+function listingType(row,page) {
+ const content=row.public_content;
+ const details=[content.name,...(content.categories||[]),content.description].filter(Boolean).join(' ');
+ return row.listing_type_by_page?.[page] || typeRules[page]?.find(([,pattern])=>pattern.test(details))?.[0] || 'Other Listings';
+}
+
+function renderGroups(doc,root,rows,tile,page) {
+ const groups=new Map();
+ for(const row of rows){
+  const label=listingType(row,page);
+  if(!groups.has(label))groups.set(label,[]);
+  groups.get(label).push(row);
+ }
+ if(!groups.size)return;
+ const nav=doc.createElement('nav'); nav.className='ll-category-jump'; nav.setAttribute('aria-label','Jump to a listing type');
+ const order=[...groups.keys()].sort((a,b)=>a==='Other Listings'?1:b==='Other Listings'?-1:a.localeCompare(b,'en'));
+ for(const label of order){
+  const id=label.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/-$/,'');
+  const section=doc.createElement('section'); section.id=id; section.className='ll-category-group';
+  const heading=doc.createElement('h2'); heading.textContent=label; heading.id=id+'-heading'; section.setAttribute('aria-labelledby',heading.id);
+  const link=doc.createElement('a'); link.href='#'+id; link.textContent=label; nav.append(link);
+  const grid=doc.createElement('div'); grid.className='ll-connected-grid ll-compact-grid'; grid.dataset.llPreserveLayout='';
+  for(const row of groups.get(label).sort(alphabetical))grid.append(tile(row));
+  section.append(heading,grid); root.append(section);
+ }
+ if(order.length>1)root.prepend(nav);
+}
+
 export const alphabetical=(a,b)=>String(a.public_content?.name||a.name||'').localeCompare(String(b.public_content?.name||b.name||''),'en',{sensitivity:'base',numeric:true})||String(a.business_id||'').localeCompare(String(b.business_id||''));
 const normalize=s=>s.toLowerCase().replace(/&/g,'and').replace(/[^a-z0-9]/g,'');
 export async function loadCategoryDirectory(doc=document,fetcher=fetch){
@@ -46,6 +143,7 @@ export async function loadCategoryDirectory(doc=document,fetcher=fetch){
  const publications=(results[1].status==='fulfilled'?results[1].value:[]).filter(row=>row.business_id!=='b8d00942-eb87-5cb3-bb6b-1e34daa74b9b');
  const visual=results[2].status==='fulfilled'?results[2].value:{};
  const routes=results[3].status==='fulfilled'?results[3].value:{};
+ const catalogById=new Map(catalog.map(item=>[item.business_id,item]));
  const knownRoutes=new Set(catalog.filter(item=>item.route).map(item=>item.route));
  const tile=row=>profileTile(doc,row,visual,routes,knownRoutes);
  const published=new Map(publications.map(r=>[r.business_id,r]));
@@ -53,7 +151,8 @@ export async function loadCategoryDirectory(doc=document,fetcher=fetch){
  for(const item of catalog){if(published.has(item.business_id)||!item.pages.includes(page))continue;entries.set(item.business_id,{...item,public_content:{name:item.name,description:item.description,gallery:item.gallery||[]},pageRoute:item.route||item.source});}
  for(const row of publications){
   const pages=row.site_placements?.['Loving Longmont']||row.spotlight_pages||[];
-  if(row.active&&(row.sites||['Loving Longmont']).includes('Loving Longmont')&&pages.includes(page))entries.set(row.business_id,row);
+  const configured=catalogById.get(row.business_id);
+  if(row.active&&(row.sites||['Loving Longmont']).includes('Loving Longmont')&&(pages.includes(page)||configured?.listing_type_by_page?.[page]))entries.set(row.business_id,{...configured,...row});
  }
  // Bring older guide cards into the same compact presentation without changing their surrounding guide text.
  const lookup=new Map(catalog.map(item=>[normalize(item.name),item]));
@@ -68,6 +167,7 @@ export async function loadCategoryDirectory(doc=document,fetcher=fetch){
   if(!card||converted.has(card))continue;converted.add(card);
   const publication=published.get(item.business_id);
   if(publication&&(!publication.active||!(publication.sites||['Loving Longmont']).includes('Loving Longmont'))){card.remove();continue;}
+  if(entries.has(item.business_id)){card.remove();continue;}
   if(seenListings.has(item.business_id)){card.remove();continue;}seenListings.add(item.business_id);
   const row=item.public_content?item:{...item,pageRoute:item.route||item.source,public_content:{name:item.name,description:item.description,gallery:item.gallery||[]}};
   const replacement=tile(row);if(card.id)replacement.id=card.id;card.replaceWith(replacement);
@@ -75,12 +175,16 @@ export async function loadCategoryDirectory(doc=document,fetcher=fetch){
  const existing=new Set([...doc.querySelectorAll('main h2,main h3,main h4,section h2,section h3,section h4')].filter(h=>!root.contains(h)).map(h=>normalize(h.textContent.trim())));
  root.replaceChildren();
  const rows=[...entries.values()].filter(r=>!seenListings.has(r.business_id)&&!existing.has(normalize(r.public_content.name))).sort(alphabetical);
- if(rows.length){const grid=doc.createElement('div');grid.className='ll-connected-grid ll-compact-grid';grid.dataset.llPreserveLayout='';for(const row of rows){
-  const card=tile(row);
-  // Static listings without a profile link back to their existing guide.
-  if(row.source&&!row.route)for(const a of card.querySelectorAll('a'))if(a.getAttribute('href')===row.source)a.textContent=a.closest('h3')?row.name:'Read more →';
-  grid.append(card);
- }root.append(grid);}
+ renderGroups(doc,root,rows,tile,page);
+ // Remove the legacy wrapper after its qualifying listings have moved into the directory.
+ for(const section of doc.querySelectorAll('section.ll-connected-spotlights:not([data-category-directory])')){
+  if(section.querySelector('h2')?.textContent.trim().toLowerCase()!=='business spotlights')continue;
+  if(!section.querySelector('.ll-category-tile,.business-card,.ll-connected-card,.resource-card'))section.remove();
+ }
+ if(doc.defaultView.location.hash){
+  const id=doc.defaultView.location.hash.slice(1);
+  doc.getElementById(id)?.scrollIntoView?.({block:'start'});
+ }
  // Sort within existing sections, preserving headings and other guide content.
  for(const grid of doc.querySelectorAll('.grid,.resource-grid,.activity-grid,.business-grid,.ll-connected-grid,.history-grid,.places-grid')){
   const label=n=>n.querySelector('.ll-directory-tile span,h3,h4');
