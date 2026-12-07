@@ -1766,7 +1766,7 @@
       "tone": "light"
     },
     "aa55ece3-b7f6-5047-ae3e-e13d866d6839": {
-      "src": "assets/official/aa8ecf00045203.webp",
+      "src": "assets/official/connecting-colorado-user-logo.png",
       "kind": "logo",
       "tone": "light"
     },
@@ -1947,6 +1947,11 @@
     },
     "9688f2ae-90a6-5781-8fb5-cd022f1c15d7": {
       "src": "assets/official/new-listings/longmont-theatre-company-logo.jpeg",
+      "kind": "logo",
+      "tone": "light"
+    },
+    "207fb662-b955-59fc-9b18-e72b4307102f": {
+      "src": "assets/official/workforce-boulder-county-logo.png",
       "kind": "logo",
       "tone": "light"
     }

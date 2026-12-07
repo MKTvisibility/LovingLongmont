@@ -388,21 +388,18 @@
   {
     "business_id": "aa55ece3-b7f6-5047-ae3e-e13d866d6839",
     "name": "Connecting Colorado",
-    "description": "Colorado's official public workforce job system.\nCreate or upload a résumé, search jobs, explore career\npaths, discover training and receive job-match information.",
-    "route": "https://jobs.connectingcolorado.gov/",
+    "description": "Colorado’s public workforce platform helps job seekers search and apply for jobs, build a résumé, and explore training. Employers can use it to post jobs and recruit candidates.",
+    "route": "connecting-colorado.html",
     "source": "jobs.html",
     "pages": [
       "classes-learning.html",
       "community.html",
       "jobs.html"
     ],
-    "gallery": [
-      {
-        "url": "https://mktvisibility.github.io/LovingLongmont/assets/official/connecting-colorado-user-logo.png",
-        "alt": "Workforce Colorado — Connecting Colorado logo",
-        "enabled": true
-      }
-    ]
+    "gallery": [],
+    "listing_type_by_page": {
+      "classes-learning.html": "Training & Education"
+    }
   },
   {
     "business_id": "a9ef0a22-59e3-5509-b244-7a6fee825fdf",
@@ -2209,14 +2206,18 @@
   {
     "business_id": "207fb662-b955-59fc-9b18-e72b4307102f",
     "name": "Workforce Boulder County",
-    "description": "Workforce Boulder County is one of the most useful\nemployment resources available to Longmont residents.\nTheir Longmont office welcomes walk-ins and can help\nwith much more than simply finding job postings.",
-    "route": "",
+    "description": "A Colorado Workforce Center that provides career coaching, job-search help, workshops, and training resources. Its Longmont office welcomes walk-ins.",
+    "route": "workforce-boulder-county.html",
     "source": "jobs.html",
     "pages": [
       "classes-learning.html",
       "community.html",
       "jobs.html"
-    ]
+    ],
+    "gallery": [],
+    "listing_type_by_page": {
+      "classes-learning.html": "Training & Education"
+    }
   },
   {
     "business_id": "b1f715a3-8051-5da2-a7d9-fdbfd6c41508",
