@@ -104,15 +104,33 @@ function renderGroups(doc,root,rows,tile,page) {
  }
  if(!groups.size)return;
  const nav=doc.createElement('nav'); nav.className='ll-category-jump'; nav.setAttribute('aria-label','Jump to a listing type');
+ const flow = page==='music-entertainment.html';
+ const listingGrid = flow ? doc.createElement('div') : root;
+ if(flow){listingGrid.className='ll-category-flow';root.append(listingGrid);}
  const order=[...groups.keys()].sort((a,b)=>a==='Other Listings'?1:b==='Other Listings'?-1:a.localeCompare(b,'en'));
  for(const label of order){
   const id=label.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/-$/,'');
   const section=doc.createElement('section'); section.id=id; section.className='ll-category-group';
   const heading=doc.createElement('h2'); heading.textContent=label; heading.id=id+'-heading'; section.setAttribute('aria-labelledby',heading.id);
   const link=doc.createElement('a'); link.href='#'+id; link.textContent=label; nav.append(link);
-  const grid=doc.createElement('div'); grid.className='ll-connected-grid ll-compact-grid'; grid.dataset.llPreserveLayout='';
-  for(const row of groups.get(label).sort(alphabetical))grid.append(tile(row));
-  section.append(heading,grid); root.append(section);
+  const listings=groups.get(label).sort(alphabetical);
+  if(flow){
+   section.classList.add('ll-category-flow-group');
+   section.removeAttribute('id');
+   heading.id=id;
+   section.setAttribute('aria-labelledby',id);
+   for(const [index,row] of listings.entries()){
+    const cell=doc.createElement('div');cell.className='ll-category-flow-cell';
+    const labelSlot=index===0?heading:doc.createElement('span');
+    if(index!==0)labelSlot.setAttribute('aria-hidden','true');
+    cell.append(labelSlot,tile(row));section.append(cell);
+   }
+   listingGrid.append(section);
+  }else{
+   const grid=doc.createElement('div'); grid.className='ll-connected-grid ll-compact-grid'; grid.dataset.llPreserveLayout='';
+   for(const row of listings)grid.append(tile(row));
+   section.append(heading,grid);root.append(section);
+  }
  }
  if(order.length>1)root.prepend(nav);
 }
@@ -125,7 +143,7 @@ export async function loadCategoryDirectory(doc=document,fetcher=fetch){
  if(!doc.querySelector('link[data-ll-category-tile-styles]')){
   const style=doc.createElement('link');
   style.rel='stylesheet';
-  style.href=new URL('./directory-tiles.css',import.meta.url).href;
+  style.href=new URL('./directory-tiles.css?v=20261207-flow',import.meta.url).href;
   style.dataset.llCategoryTileStyles='';
   doc.head.append(style);
   installDirectoryImageFallback(doc);
