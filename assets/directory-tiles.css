@@ -103,3 +103,10 @@
 @media(max-width:550px){
   .ll-category-flow {grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 9px}
 }
+
+/* Match the theatre wordmark's own background without cropping its lettering. */
+.ll-category-tile > .ll-directory-tile[href="longmont-theatre-company.html"] > .ll-listing-logo {
+  padding:0;
+  object-fit:contain;
+  background:linear-gradient(#111318,#111112);
+}
