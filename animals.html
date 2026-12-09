@@ -13,792 +13,59 @@
 <title>Animals &amp; Pets | Loving Longmont</title>
 <meta content="Find people and places that care for Longmont’s animals—from veterinary teams and neighborhood pet shops to sitters, boarding services and rescue organizations. Explore care for your own pets, ways to help wildlife, and opportunities to meet or support animals nearby." name="description">
 <style>
-
-:root {
-    --navy:#062f52;
-    --dark-navy:#03233e;
-    --red:#c8101e;
-    --cream:#fffaf1;
-    --sage:#e8f0ec;
-    --light:#f4f7f7;
-    --blue-light:#edf4f6;
-    --text:#293b45;
-    --gray:#667780;
-    --white:#ffffff;
-    --green:#347455;
-    --gold:#9b6808;
+*{box-sizing:border-box}
+body{margin:0;color:#243641;background:#fff;font:16px/1.5 Arial,Helvetica,sans-serif}
+#animal-guide{--ink:#0a3046;--green:#133b33;--sage:#dce7da;--page-width:1240px;--gutter:clamp(16px,3.15vw,40px)}
+#animal-guide .ll-live-banner img{display:block;width:100%;height:clamp(145px,23.5vw,330px);object-fit:cover;object-position:center}
+#animal-guide .intro{background:#faf6ed;text-align:center;padding:15px var(--gutter) 23px}
+#animal-guide .eyebrow{color:#af0c25;letter-spacing:2px;font:bold 11px/1.4 Arial,sans-serif;letter-spacing:2px;text-transform:uppercase}
+#animal-guide h1{color:var(--ink);font:700 clamp(34px,4.3vw,56px)/1.1 Georgia,serif;margin:4px 0 7px}
+#animal-guide .category-introduction{max-width:635px;margin:0 auto;font-style:italic;font-size:14px;line-height:1.45}
+body.animals-directory-page #home-business-stories{max-width:var(--page-width);padding:14px var(--gutter) 22px}
+body.animals-directory-page #home-business-stories>h2{font-size:clamp(29px,4vw,47px);margin:0 0 16px;color:var(--green)}
+body.animals-directory-page #home-business-stories .ll-home-story{padding:0;border:0}
+body.animals-directory-page #home-business-stories .ll-story-flow-body{column-gap:30px}
+body.animals-directory-page #home-business-stories .ll-home-story-images{align-self:center}
+body.animals-directory-page #home-business-stories .ll-home-story h3{margin-bottom:6px}
+body.animals-directory-page #home-business-stories .ll-home-story-text{font:15px/1.4 Arial,sans-serif}
+body.animals-directory-page #home-business-stories .ll-home-story-profile{margin-top:9px}
+.animal-jump{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:5px 17px;background:var(--sage);padding:13px var(--gutter);color:var(--green);font:bold clamp(15px,1.8vw,20px)/1.4 Georgia,serif}
+.animal-jump a{color:inherit;text-decoration:none}
+.animal-jump a:hover,.animal-jump a:focus-visible{text-decoration:underline}
+.animal-jump a+a::before{content:"•";display:inline-block;margin-right:17px}
+.animal-directory{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;max-width:var(--page-width);padding:32px var(--gutter) 15px;margin:auto}
+.animal-group{display:contents}
+.animal-cell{display:grid;grid-template-rows:subgrid;grid-row:span 2;row-gap:8px;min-width:0;position:relative}
+.animal-cell h2{font:700 clamp(15px,1.8vw,21px)/1.15 Georgia,serif;color:#102f32;border-radius:6px;background:var(--sage);padding:6px 11px;margin:0;scroll-margin-top:125px}
+.animal-anchor{position:absolute;scroll-margin-top:125px}
+.animal-card{grid-row:2;min-width:0;overflow:hidden;border:1px solid #d4d0c9;border-radius:8px;background:#faf8f3}
+.animal-card>a{display:block;text-decoration:none;color:#101e30}
+.animal-card>a:hover span{text-decoration:underline}
+.animal-card img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:#ecefe9}
+.animal-card span{display:block;font:700 clamp(16px,1.86vw,22px)/1.12 Georgia,serif;padding:6px 11px 9px;overflow-wrap:anywhere}
+.animal-card p{font-size:13px;line-height:1.35;margin:0 11px 9px}
+.animal-card p a{color:#123f34}
+.animal-cta{max-width:var(--page-width);padding:0 var(--gutter) 23px;margin:auto;text-align:center}
+.animal-cta a{display:block;background:#0b3553;color:white;border-radius:8px;padding:7px 15px;font:bold 20px/1.4 Georgia,serif;text-decoration:none}
+.animal-cta a:hover{text-decoration:underline}
+@media(max-width:740px){
+  .animal-directory{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding-top:20px}
+  .animal-jump{gap:6px 13px}
+  .animal-jump a+a::before{display:none}
 }
-
-* {
-    box-sizing:border-box;
-}
-
-html {
-    scroll-behavior:smooth;
-}
-
-body {
-    margin:0;
-    font-family:Arial, Helvetica, sans-serif;
-    line-height:1.6;
-    color:var(--text);
-    background:#fff;
-}
-
-img {
-    max-width:100%;
-    display:block;
-}
-
-a {
-    color:inherit;
-}
-
-
-/* =========================================================
-   HEADER
-========================================================= */
-
-.site-header {
-    background:rgba(255,255,255,.98);
-    border-bottom:1px solid #e6e6e6;
-    position:sticky;
-    top:0;
-    z-index:1000;
-}
-
-.navbar {
-    max-width:1450px;
-    margin:auto;
-    padding:9px 22px;
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    gap:20px;
-}
-
-.nav-logo {
-    display:flex;
-    align-items:center;
-    text-decoration:none;
-    min-width:250px;
-}
-
-.nav-logo img {
-    width:68px;
-    height:68px;
-    object-fit:cover;
-    border-radius:5px;
-}
-
-.nav-brand-text {
-    margin-left:13px;
-}
-
-.nav-brand-text strong {
-    display:block;
-    color:var(--navy);
-    font-size:23px;
-    line-height:1.1;
-}
-
-.nav-brand-text small {
-    display:block;
-    margin-top:6px;
-    color:var(--navy);
-    font-size:9px;
-    font-weight:bold;
-    letter-spacing:2px;
-}
-
-.heart {
-    color:var(--red);
-}
-
-.nav-links {
-    display:flex;
-    align-items:center;
-    gap:15px;
-}
-
-.nav-links a {
-    text-decoration:none;
-    color:var(--navy);
-    font-size:12px;
-    font-weight:bold;
-    padding:25px 0 22px;
-    border-bottom:3px solid transparent;
-    white-space:nowrap;
-}
-
-.nav-links a:hover, 
-.nav-links a.active {
-    color:var(--red);
-    border-bottom-color:var(--red);
-}
-
-.nav-contact {
-    background:var(--navy);
-    color:white !important;
-    border-radius:7px;
-    padding:12px 18px !important;
-    border-bottom:none !important;
-}
-
-.nav-contact:hover {
-    background:var(--red);
-}
-
-
-/* =========================================================
-   HERO
-========================================================= */
-
-.hero {
-    position:relative;
-    background:var(--cream);
-}
-
-.hero img {
-    width:100%;
-    max-height:550px;
-    object-fit:cover;
-}
-
-.hero-overlay {
-    position:absolute;
-    inset:0;
-    display:flex;
-    justify-content:center;
-    align-items:flex-end;
-    padding:45px 25px;
-    background:
-        linear-gradient(
-            to top,
-            rgba(3,35,62,.82),
-            rgba(3,35,62,.05) 60%
-        );
-}
-
-.hero-text {
-    text-align:center;
-    color:#fff;
-}
-
-.hero-text h1 {
-    font-family:Georgia, "Times New Roman", serif;
-    font-size:clamp(42px,6vw,66px);
-    margin:0 0 8px;
-    line-height:1.05;
-}
-
-.hero-text p {
-    margin:0;
-    font-size:18px;
-}
-
-
-/* =========================================================
-   SHARED
-========================================================= */
-
-.container {
-    max-width:1200px;
-    margin:auto;
-}
-
-.eyebrow {
-    text-transform:uppercase;
-    letter-spacing:4px;
-    color:var(--red);
-    font-size:12px;
-    font-weight:bold;
-    margin-bottom:8px;
-}
-
-.section-title {
-    font-family:Georgia, "Times New Roman", serif;
-    color:var(--navy);
-    font-size:clamp(34px,5vw,50px);
-    line-height:1.12;
-    margin:0 0 15px;
-}
-
-.section-description {
-    max-width:850px;
-    margin:auto;
-    color:var(--gray);
-    font-size:17px;
-}
-
-.section-heading {
-    text-align:center;
-    margin-bottom:42px;
-}
-
-
-/* =========================================================
-   INTRO
-========================================================= */
-
-.intro {
-    background:var(--cream);
-    text-align:center;
-    padding:60px 25px 35px;
-}
-
-
-/* =========================================================
-   QUICK LINKS
-========================================================= */
-
-.quick-section {
-    background:var(--cream);
-    padding:15px 25px 65px;
-}
-
-.quick-grid {
-    max-width:1150px;
-    margin:auto;
-    display:grid;
-    grid-template-columns:repeat(3,1fr);
-    gap:16px;
-}
-
-.quick-card {
-    background:white;
-    border:1px solid #e0e7e7;
-    border-radius:14px;
-    padding:24px 18px;
-    text-align:center;
-    text-decoration:none;
-    transition:.25s;
-}
-
-.quick-card:hover {
-    transform:translateY(-4px);
-    box-shadow:0 12px 28px rgba(0,0,0,.08);
-}
-
-.quick-icon {
-    font-size:35px;
-}
-
-.quick-card h3 {
-    margin:7px 0 4px;
-    color:var(--navy);
-    font-family:Georgia,serif;
-    font-size:19px;
-}
-
-.quick-card p {
-    margin:0;
-    color:var(--gray);
-    font-size:13px;
-}
-
-
-/* =========================================================
-   RESOURCE SECTIONS
-========================================================= */
-
-.resources {
-    padding:75px 25px;
-}
-
-.resources.alt {
-    background:var(--sage);
-}
-
-.resources.cream {
-    background:var(--cream);
-}
-
-.resource-grid {
-    max-width:1200px;
-    margin:auto;
-    display:grid;
-    grid-template-columns:repeat(3,1fr);
-    gap:25px;
-}
-
-.card {
-    background:white;
-    border:1px solid #e1e6e7;
-    border-radius:16px;
-    padding:27px;
-    display:flex;
-    flex-direction:column;
-    box-shadow:0 6px 20px rgba(0,0,0,.05);
-    transition:.25s;
-}
-
-.card:hover {
-    transform:translateY(-4px);
-    box-shadow:0 12px 30px rgba(0,0,0,.09);
-}
-
-.card-icon {
-    width:58px;
-    height:58px;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    background:var(--blue-light);
-    border-radius:13px;
-    font-size:30px;
-    margin-bottom:14px;
-}
-
-.card-label {
-    color:var(--red);
-    text-transform:uppercase;
-    letter-spacing:2px;
-    font-size:10px;
-    font-weight:bold;
-}
-
-.card h3 {
-    font-family:Georgia,serif;
-    color:var(--navy);
-    font-size:23px;
-    line-height:1.2;
-    margin:7px 0 10px;
-}
-
-.card p {
-    color:var(--gray);
-    font-size:14px;
-    margin-top:0;
-}
-
-.details {
-    border-top:1px solid #eee;
-    padding-top:14px;
-    margin-top:auto;
-}
-
-.detail {
-    margin:7px 0;
-    font-size:13px;
-    color:#465760;
-}
-
-.detail strong {
-    color:var(--navy);
-}
-
-.detail a {
-    color:var(--navy);
-    text-decoration:none;
-}
-
-.detail a:hover {
-    text-decoration:underline;
-}
-
-
-/* =========================================================
-   BUTTONS
-========================================================= */
-
-.buttons {
-    display:flex;
-    flex-wrap:wrap;
-    gap:9px;
-    margin-top:18px;
-}
-
-.button {
-    display:inline-block;
-    padding:10px 15px;
-    border-radius:6px;
-    font-size:12px;
-    font-weight:bold;
-    text-decoration:none;
-}
-
-.button-primary {
-    background:var(--navy);
-    color:white;
-}
-
-.button-primary:hover {
-    background:#0a4b78;
-}
-
-.button-light {
-    background:#eaf1f2;
-    color:var(--navy);
-}
-
-.button-green {
-    background:var(--green);
-    color:white;
-}
-
-.button-red {
-    background:var(--red);
-    color:white;
-}
-
-
-/* =========================================================
-   EMERGENCY BOX
-========================================================= */
-
-.emergency-section {
-    padding:65px 25px;
-    background:#fff;
-}
-
-.emergency-box {
-    max-width:1050px;
-    margin:auto;
-    border-left:7px solid var(--red);
-    background:#fff8f8;
-    border-radius:14px;
-    padding:35px;
-    box-shadow:0 5px 20px rgba(0,0,0,.05);
-}
-
-.emergency-box h2 , 
-
-.emergency-box h1 {
-    font-family:Georgia,serif;
-    color:var(--navy);
-    margin-top:0;
-}
-
-.emergency-grid {
-    display:grid;
-    grid-template-columns:repeat(2,1fr);
-    gap:20px;
-    margin-top:25px;
-}
-
-.emergency-item {
-    background:white;
-    border-radius:11px;
-    padding:20px;
-    border:1px solid #eddede;
-}
-
-.emergency-item h3 {
-    color:var(--navy);
-    margin-top:0;
-    margin-bottom:5px;
-}
-
-.emergency-item p {
-    margin:3px 0;
-    font-size:14px;
-    color:var(--gray);
-}
-
-
-/* =========================================================
-   PET OWNER TIPS
-========================================================= */
-
-.tips {
-    padding:70px 25px;
-    background:var(--sage);
-}
-
-.tip-grid {
-    max-width:1100px;
-    margin:auto;
-    display:grid;
-    grid-template-columns:repeat(3,1fr);
-    gap:20px;
-}
-
-.tip {
-    background:white;
-    border-radius:14px;
-    padding:26px;
-}
-
-.tip-icon {
-    font-size:34px;
-}
-
-.tip h3 {
-    color:var(--navy);
-    font-family:Georgia,serif;
-    margin:8px 0;
-}
-
-.tip p {
-    margin:0;
-    font-size:14px;
-    color:var(--gray);
-}
-
-
-/* =========================================================
-   CTA
-========================================================= */
-
-.cta {
-    background:linear-gradient(135deg,var(--navy),#0a4a77);
-    color:white;
-    text-align:center;
-    padding:75px 25px;
-}
-
-.cta .eyebrow {
-    color:#ffc2c6;
-}
-
-.cta h2 , 
-
-.cta h1 {
-    font-family:Georgia,serif;
-    font-size:42px;
-    margin:5px 0 14px;
-}
-
-.cta p {
-    max-width:760px;
-    margin:0 auto 25px;
-    color:#dce9ef;
-}
-
-
-/* =========================================================
-   FOOTER
-========================================================= */
-
-footer {
-    background:linear-gradient(135deg,#03233e,#063b62);
-    color:#fff;
-    padding:55px 25px 20px;
-}
-
-.footer-grid {
-    max-width:1150px;
-    margin:auto;
-    display:grid;
-    grid-template-columns:1.5fr .8fr 1.2fr;
-    gap:60px;
-}
-
-.footer-brand {
-    display:flex;
-    align-items:center;
-    gap:15px;
-}
-
-.footer-brand img {
-    width:90px;
-    height:90px;
-    object-fit:cover;
-    border-radius:5px;
-}
-
-.footer-brand h2 , 
-
-.footer-brand h1 {
-    margin:0;
-}
-
-.footer-brand small {
-    font-size:9px;
-    letter-spacing:2px;
-}
-
-.footer-about, 
-.footer-contact {
-    color:#d6e2e9;
-    font-size:14px;
-}
-
-.footer-about {
-    max-width:380px;
-    margin-top:18px;
-}
-
-.footer-heading {
-    font-weight:bold;
-    margin-bottom:12px;
-}
-
-.footer-links a {
-    display:block;
-    color:#e2edf1;
-    text-decoration:none;
-    margin:7px 0;
-    font-size:14px;
-}
-
-.footer-links a:hover {
-    color:white;
-    text-decoration:underline;
-}
-
-.footer-email {
-    color:white;
-    text-decoration:none;
-    font-weight:bold;
-}
-
-.footer-bottom {
-    max-width:1150px;
-    margin:40px auto 0;
-    padding-top:20px;
-    border-top:1px solid rgba(255,255,255,.2);
-    text-align:center;
-    color:#c6d6df;
-    font-size:12px;
-}
-
-
-/* =========================================================
-   RESPONSIVE
-========================================================= */
-
-@media(max-width:1180px) {
-
-    .navbar {
-        flex-direction:column;
-        padding-bottom:15px;
-    }
-
-    .nav-logo {
-        min-width:auto;
-    }
-
-    .nav-links {
-        flex-wrap:wrap;
-        justify-content:center;
-    }
-
-    .nav-links a {
-        padding:5px 0;
-    }
-}
-
-@media(max-width:1050px) {
-
-    .quick-grid, 
-    .resource-grid, 
-    .tip-grid {
-        grid-template-columns:repeat(2,1fr);
-    }
-}
-
-@media(max-width:900px) {
-
-    .footer-grid {
-        grid-template-columns:1fr;
-    }
-}
-
-@media(max-width:650px) {
-
-    .quick-grid, 
-    .resource-grid, 
-    .tip-grid, 
-    .emergency-grid {
-        grid-template-columns:1fr;
-    }
-
-    .nav-brand-text {
-        display:none;
-    }
-
-    .hero img {
-        min-height:260px;
-        object-fit:cover;
-    }
-}
-
-
-      /* Consistent Loving Longmont hero — matches home page */
-      .hero { width: 100%; min-height: 0 !important; padding: 0 !important; display: block !important; background: var(--cream, #fffaf1) !important; position: relative; }
-      .hero img { width: 100% !important; height: auto !important; max-height: 700px !important; min-height: 0 !important; object-fit: cover !important; object-position: center !important; display: block !important; }
-    
-/* Canonical Loving Longmont footer */
-footer{background:linear-gradient(135deg,#03233e,#063b62);color:white;padding:55px 25px 20px}
-.footer-grid{max-width:1150px;margin:auto;display:grid;grid-template-columns:1.5fr .8fr 1.2fr;gap:60px}
-.footer-logo-area{display:flex;align-items:center;gap:15px}
-.footer-logo-area h2, 
-.footer-logo-area h1{margin:0;font-size:25px}
-.footer-logo-area small{font-size:9px;letter-spacing:2px}
-.footer-about{max-width:380px;color:#d5e1e8;font-size:14px;margin-top:18px}
-.footer-heading{font-weight:bold;font-size:16px;margin-bottom:13px}
-.footer-links a{display:block;text-decoration:none;color:#e1ebf0;font-size:14px;margin:7px 0}
-.footer-links a:hover{color:white;text-decoration:underline}
-.footer-contact{color:#e1ebf0;font-size:14px}
-.footer-email{display:inline-block;margin-top:8px;color:white;text-decoration:none;font-weight:bold}
-.footer-bottom{max-width:1150px;margin:40px auto 0;padding-top:20px;border-top:1px solid rgba(255,255,255,.2);text-align:center;color:#c5d5df;font-size:12px}
-.red-heart{color:var(--red,#c8101e)}
-@media(max-width:900px){.footer-grid{grid-template-columns:1fr}}
-
-/* Six distinct animal category cards in one desktop row. */
-.quick-section .quick-grid[data-ll-visual-grid]{grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:18px!important;max-width:1280px}
-.quick-section .quick-card[data-ll-visual-card] h3{font-size:17px!important}
-.quick-section .quick-card[data-ll-visual-card] p{font-size:13px!important}
-.quick-section .quick-card .ll-visual-image{margin-bottom:10px;border-radius:10px}
-.quick-section{padding-bottom:32px}
-@media(max-width:1050px){.quick-section .quick-grid[data-ll-visual-grid]{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
-@media(max-width:600px){.quick-section .quick-grid[data-ll-visual-grid]{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:16px!important}}
 </style>
-<link href="assets/live-header.css" rel="stylesheet">
-
-<link href="assets/live/business-profile.css?v=20261018-research" rel="stylesheet">
-<link href="assets/visual-cards.css?v=20261013-bee-hugger-fill" rel="stylesheet"><style id="animals-compact-layout">
-/* Compact spacing for the animal guide, including connected listings. */
-.animals-compact .intro{padding:30px 24px 20px}
-.animals-compact .section-title{font-size:clamp(28px,3.5vw,38px);margin-bottom:10px}
-.animals-compact .section-description{max-width:1000px;font-size:16px}
-.animals-compact .quick-section{padding:8px 24px 24px}
-.animals-compact .resources,.animals-compact .tips,.animals-compact .emergency-section{padding:32px 24px}
-.animals-compact .section-heading{margin-bottom:22px}
-.animals-compact .eyebrow{margin-bottom:6px;letter-spacing:2px}
-.animals-compact [data-ll-visual-grid]{row-gap:18px!important;column-gap:22px!important}
-.animals-compact [data-ll-visual-card]{padding-bottom:6px!important}
-.animals-compact [data-ll-visual-card] .ll-visual-image{margin-bottom:9px;aspect-ratio:2/1}
-.animals-compact [data-ll-visual-card] h3{font-size:18px!important;margin-bottom:7px!important}
-.animals-compact [data-ll-visual-card] p{margin-bottom:8px!important;line-height:1.45!important}
-.animals-compact [data-ll-visual-card] .business-links{margin-top:7px!important}
-.animals-compact .quick-section .quick-grid{gap:16px!important}
-.animals-compact .emergency-box{max-width:1280px;padding:22px}
-.animals-compact .emergency-box>h2{font-size:30px;margin-bottom:10px}
-.animals-compact .emergency-box>p{margin:0 0 12px}
-.animals-compact .emergency-grid{margin-top:18px}
-.animals-compact .cta{padding:32px 24px}
-.animals-compact .cta h2{font-size:32px;margin-bottom:12px}
-.animals-compact .cta p{margin-bottom:16px}
-.animals-compact .ll-connected-spotlights,.animals-compact .ll-connected-directory{margin:22px auto;padding:18px}
-.animals-compact .resources,.animals-compact .emergency-section{scroll-margin-top:145px}
-@media(max-width:650px){.animals-compact .resources,.animals-compact .tips,.animals-compact .emergency-section{padding:24px 20px}.animals-compact .intro{padding:24px 20px 16px}.animals-compact .section-heading{margin-bottom:18px}.animals-compact .emergency-box{padding:18px}.animals-compact .quick-section{padding:8px 20px 22px}}
-</style><style id="rescue-aligned-layout">
-#help-animals .resource-grid{align-items:stretch!important}
-#help-animals .resource-grid>article.card{display:flex!important;flex-direction:column}
-#help-animals article.card .ll-visual-image{flex:none;aspect-ratio:16/9!important;background:#fff}
-#help-animals article.card .business-body{display:flex;flex-direction:column;flex:1}
-#help-animals article.card h3{min-height:3.66em}
-#help-animals article.card .business-description{min-height:4.5em}
-#help-animals article.card .business-links{margin-top:auto!important;padding-top:8px!important}
-#help-animals .rescue-help-note{max-width:1280px;margin:20px auto 0;padding:16px 20px;border-left:4px solid #347455;border-radius:8px;background:#fffaf1}
-#help-animals .rescue-help-note h3{font:700 19px/1.25 Georgia,serif;color:#123f34;margin:0 0 8px}
-#help-animals .rescue-help-note p{font-size:14px;margin:0 0 12px}
-#help-animals .rescue-help-links{display:flex;flex-wrap:wrap;gap:10px 22px;font-size:13px;color:#123f34}
-#help-animals img[src$="rescue-horse.webp"]{object-position:70% center!important}
-</style><link rel="stylesheet" href="assets/compact-directory.css?v=20261016-compact"><link rel="stylesheet" href="assets/navigation.css?v=shared-chrome-20261117">
+<link rel="stylesheet" href="assets/navigation.css?v=shared-chrome-20261117">
 <link rel="stylesheet" href="assets/footer.css?v=shared-chrome-20261117">
 <script defer src="assets/live-header.js?v=shared-chrome-20261117"></script>
 </head>
-<body class="animals-compact">
+<body class="animals-directory-page">
 <!-- =========================================================
      HEADER
 ========================================================= -->
 <header class="ll-live-header lln-header" data-navigation-version="20261016">
 <div class="lln-brandrow"><a class="lln-brand" href="index.html" aria-label="Loving Longmont home"><span class="lln-wordmark">Loving Longmont<span class="lln-heart" aria-hidden="true">♥</span></span></a><form class="lln-search" action="search.html" role="search"><label class="lln-sr" for="lln-search">Search Loving Longmont</label><input id="lln-search" name="q" type="search" placeholder="Search Loving Longmont"><button type="submit" aria-label="Search">Search</button></form><div class="lln-utility"><a href="about.html">About</a><a href="contact.html">Contact</a><a href="https://www.facebook.com/share/14qusKUCj3m/?mibextid=wwXIfr">Facebook</a><a class="lln-visibility-cta" href="https://mktvisibility.com/visibility-check.html">Get Your Visibility Check</a></div></div>
 <button class="lln-toggle" type="button" aria-expanded="false" aria-controls="lln-main" aria-label="Menu" hidden>☰</button><nav class="lln-main" id="lln-main" aria-label="Main navigation"><a href="index.html">Home</a><details class="lln-drop lln-directory"><summary>Local Directory</summary><div class="lln-panel lln-mega"><section><h2>Shop & Eat</h2><a href="food-drink.html">Food & Drink</a><a href="shopping-specialty-stores.html">Shopping</a><a href="home-garden-gifts.html">Home, Garden & Gifts</a><a href="books-comics-games.html">Books, Comics & Games</a></section><section><h2>Create & Explore</h2><a href="arts-crafts-makers.html">Arts, Crafts & Makers</a><a href="music-entertainment.html">Music & Entertainment</a><a href="classes-learning.html">Classes & Learning</a><a href="outdoor-recreation-adventure.html">Outdoor Recreation</a><a href="sports-fitness-equipment.html">Sports & Fitness</a></section><section><h2>Services & Essentials</h2><a href="farms-local-essentials.html">Farms & Local Essentials</a><a href="professional-business-services.html">Professional Services</a><a href="health-wellness.html">Health & Wellness</a><a href="animals.html">Animals & Pets</a></section><a class="lln-all" href="directory.html">View All Categories →</a><a class="lln-all" href="businesses.html">Browse All Businesses →</a></div></details><details class="lln-drop"><summary>Things to Do</summary><div class="lln-panel"><a href="things-to-do.html">All Things to Do</a><a href="outdoor-recreation-adventure.html">Outdoor Adventures</a><a href="classes-learning.html">Classes & Learning</a><a href="music-entertainment.html">Music & Entertainment</a><a href="history.html">Longmont History</a><a href="spotlight.html">In the Spotlight</a></div></details><a href="events.html">Events</a><a href="https://mktvisibility.com/visibility-check.html">Visibility Check</a><details class="lln-drop"><summary>Community</summary><div class="lln-panel"><a href="community.html">Community Overview</a><a href="jobs.html">Jobs & Training</a><a href="animals.html">Animals & Pets</a><a href="food-assistance-basic-needs.html">Food & Basic Needs</a><a href="faith-spirituality.html">Faith & Spirituality</a><a href="find-a-local-volunteer-opportunity.html">Volunteer Opportunities</a></div></details><details class="lln-drop"><summary>Get Involved</summary><div class="lln-panel"><a href="request-free-profile.html">Add a Business</a><a href="become-a-contributor.html">Share Stories & Photos</a><a href="media-kit.html">Media & Sharing Kit</a></div></details><a class="lln-business-nav-link" href="request-free-profile.html">Claim or Add Your Business</a></nav></header>
+<main id="animal-guide">
 <section aria-label="Longmont community parade" class="ll-live-banner"><img alt="Watercolor illustration adapted from a Longmont community parade, with local people at Coffman Street." fetchpriority="high" height="724" sizes="100vw" src="assets/longmont-parade-panorama.webp" srcset="assets/longmont-parade-panorama-small.webp 1050w, assets/longmont-parade-panorama.webp 2172w" width="2172"/></section>
 
 <!-- =========================================================
@@ -810,398 +77,197 @@ footer{background:linear-gradient(135deg,#03233e,#063b62);color:white;padding:55
 <section class="intro ll-directory-intro">
 <div class="container">
 <div class="eyebrow">
-Furry • Feathered • Scaly • Wild
+People • Features • Local • Pets
 </div>
 <h1 class="section-title">Animals &amp; Pets</h1>
 <p class="section-description category-introduction">Find people and places that care for Longmont’s animals—from veterinary teams and neighborhood pet shops to sitters, boarding services and rescue organizations. Explore care for your own pets, ways to help wildlife, and opportunities to meet or support animals nearby.</p>
 </div>
 </section>
-<!-- =========================================================
-     QUICK NAVIGATION
-========================================================= -->
-<section class="quick-section">
-<div class="quick-grid" data-ll-visual-grid="">
-<a class="quick-card" data-ll-visual-card="" href="#help-animals"><div class="ll-visual-image" data-image-kind="art" data-image-tone="light"><img alt="Illustration for Help Animals" src="assets/art/wildlife.webp"></div>
-<h3>Help Animals</h3>
-<p>
-Shelters, rescues, wildlife rehabilitation and volunteering.
-</p>
-</a>
-<a class="quick-card" data-ll-visual-card="" href="#visit-animals"><div class="ll-visual-image" data-image-kind="art" data-image-tone="light"><img alt="Illustration for Visit Animals" src="assets/art/farm.webp"></div>
-<h3>Visit Animals</h3>
-<p>
-Farms, rescued animals, horses and family experiences.
-</p>
-</a>
-<a class="quick-card" data-ll-visual-card="" href="#veterinarians"><div class="ll-visual-image" data-image-kind="art" data-image-tone="light"><img alt="Illustration for Veterinarians" src="assets/art/animals-veterinary.webp"></div>
-<h3>Veterinarians</h3>
-<p>
-Independent and locally focused veterinary practices.
-</p>
-</a>
-<a class="quick-card" data-ll-visual-card="" href="#pet-supplies"><div class="ll-visual-image" data-image-kind="art" data-image-tone="light"><img alt="Illustration for Pet Supplies" src="assets/art/animals-supplies.webp"></div>
-<h3>Pet Supplies</h3>
-<p>
-Local alternatives to large national pet-store chains.
-</p>
-</a>
-<a class="quick-card" data-ll-visual-card="" href="#pet-care"><div class="ll-visual-image" data-image-kind="art" data-image-tone="light"><img alt="Illustration for Pet Sitting &amp; Boarding" src="assets/art/animals-sitting.webp"></div>
-<h3>Pet Sitting &amp; Boarding</h3>
-<p>
-Local sitters, dog walkers, kennels and home care.
-</p>
-</a>
-<a class="quick-card" data-ll-visual-card="" href="#emergency"><div class="ll-visual-image" data-image-kind="art" data-image-tone="light"><img alt="Illustration for Lost or Injured Animal" src="assets/art/animals-lost-animal.webp"></div>
-<h3>Lost or Injured Animal</h3>
-<p>
-Emergency, wildlife and lost-pet resources.
-</p>
-</a>
-</div>
+<nav class="animal-jump" aria-label="Animal directory categories">
+<a href="#help-animals">Animal Help</a>
+<a href="#pet-care">Grooming &amp; Pet Care</a>
+<a href="#pet-supplies">Pet Supplies</a>
+<a href="#visit-animals">Places to See Animals</a>
+<a href="#veterinarians">Veterinary Care</a>
+</nav>
+<div class="animal-directory">
+<section class="animal-group" aria-labelledby="help-animals">
+<div class="animal-cell" data-name="Colorado Horse Rescue">
+<h2 id="help-animals">Animal Help &amp; Resources</h2>
+<article class="animal-card"><a href="colorado-horse-rescue.html"><img src="https://mktvisibility.github.io/LovingLongmont/assets/official/profile-repair/colorado-horse-rescue-photo.webp" alt="" loading="lazy" width="360" height="203"><span>Colorado Horse Rescue</span></a>
+</article></div>
+<div class="animal-cell" data-name="Colorado Reptile Humane Society">
+<article class="animal-card"><a href="colorado-reptile-humane-society.html"><img src="https://pktdrttrqtxfbmxqdrrb.supabase.co/storage/v1/object/public/animal-images/e5e26cc3-2848-4e0e-ba12-f552d36c8b24.jpg" alt="" loading="lazy" width="360" height="203"><span>Colorado Reptile Humane Society</span></a>
+<p><a href="tel:+13037762070">303-776-2070</a> · Injured reptiles &amp; amphibians</p>
+</article></div>
+<div class="animal-cell" data-name="Good Life Refuge">
+<article class="animal-card"><a href="good-life-refuge.html"><img src="https://images.squarespace-cdn.com/content/v1/5e779f50df03c7413051b7de/1585226509746-OIFXQU2GXQV600XJLIDK/OB+the+Goat?format=500w" alt="" loading="lazy" width="360" height="203"><span>Good Life Refuge</span></a>
+</article></div>
+<div class="animal-cell" data-name="Greenwood Wildlife Rehabilitation Center">
+<article class="animal-card"><a href="greenwood-wildlife-rehabilitation-center.html"><img src="https://mktvisibility.github.io/LovingLongmont/assets/official/profile-repair/greenwood-wildlife-rehabilitation-center-photo.webp" alt="" loading="lazy" width="360" height="203"><span>Greenwood Wildlife Rehabilitation Center</span></a>
+</article></div>
+<div class="animal-cell" data-name="Injured Wildlife">
+<span id="emergency" class="animal-anchor" aria-hidden="true"></span>
+<article class="animal-card"><a href="greenwood-wildlife-rehabilitation-center.html"><img src="data:image/webp;base64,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" alt="" loading="lazy" width="360" height="203"><span>Injured Wildlife</span></a>
+<p><a href="tel:+13038238455">303-823-8455</a> · Call before handling wildlife.</p>
+</article></div>
+<div class="animal-cell" data-name="Large Wildlife">
+<article class="animal-card"><a href="https://cpw.state.co.us/"><img src="data:image/webp;base64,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" alt="" loading="lazy" width="360" height="203"><span>Large Wildlife</span></a>
+<p>Colorado Parks &amp; Wildlife</p>
+</article></div>
+<div class="animal-cell" data-name="Longmont Animal Control">
+<article class="animal-card"><a href="longmont-animal-control.html"><img src="assets/official/ede3e81438c658.webp" alt="" loading="lazy" width="360" height="203"><span>Longmont Animal Control</span></a>
+<p><a href="tel:+13036518500">303-651-8500</a></p>
+</article></div>
+<div class="animal-cell" data-name="Longmont Humane Society">
+<article class="animal-card"><a href="longmont-humane-society.html"><img src="https://gvmwkltwrlqwbqegieum.supabase.co/storage/v1/object/public/cc-listing-images/e6e64b7f-9c0d-4604-b891-52ac45ccfde3/a0a84c34-56ba-5f87-aa91-a70f17c8f5c5/de8f824f-5e42-4726-bc5e-eab194473da9.jpg" alt="" loading="lazy" width="360" height="203"><span>Longmont Humane Society</span></a>
+</article></div>
+<div class="animal-cell" data-name="Lost or Found Pet">
+<article class="animal-card"><a href="https://www.longmonthumane.org/animals/lost-and-found/"><img src="assets/art/animals-lost-animal.webp" alt="" loading="lazy" width="360" height="203"><span>Lost or Found Pet</span></a>
+<p><a href="tel:+13037721232">303-772-1232</a> · Longmont Humane Society</p>
+</article></div>
+<div class="animal-cell" data-name="Pet Food Pantry">
+<article class="animal-card"><a href="https://longmonthumane.org/services/emergency-resources/"><img src="data:image/webp;base64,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" alt="" loading="lazy" width="360" height="203"><span>Pet Food Pantry</span></a>
+</article></div>
+<div class="animal-cell" data-name="Pet Licensing">
+<article class="animal-card"><a href="https://longmontcolorado.gov/public-safety/public-safety-services/animals/"><img src="data:image/webp;base64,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" alt="" loading="lazy" width="360" height="203"><span>Pet Licensing</span></a>
+</article></div>
+<div class="animal-cell" data-name="Volunteer With Animals">
+<article class="animal-card"><a href="find-a-local-volunteer-opportunity.html"><img src="data:image/webp;base64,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" alt="" loading="lazy" width="360" height="203"><span>Volunteer With Animals</span></a>
+</article></div>
 </section>
-<!-- =========================================================
-     HELP ANIMALS
-========================================================= -->
-<section class="resources alt" id="help-animals">
-<div class="section-heading">
-<div class="eyebrow">
-Rescue • Adopt • Volunteer
-</div>
-<h2 class="section-title">
-Help Animals &amp; Wildlife
-</h2>
-<p class="section-description">
-Adopt, foster, volunteer, donate or find professional help
-for an animal in need.
-</p>
-</div>
-<div class="resource-grid" data-ll-visual-grid="">
-<!-- LONGMONT HUMANE -->
-<article class="card" data-business-category="Animal Shelter" data-ll-visual-card=""><div class="ll-visual-image" data-image-kind="photo" data-image-tone="light" data-image-source="https://longmonthumane.org/"><a aria-label="Longmont Humane Society" class="button button-primary" href="longmont-humane-society.html"><img src="https://gvmwkltwrlqwbqegieum.supabase.co/storage/v1/object/public/cc-listing-images/e6e64b7f-9c0d-4604-b891-52ac45ccfde3/a0a84c34-56ba-5f87-aa91-a70f17c8f5c5/de8f824f-5e42-4726-bc5e-eab194473da9.jpg" alt="Longmont Humane Society" loading="lazy"></a></div><div class="business-body"><h3><a href="longmont-humane-society.html">Longmont Humane Society</a></h3><p class="business-description">Longmont's primary nonprofit animal shelter provides adoption,
-lost-and-found services, pet rehoming resources, dog training,
-veterinary care, fostering, volunteering and humane education.</p><div class="business-links"><a class="business-button" href="longmont-humane-society.html">View Business Page →</a></div></div></article>
-<!-- COLORADO HORSE RESCUE -->
-<article class="card" data-business-category="Horse Rescue" data-ll-visual-card=""><div class="ll-visual-image" data-image-kind="image" data-image-tone="light" data-image-source="https://chr.org/"><a aria-label="Colorado Horse Rescue" class="button button-primary" href="colorado-horse-rescue.html"><img src="https://mktvisibility.github.io/LovingLongmont/assets/official/profile-repair/colorado-horse-rescue-photo.webp" alt="Photo from the official website of Colorado Horse Rescue" loading="lazy"></a></div><div class="business-body"><h3><a href="colorado-horse-rescue.html">Colorado Horse Rescue</a></h3><p class="business-description">Colorado Horse Rescue has been helping at-risk horses since
-1986. The organization provides rehabilitation, adoption,
-foster support and education while helping horses transition
-into safe homes.</p><div class="business-links"><a class="business-button" href="colorado-horse-rescue.html">View Business Page →</a></div></div></article>
-<!-- GOOD LIFE REFUGE -->
-<article class="card" data-business-category="Farm Animal Sanctuary" data-ll-visual-card=""><div class="ll-visual-image" data-image-kind="photo" data-image-tone="light"><a aria-label="Good Life Refuge" class="button button-primary" href="good-life-refuge.html"><img src="https://images.squarespace-cdn.com/content/v1/5e779f50df03c7413051b7de/1585226509746-OIFXQU2GXQV600XJLIDK/OB+the+Goat?format=500w" alt="Good Life Refuge" loading="lazy"></a></div><div class="business-body"><h3><a href="good-life-refuge.html">Good Life Refuge</a></h3><p class="business-description">A Longmont nonprofit sanctuary providing a safe forever home
-for rescued farm animals. Good Life Refuge cares for over 60
-animals and relies on volunteers and donors to support their
-residents.</p><div class="business-links"><a class="business-button" href="good-life-refuge.html">View Business Page →</a></div></div></article>
-<!-- GREENWOOD -->
-<article class="card" data-business-category="Wildlife Rehabilitation" data-ll-visual-card=""><div class="ll-visual-image" data-image-kind="photo" data-image-tone="light"><a aria-label="Greenwood Wildlife Rehabilitation Center" class="button button-primary" href="greenwood-wildlife-rehabilitation-center.html"><img src="https://mktvisibility.github.io/LovingLongmont/assets/official/profile-repair/greenwood-wildlife-rehabilitation-center-photo.webp" alt="Photo from the official website of Greenwood Wildlife Rehabilitation Center" loading="lazy"></a></div><div class="business-body"><h3><a href="greenwood-wildlife-rehabilitation-center.html">Greenwood Wildlife Rehabilitation Center</a></h3><p class="business-description">Greenwood rehabilitates orphaned, injured and sick wild
-birds, mammals and waterfowl from across the Front Range.
-Call before attempting to rescue or transport wildlife.</p><div class="business-links"><a class="business-button" href="greenwood-wildlife-rehabilitation-center.html">View Business Page →</a></div></div></article>
-<!-- REPTILE HUMANE -->
-<article class="card" data-business-category="Reptile &amp; Amphibian Rescue" data-ll-visual-card=""><div class="ll-visual-image" data-image-kind="photo" data-image-tone="light"><a aria-label="Colorado Reptile Humane Society" href="colorado-reptile-humane-society.html"><img src="https://pktdrttrqtxfbmxqdrrb.supabase.co/storage/v1/object/public/animal-images/e5e26cc3-2848-4e0e-ba12-f552d36c8b24.jpg" alt="Colorado Reptile Humane Society" loading="lazy"></a></div><div class="business-body"><h3><a href="colorado-reptile-humane-society.html">Colorado Reptile Humane Society</a></h3><p class="business-description">This Longmont-area nonprofit specializes in reptiles and
-amphibians, providing sheltering, adoption, education and
-care guidance for animals with highly specialized needs.
-CoRHS also rehabilitates Colorado-native reptiles and amphibians,
-helping wildlife in need of specialized care.</p><div class="business-links"><a class="business-button" href="colorado-reptile-humane-society.html">View Business Page →</a></div></div></article>
-<!-- ANIMAL CONTROL -->
-<article class="card" data-business-category="City Animal Services" data-ll-visual-card=""><div class="ll-visual-image" data-image-kind="logo" data-image-tone="light"><a aria-label="Longmont Animal Control" class="button button-primary" href="longmont-animal-control.html"><img alt="Longmont Animal Control" src="assets/official/ede3e81438c658.webp"></a></div><div class="business-body"><h3><a href="longmont-animal-control.html">Longmont Animal Control</a></h3><p class="business-description">Longmont Animal Control handles domestic animal concerns,
-certain wildlife calls, pet licensing, animal bites,
-lost-animal issues and animal-related ordinance enforcement.</p><div class="business-links"><a class="business-button" href="longmont-animal-control.html">View Business Page →</a></div></div></article>
-</div>
-<aside class="rescue-help-note" aria-labelledby="reptile-help-heading"><h3 id="reptile-help-heading">Found an Injured Reptile or Amphibian?</h3><p>For injured or orphaned reptiles and amphibians, contact Colorado Reptile Humane Society (CoRHS) or Rocky Mountain Wildlife Alliance.</p><div class="rescue-help-links"><a href="https://corhs.org/" target="_blank" rel="noopener noreferrer">Colorado Reptile Humane Society →</a><a href="https://www.rmwalliance.org/" target="_blank" rel="noopener noreferrer">Rocky Mountain Wildlife Alliance →</a></div></aside>
+<section class="animal-group" aria-labelledby="pet-care">
+<div class="animal-cell" data-name="Bark Me Beautiful">
+<h2 id="pet-care">Grooming &amp; Pet Care</h2>
+<article class="animal-card"><a href="bark-me-beautiful.html"><img src="assets/official/new-listings/bark-me-beautiful-photo.webp" alt="" loading="lazy" width="360" height="203"><span>Bark Me Beautiful</span></a>
+</article></div>
+<div class="animal-cell" data-name="Cottage Kennels Farm">
+<article class="animal-card"><a href="cottage-kennels-farm.html"><img src="https://mktvisibility.github.io/LovingLongmont/assets/official/profile-repair/cottage-kennels-farm-photo.webp" alt="" loading="lazy" width="360" height="203"><span>Cottage Kennels Farm</span></a>
+</article></div>
+<div class="animal-cell" data-name="Paw Au Pair">
+<article class="animal-card"><a href="paw-au-pair.html"><img src="https://mktvisibility.github.io/LovingLongmont/assets/official/profile-repair/paw-au-pair-photo.webp" alt="" loading="lazy" width="360" height="203"><span>Paw Au Pair</span></a>
+</article></div>
+<div class="animal-cell" data-name="Rocky Mountain Kennels">
+<article class="animal-card"><a href="rocky-mountain-kennels.html"><img src="assets/art/pets.webp" alt="" loading="lazy" width="360" height="203"><span>Rocky Mountain Kennels</span></a>
+</article></div>
+<div class="animal-cell" data-name="Twin Peaks Pet Care">
+<article class="animal-card"><a href="twin-peaks-pet-care.html"><img src="https://gvmwkltwrlqwbqegieum.supabase.co/storage/v1/object/public/cc-listing-images/e6e64b7f-9c0d-4604-b891-52ac45ccfde3/6b9f40e1-37dc-5ab6-9344-f3021209d673/01ddf16f-4cbf-447a-9644-258706795b83.jpg" alt="" loading="lazy" width="360" height="203"><span>Twin Peaks Pet Care</span></a>
+</article></div>
+<div class="animal-cell" data-name="Whispering Pines Pet Resort">
+<article class="animal-card"><a href="whispering-pines-pet-resort.html"><img src="https://mktvisibility.github.io/LovingLongmont/assets/official/profile-repair/whispering-pines-pet-resort-photo.webp" alt="" loading="lazy" width="360" height="203"><span>Whispering Pines Pet Resort</span></a>
+</article></div>
 </section>
-<!-- =========================================================
-     VISIT ANIMALS
-========================================================= -->
-<section class="resources" id="visit-animals">
-<div class="section-heading">
-<div class="eyebrow">
-Meet • Learn • Explore
-</div>
-<h2 class="section-title">
-Places to See Animals
-</h2>
-<p class="section-description">
-Longmont has several farms and sanctuaries where families
-can meet animals, learn about agriculture and enjoy time outside.
-</p>
-</div>
-<div class="resource-grid" data-ll-visual-grid="">
-<!-- SUNFLOWER -->
-<article class="card" data-business-category="Farm Animals" data-ll-visual-card=""><div class="ll-visual-image" data-image-kind="existing" data-image-tone="light"><a aria-label="Sunflower Farm" class="button button-primary" href="sunflower-farm.html"><img src="https://mktvisibility.github.io/LovingLongmont/sunflowerfarm.png" alt="Sunflower Farm" loading="lazy"></a></div><div class="business-body"><h3><a href="sunflower-farm.html">Sunflower Farm</a></h3><p class="business-description">Farmfest visitors can meet goats, sheep, cows, horses,
-llamas, chickens and other farm animals while exploring
-play areas, tractors, hay bales and the working farm.</p><div class="business-links"><a class="business-button" href="sunflower-farm.html">View Business Page →</a></div></div></article>
-<!-- BEE HUGGER -->
-<article class="card" data-business-category="Family Farm" data-ll-live-business="ab70f6a2-9597-56ce-a256-162c17eb9fb2" data-ll-placement="directory" data-ll-visual-card=""><div class="ll-visual-image" data-image-kind="existing" data-image-tone="light"><a aria-label="The Bee Hugger Farm" class="button button-primary" href="the-bee-hugger-farm.html"><img src="https://static.wixstatic.com/media/646d3b_1f680794b7444d01aa3858b487294198~mv2.jpg/v1/fill/w_499,h_487,fp_0.50_0.50,q_80,usm_0.66_1.00_0.01,enc_auto/646d3b_1f680794b7444d01aa3858b487294198~mv2.jpg" alt="The Bee Hugger Farm" loading="lazy"></a></div><div class="business-body"><h3><a href="the-bee-hugger-farm.html">The Bee Hugger Farm</a></h3><p class="business-description">A quirky six-acre family farm with bees, horses, goats,
-pigs, chickens, peacocks, U-Pick sunflowers, pumpkins, local honey
-and more. Visitors can feed animals, climb tractors and explore the
-property. Check the website and social media for pony rides,
-storytimes and other special events.</p><div class="business-links"><a class="business-button" href="the-bee-hugger-farm.html">View Business Page →</a></div></div></article>
-<!-- AG HERITAGE -->
-<article class="card" data-business-category="Historic Farm" data-ll-visual-card=""><div class="ll-visual-image" data-image-kind="existing" data-image-tone="light"><a aria-label="Agricultural Heritage Center" class="button button-primary" href="agricultural-heritage-center.html"><img src="https://assets.bouldercounty.gov/wp-content/uploads/2017/03/ag-heritage-center-05.jpg" alt="Agricultural Heritage Center" loading="lazy"></a></div><div class="business-body"><h3><a href="agricultural-heritage-center.html">Agricultural Heritage Center</a></h3><p class="business-description">Explore Boulder County's agricultural history while
-seeing seasonal farm animals including chickens, pigs,
-horses and goats.</p><div class="business-links"><a class="business-button" href="agricultural-heritage-center.html">View Business Page →</a></div></div></article>
-<!-- GOOD LIFE TOURS -->
-<article class="card" data-business-category="Rescued Farm Animals" data-ll-visual-card=""><div class="ll-visual-image" data-image-kind="logo" data-image-tone="light"><a aria-label="Good Life Refuge Kindness Tours" class="button button-primary" href="good-life-refuge.html#plan-visit"><img alt="Good Life Refuge Kindness Tours" src="assets/official/3e395421669543.webp"></a></div><div class="business-body"><h3><a href="good-life-refuge.html#plan-visit">Good Life Refuge Kindness Tours</a></h3><p class="business-description">Meet rescued pigs, chickens, cows, alpacas, ducks,
-goats and other sanctuary residents while learning
-their stories during a guided tour.</p><div class="business-links"><a class="business-button" href="good-life-refuge.html#plan-visit">View Business Page →</a></div></div></article>
-<!-- HORSE RESCUE VISIT -->
-<article class="card" data-business-category="Horses" data-ll-visual-card=""><div class="ll-visual-image" data-image-kind="art" data-image-tone="light"><a aria-label="Visit Colorado Horse Rescue" class="button button-primary" href="colorado-horse-rescue.html#plan-visit"><img alt="Illustration for Visit Colorado Horse Rescue" src="assets/art/farm.webp"></a></div><div class="business-body"><h3><a href="colorado-horse-rescue.html#plan-visit">Visit Colorado Horse Rescue</a></h3><p class="business-description">Meet horses cared for by Colorado's longest-standing
-horse rescue and learn about rehabilitation, adoption
-and responsible equine care.</p><div class="business-links"><a class="business-button" href="colorado-horse-rescue.html#plan-visit">View Business Page →</a></div></div></article>
-</div>
+<section class="animal-group" aria-labelledby="pet-supplies">
+<div class="animal-cell" data-name="Dee-O-Gee Longmont">
+<h2 id="pet-supplies">Pet Supplies</h2>
+<article class="animal-card"><a href="dee-o-gee-longmont.html"><img src="https://earthwisepet.com/assets/about-counter-Bu3xoDnZ.jpg" alt="" loading="lazy" width="360" height="203"><span>Dee-O-Gee Longmont</span></a>
+</article></div>
+<div class="animal-cell" data-name="Four Paws &amp; Co.">
+<article class="animal-card"><a href="four-paws-co.html"><img src="https://fourpawsandco.com/wp-content/uploads/2023/07/Pup-In-Towel-2-768x846.jpg" alt="" loading="lazy" width="360" height="203"><span>Four Paws &amp; Co.</span></a>
+</article></div>
 </section>
-<!-- =========================================================
-     VETERINARIANS
-========================================================= -->
-<section class="resources alt" id="veterinarians">
-<div class="section-heading">
-<div class="eyebrow">
-Local Pet Healthcare
-</div>
-<h2 class="section-title">
-Longmont Veterinarians
-</h2>
-<p class="section-description">
-A selection of established, independent or locally focused
-veterinary practices serving Longmont pets.
-</p>
-</div>
-<div class="resource-grid" data-ll-visual-grid="">
-<article class="card" data-business-category="Privately Owned • Female-Led" data-ll-visual-card=""><div class="ll-visual-image" data-image-kind="photo" data-image-tone="light"><a aria-label="Longmont Small Animal Hospital" class="button button-primary" href="longmont-small-animal-hospital.html"><img src="https://mktvisibility.github.io/LovingLongmont/assets/official/profile-repair/longmont-small-animal-hospital-photo.webp" alt="Photo from the official website of Longmont Small Animal Hospital" loading="lazy"></a></div><div class="business-body"><h3><a href="longmont-small-animal-hospital.html">Longmont Small Animal Hospital</a></h3><p class="business-description">A locally owned and female-led veterinary hospital providing
-preventive care, dentistry, surgery, urgent care, diagnostics
-and care for some exotic pets.</p><div class="business-links"><a class="business-button" href="longmont-small-animal-hospital.html">View Business Page →</a></div></div></article>
-<article class="card" data-business-category="Downtown Longmont" data-ll-visual-card=""><div class="ll-visual-image" data-image-kind="photo" data-image-tone="light"><a aria-label="Olde Towne Animal Medical Center" class="button button-primary" href="olde-towne-animal-medical-center.html"><img src="https://mktvisibility.github.io/LovingLongmont/assets/official/profile-repair/olde-towne-animal-medical-center-photo.webp" alt="Photo from the official website of Olde Towne Animal Medical Center" loading="lazy"></a></div><div class="business-body"><h3><a href="olde-towne-animal-medical-center.html">Olde Towne Animal Medical Center</a></h3><p class="business-description">A full-service veterinary practice providing preventive
-care and medical services from puppy and kitten care
-through senior-pet wellness.</p><div class="business-links"><a class="business-button" href="olde-towne-animal-medical-center.html">View Business Page →</a></div></div></article>
-<article class="card" data-business-category="Low-Stress Care" data-ll-visual-card=""><div class="ll-visual-image" data-image-kind="image" data-image-tone="light"><a aria-label="Family Pet Hospital" class="button button-primary" href="family-pet-hospital.html"><img src="https://mktvisibility.github.io/LovingLongmont/assets/official/profile-repair/family-pet-hospital-photo.webp" alt="Photo from the official website of Family Pet Hospital" loading="lazy"></a></div><div class="business-body"><h3><a href="family-pet-hospital.html">Family Pet Hospital</a></h3><p class="business-description">Family Pet Hospital focuses on dogs and cats and emphasizes
-a low-stress approach designed to reduce anxiety during
-veterinary visits.</p><div class="business-links"><a class="business-button" href="family-pet-hospital.html">View Business Page →</a></div></div></article>
-<article class="card" data-business-category="Local Animal Hospital" data-ll-visual-card=""><div class="ll-visual-image" data-image-kind="photo" data-image-tone="light"><a aria-label="A Pet's Place Animal Hospital" class="button button-primary" href="a-pet-s-place-animal-hospital.html"><img src="https://apetsplacelongmont.com/wp-content/uploads/2023/04/Photo-Gallery-6.jpg.webp" alt="A Pet&#x27;s Place Animal Hospital" loading="lazy"></a></div><div class="business-body"><h3><a href="a-pet-s-place-animal-hospital.html">A Pet's Place Animal Hospital</a></h3><p class="business-description">Full-service veterinary care offering wellness, dentistry,
-diagnostics, pain management, acupuncture and urgent care
-during regular office hours.</p><div class="business-links"><a class="business-button" href="a-pet-s-place-animal-hospital.html">View Business Page →</a></div></div></article>
-<article class="card" data-business-category="Established Longmont Practice" data-ll-visual-card=""><div class="ll-visual-image" data-image-kind="photo" data-image-tone="light"><a aria-label="Valley Veterinary Hospital" class="button button-primary" href="valley-veterinary-hospital.html"><img src="https://mktvisibility.github.io/LovingLongmont/assets/official/profile-repair/valley-veterinary-hospital-photo.webp" alt="Woman holding dog in forest" loading="lazy"></a></div><div class="business-body"><h3><a href="valley-veterinary-hospital.html">Valley Veterinary Hospital</a></h3><p class="business-description">A full-service small-animal hospital providing medical,
-surgical, dental, diagnostic and wellness care for dogs
-and cats.</p><div class="business-links"><a class="business-button" href="valley-veterinary-hospital.html">View Business Page →</a></div></div></article>
-<article class="card" data-business-category="Affordable Community Care" data-ll-visual-card=""><div class="ll-visual-image" data-image-kind="photo" data-image-tone="light"><a aria-label="Longmont Humane Veterinary Clinic" class="button button-primary" href="longmont-humane-veterinary-clinic.html"><img src="https://gvmwkltwrlqwbqegieum.supabase.co/storage/v1/object/public/cc-listing-images/e6e64b7f-9c0d-4604-b891-52ac45ccfde3/8acd678f-46b7-537f-bba3-5b81992808db/daffeee4-fa6a-4df2-bd42-2ddd1868cc6a.jpg" alt="Longmont Humane Veterinary Clinic" loading="lazy"></a></div><div class="business-body"><h3><a href="longmont-humane-veterinary-clinic.html">Longmont Humane Veterinary Clinic</a></h3><p class="business-description">The Humane Society's veterinary clinic provides
-community veterinary services for dogs and cats
-at the shelter on Nelson Road.</p><div class="business-links"><a class="business-button" href="longmont-humane-veterinary-clinic.html">View Business Page →</a></div></div></article>
-</div>
+<section class="animal-group" aria-labelledby="visit-animals">
+<div class="animal-cell" data-name="Agricultural Heritage Center">
+<h2 id="visit-animals">Places to See Animals</h2>
+<article class="animal-card"><a href="agricultural-heritage-center.html"><img src="https://assets.bouldercounty.gov/wp-content/uploads/2017/03/ag-heritage-center-05.jpg" alt="" loading="lazy" width="360" height="203"><span>Agricultural Heritage Center</span></a>
+</article></div>
+<div class="animal-cell" data-name="Good Life Refuge Kindness Tours">
+<article class="animal-card"><a href="good-life-refuge.html#plan-visit"><img src="assets/official/3e395421669543.webp" alt="" loading="lazy" width="360" height="203"><span>Good Life Refuge Kindness Tours</span></a>
+</article></div>
+<div class="animal-cell" data-name="Sunflower Farm">
+<article class="animal-card"><a href="sunflower-farm.html"><img src="https://mktvisibility.github.io/LovingLongmont/sunflowerfarm.png" alt="" loading="lazy" width="360" height="203"><span>Sunflower Farm</span></a>
+</article></div>
+<div class="animal-cell" data-name="The Bee Hugger Farm">
+<article class="animal-card"><a href="the-bee-hugger-farm.html"><img src="https://static.wixstatic.com/media/646d3b_1f680794b7444d01aa3858b487294198~mv2.jpg/v1/fill/w_499,h_487,fp_0.50_0.50,q_80,usm_0.66_1.00_0.01,enc_auto/646d3b_1f680794b7444d01aa3858b487294198~mv2.jpg" alt="" loading="lazy" width="360" height="203"><span>The Bee Hugger Farm</span></a>
+</article></div>
+<div class="animal-cell" data-name="Visit Colorado Horse Rescue">
+<article class="animal-card"><a href="colorado-horse-rescue.html#plan-visit"><img src="assets/art/farm.webp" alt="" loading="lazy" width="360" height="203"><span>Visit Colorado Horse Rescue</span></a>
+</article></div>
+<div class="animal-cell" data-name="YA YA Farm &amp; Orchard">
+<article class="animal-card"><a href="ya-ya-farm-orchard.html"><img src="https://yayafarmandorchard.com/wp-content/uploads/2024/06/Truck-and-Barn-v4-original-ratio-2560w-jpg.webp" alt="" loading="lazy" width="360" height="203"><span>YA YA Farm &amp; Orchard</span></a>
+</article></div>
 </section>
-<!-- =========================================================
-     PET SUPPLIES
-========================================================= -->
-<section class="resources" id="pet-supplies">
-<div class="section-heading">
-<div class="eyebrow">
-Shop Local
-</div>
-<h2 class="section-title">
-Independent &amp; Local Pet Supplies
-</h2>
-<p class="section-description">
-Before ordering from a national chain, consider supporting
-one of Longmont's smaller pet businesses.
-</p>
-</div>
-<div class="resource-grid" data-ll-visual-grid="">
-<article class="card" data-business-category="Locally Owned Since 2003" data-ll-visual-card=""><div class="ll-visual-image" data-image-kind="photo" data-image-tone="light"><a aria-label="Four Paws &amp; Co." class="button button-primary" href="four-paws-co.html"><img src="https://fourpawsandco.com/wp-content/uploads/2023/07/Pup-In-Towel-2-768x846.jpg" alt="Four Paws &amp; Co." loading="lazy"></a></div><div class="business-body"><h3><a href="four-paws-co.html">Four Paws &amp; Co.</a></h3><p class="business-description">A locally owned pet store specializing in natural dog and cat
-foods, raw and fresh diets, treats, supplements, toys, beds,
-collars and other pet supplies.</p><div class="business-links"><a class="business-button" href="four-paws-co.html">View Business Page →</a></div></div></article>
-<article class="card" data-business-category="Downtown Pet Boutique" data-ll-visual-card=""><div class="ll-visual-image" data-image-kind="photo" data-image-tone="light"><a aria-label="Dee-O-Gee Longmont" class="button button-primary" href="dee-o-gee-longmont.html"><img src="https://earthwisepet.com/assets/about-counter-Bu3xoDnZ.jpg" alt="Dee-O-Gee Longmont" loading="lazy"></a></div><div class="business-body"><h3><a href="dee-o-gee-longmont.html">Dee-O-Gee Longmont</a></h3><p class="business-description">A pet boutique offering specialty foods, supplements,
-grooming, self-wash facilities and dog daycamp in
-Downtown Longmont.</p><div class="business-links"><a class="business-button" href="dee-o-gee-longmont.html">View Business Page →</a></div></div></article>
-</div>
+<section class="animal-group" aria-labelledby="veterinarians">
+<div class="animal-cell" data-name="A Pet&#x27;s Place Animal Hospital">
+<h2 id="veterinarians">Veterinary Care</h2>
+<article class="animal-card"><a href="a-pet-s-place-animal-hospital.html"><img src="https://apetsplacelongmont.com/wp-content/uploads/2023/04/Photo-Gallery-6.jpg.webp" alt="" loading="lazy" width="360" height="203"><span>A Pet&#x27;s Place Animal Hospital</span></a>
+</article></div>
+<div class="animal-cell" data-name="Family Pet Hospital">
+<article class="animal-card"><a href="family-pet-hospital.html"><img src="https://mktvisibility.github.io/LovingLongmont/assets/official/profile-repair/family-pet-hospital-photo.webp" alt="" loading="lazy" width="360" height="203"><span>Family Pet Hospital</span></a>
+</article></div>
+<div class="animal-cell" data-name="Longmont Humane Veterinary Clinic">
+<article class="animal-card"><a href="longmont-humane-veterinary-clinic.html"><img src="https://gvmwkltwrlqwbqegieum.supabase.co/storage/v1/object/public/cc-listing-images/e6e64b7f-9c0d-4604-b891-52ac45ccfde3/8acd678f-46b7-537f-bba3-5b81992808db/daffeee4-fa6a-4df2-bd42-2ddd1868cc6a.jpg" alt="" loading="lazy" width="360" height="203"><span>Longmont Humane Veterinary Clinic</span></a>
+</article></div>
+<div class="animal-cell" data-name="Longmont Small Animal Hospital">
+<article class="animal-card"><a href="longmont-small-animal-hospital.html"><img src="https://mktvisibility.github.io/LovingLongmont/assets/official/profile-repair/longmont-small-animal-hospital-photo.webp" alt="" loading="lazy" width="360" height="203"><span>Longmont Small Animal Hospital</span></a>
+</article></div>
+<div class="animal-cell" data-name="Olde Towne Animal Medical Center">
+<article class="animal-card"><a href="olde-towne-animal-medical-center.html"><img src="https://mktvisibility.github.io/LovingLongmont/assets/official/profile-repair/olde-towne-animal-medical-center-photo.webp" alt="" loading="lazy" width="360" height="203"><span>Olde Towne Animal Medical Center</span></a>
+</article></div>
+<div class="animal-cell" data-name="Valley Veterinary Hospital">
+<article class="animal-card"><a href="valley-veterinary-hospital.html"><img src="https://mktvisibility.github.io/LovingLongmont/assets/official/profile-repair/valley-veterinary-hospital-photo.webp" alt="" loading="lazy" width="360" height="203"><span>Valley Veterinary Hospital</span></a>
+</article></div>
 </section>
-<!-- =========================================================
-     PET SITTING / BOARDING
-========================================================= -->
-<section class="resources cream" id="pet-care">
-<div class="section-heading">
-<div class="eyebrow">
-When You Can't Be There
 </div>
-<h2 class="section-title">
-Pet Sitting, Walking &amp; Boarding
-</h2>
-<p class="section-description">
-Local pet-care options for vacations, workdays,
-daily walks and overnight care.
-</p>
-</div>
-<div class="resource-grid" data-ll-visual-grid="">
-<!-- PAW AU PAIR -->
-<article class="card" data-business-category="Local In-Home Pet Sitting" data-ll-visual-card=""><div class="ll-visual-image" data-image-kind="photo" data-image-tone="light"><a aria-label="Paw Au Pair" class="button button-primary" href="paw-au-pair.html"><img src="https://mktvisibility.github.io/LovingLongmont/assets/official/profile-repair/paw-au-pair-photo.webp" alt="Pet Sitter Longmont CO" loading="lazy"></a></div><div class="business-body"><h3><a href="paw-au-pair.html">Paw Au Pair</a></h3><p class="business-description">Longmont-based professional in-home pet sitting and dog
-walking for dogs, cats, puppies, special-needs pets,
-birds and fish.</p><div class="business-links"><a class="business-button" href="paw-au-pair.html">View Business Page →</a></div></div></article>
-<!-- COTTAGE KENNELS -->
-<article class="card" data-business-category="Local Kennel &amp; Grooming" data-ll-visual-card=""><div class="ll-visual-image" data-image-kind="photo" data-image-tone="light"><a aria-label="Cottage Kennels Farm" class="button button-primary" href="cottage-kennels-farm.html"><img src="https://mktvisibility.github.io/LovingLongmont/assets/official/profile-repair/cottage-kennels-farm-photo.webp" alt="A woman sitting on a bench with six dogs around her outside." loading="lazy"></a></div><div class="business-body"><h3><a href="cottage-kennels-farm.html">Cottage Kennels Farm</a></h3><p class="business-description">A smaller Longmont boarding facility offering overnight
-dog boarding, calmer day lodging and grooming with an
-emphasis on individualized routines.</p><div class="business-links"><a class="business-button" href="cottage-kennels-farm.html">View Business Page →</a></div></div></article>
-<!-- TWIN PEAKS -->
-<article class="card" data-business-category="Locally Owned" data-ll-visual-card=""><div class="ll-visual-image" data-image-kind="photo" data-image-tone="light"><img src="https://gvmwkltwrlqwbqegieum.supabase.co/storage/v1/object/public/cc-listing-images/e6e64b7f-9c0d-4604-b891-52ac45ccfde3/6b9f40e1-37dc-5ab6-9344-f3021209d673/01ddf16f-4cbf-447a-9644-258706795b83.jpg" alt="Twin Peaks Pet Care" loading="lazy"></div><div class="business-body"><h3><a href="twin-peaks-pet-care.html">Twin Peaks Pet Care</a></h3><p class="business-description">A locally owned pet-care company serving Longmont and
-surrounding Boulder County communities with in-home pet
-care, dog walking, pet sitting and training.</p><div class="business-links"><a class="business-button" href="twin-peaks-pet-care.html">View Business Page →</a></div></div></article>
-<!-- CAT CARE -->
-
-<!-- WHISPERING PINES -->
-<article class="card" data-business-category="Country Pet Care" data-ll-visual-card=""><div class="ll-visual-image" data-image-kind="photo" data-image-tone="light"><a aria-label="Whispering Pines Pet Resort" class="button button-primary" href="whispering-pines-pet-resort.html"><img src="https://mktvisibility.github.io/LovingLongmont/assets/official/profile-repair/whispering-pines-pet-resort-photo.webp" alt="golden retriever and lab mix dogs at whispering pines pet resort daycare" loading="lazy"></a></div><div class="business-body"><h3><a href="whispering-pines-pet-resort.html">Whispering Pines Pet Resort</a></h3><p class="business-description">A country-style Longmont pet-care facility offering
-dog boarding, daycare, cat boarding, grooming and training.</p><div class="business-links"><a class="business-button" href="whispering-pines-pet-resort.html">View Business Page →</a></div></div></article>
-<!-- ROCKY MOUNTAIN KENNELS -->
-<article class="card" data-business-category="Longmont Boarding" data-ll-visual-card=""><div class="ll-visual-image" data-image-kind="photo" data-image-tone="light"><img src="https://www.rockymountainkennels.com/img/gallery/dogs-in-play-area-with-handler.jpg" alt="Dogs with a handler at Rocky Mountain Kennels; photo from its official gallery" loading="lazy"></div><div class="business-body"><h3><a href="rocky-mountain-kennels.html">Rocky Mountain Kennels</a></h3><p class="business-description">Longmont-area dog boarding and doggie daycare with
-climate-controlled kennels and outdoor exercise areas.</p><div class="business-links"><a class="business-button" href="rocky-mountain-kennels.html">View Business Page →</a></div></div></article>
-</div>
-</section>
-<!-- =========================================================
-     EMERGENCY / LOST
-========================================================= -->
-<section class="emergency-section" id="emergency">
-<div class="emergency-box">
-<div class="eyebrow">
-Save This Section
-</div>
-<h2>
-Lost, Found or Injured Animal?
-</h2>
-<p>
-Who you should call depends on whether the animal is a pet,
-wildlife or an immediate safety concern.
-</p>
-<div class="emergency-grid" data-ll-visual-grid="">
-<div class="emergency-item" data-ll-visual-card=""><div class="ll-visual-image" data-image-kind="art" data-image-tone="light"><a aria-label="Lost or Found Pet" href="https://www.longmonthumane.org/animals/lost-and-found/" target="_blank"><img alt="Illustration for Lost or Found Pet" src="assets/art/pets.webp"></a></div>
-<h3>Lost or Found Pet</h3>
-<p>
-<strong>Longmont Humane Society</strong>
-</p>
-<p>
-303-772-1232
-</p>
-<p>
-<a href="https://www.longmonthumane.org/animals/lost-and-found/" target="_blank">
-Lost &amp; Found Pet Resources →
-</a>
-</p>
-</div>
-<div class="emergency-item" data-ll-visual-card=""><div class="ll-visual-image" data-image-kind="art" data-image-tone="light"><img alt="Illustration for Injured Wildlife" src="assets/art/wildlife.webp"></div>
-<h3>Injured Wildlife</h3>
-<p>
-<strong>Greenwood Wildlife Rehabilitation Center</strong>
-</p>
-<p>
-303-823-8455
-</p>
-<p>
-Call before picking up or transporting wildlife whenever possible.
-</p>
-<p>
-<strong>Reptiles &amp; Amphibians:</strong><br>
-Colorado Reptile Humane Society (CoRHS)<br>
-303-776-2070
-</p>
-<p>
-CoRHS rehabilitates Colorado-native reptiles and amphibians.
-</p>
-</div>
-<div class="emergency-item" data-ll-visual-card=""><div class="ll-visual-image" data-image-kind="art" data-image-tone="light"><img alt="Illustration for Animal Control" src="assets/art/wildlife.webp"></div>
-<h3>Animal Control</h3>
-<p>
-<strong>City of Longmont Animal Control</strong>
-</p>
-<p>
-303-651-8500
-</p>
-<p>
-Animal concerns, injured domestic animals, bites,
-at-large animals and certain wildlife situations.
-</p>
-</div>
-<div class="emergency-item" data-ll-visual-card=""><div class="ll-visual-image" data-image-kind="art" data-image-tone="light"><img alt="Illustration for Large Wildlife" src="assets/art/wildlife.webp"></div>
-<h3>Large Wildlife</h3>
-<p>
-<strong>Colorado Parks &amp; Wildlife</strong>
-</p>
-<p>
-St. Vrain Area Office: 303-485-0186
-</p>
-<p>
-Appropriate for deer, elk and other larger wildlife situations.
-</p>
-</div>
-</div>
-</div>
-</section>
-<!-- =========================================================
-     PET OWNER RESOURCES
-========================================================= -->
-<section class="tips">
-<div class="section-heading">
-<div class="eyebrow">
-More Help for Pet Families
-</div>
-<h2 class="section-title">
-Useful Longmont Pet Resources
-</h2>
-</div>
-<div class="tip-grid" data-ll-visual-grid="">
-<div class="tip" data-ll-visual-card=""><div class="ll-visual-image" data-image-kind="art" data-image-tone="light"><a aria-label="Need Pet Food?" class="button button-primary" href="https://longmonthumane.org/services/emergency-resources/" rel="noopener" target="_blank"><img alt="Illustration for Need Pet Food?" src="assets/art/pets.webp"></a></div>
-<h3>Need Pet Food?</h3>
-<p>
-Longmont Humane Society operates a Public Pet Pantry with
-free pet food and other supplies for community members
-who need assistance.
-</p>
-<div class="buttons">
-<a class="button button-primary" href="https://longmonthumane.org/services/emergency-resources/" rel="noopener" target="_blank">
-Pet Pantry
-</a>
-</div>
-</div>
-<div class="tip" data-ll-visual-card=""><div class="ll-visual-image" data-image-kind="logo" data-image-tone="light"><a aria-label="License Your Pet" class="button button-primary" href="https://longmontcolorado.gov/public-safety/public-safety-services/animals/" rel="noopener" target="_blank"><img alt="City of Longmont, Colorado — pet licensing" src="assets/official/longmontcolorado.jpeg"></a></div>
-<h3>License Your Pet</h3>
-<p>
-Dogs and cats living within Longmont city limits must
-be licensed. Pet licensing also helps reunite lost animals
-with their families.
-</p>
-<div class="buttons">
-<a class="button button-primary" href="https://longmontcolorado.gov/public-safety/public-safety-services/animals/" rel="noopener" target="_blank">
-Licensing Information
-</a>
-</div>
-</div>
-<div class="tip" data-ll-visual-card=""><div class="ll-visual-image" data-image-kind="art" data-image-tone="light"><img alt="Illustration for Volunteer With Animals" src="assets/art/wildlife.webp"></div>
-<h3>Volunteer With Animals</h3>
-<p>
-Longmont Humane Society, Colorado Horse Rescue,
-Good Life Refuge, Greenwood Wildlife and Colorado Reptile
-Humane Society all offer ways for volunteers to help.
-</p>
-</div>
-</div>
-</section>
-<!-- =========================================================
-     CTA
-========================================================= -->
-<section class="cta">
-<div class="eyebrow">
-Know Another Great Local Resource?
-</div>
-<h2>
-Help Us Build the Animal Guide
-</h2>
-<p>
-Know a Longmont animal rescue, independent veterinarian,
-pet sitter, farm, wildlife resource or locally owned pet
-business that belongs here? Send it to Loving Longmont.
-</p>
-<a class="button button-red" href="contact.html">
-
-Suggest an Animal Resource →
-
-</a>
-</section>
-<!-- ========================================
-     FOOTER
-======================================== -->
-<section class="ll-connected-spotlights" data-category-directory="" aria-label="Category listings" style="max-width:1200px;margin:0 auto;padding:32px 25px"></section><section aria-label="MKT Visibility Check" style="width:100%;box-sizing:border-box;padding:42px 22px;background:linear-gradient(110deg,#06243b,#135336);color:white;text-align:center"><div style="max-width:1000px;margin:auto"><p style="font-size:12px;letter-spacing:2px;text-transform:uppercase;font-weight:bold;margin:0 0 10px;color:#bdebb0">A service from MKT Visibility</p><h2 style="font:700 clamp(26px,4vw,39px)/1.2 Georgia,serif;color:white;margin:0 0 14px">Can customers find your business online?</h2><p style="font-size:17px;line-height:1.6;max-width:760px;margin:0 auto 24px;color:#eef7f0">Your website, Google presence, and social media all shape a customer's first impression. A Visibility Check helps uncover missing information, inconsistent details, and opportunities to make your business easier to discover.</p><a href="https://mktvisibility.com/visibility-check.html" style="display:inline-block;background:#fff;color:#06243b;text-decoration:none;border-radius:7px;padding:13px 25px;font-weight:800">Explore the Visibility Check</a></div></section>
+<div class="animal-cta"><a href="contact.html">Suggest an Animal Resource <span aria-hidden="true">→</span></a></div>
+</main>
+<div hidden data-category-directory></div>
+<section aria-label="MKT Visibility Check" style="width:100%;box-sizing:border-box;padding:42px 22px;background:linear-gradient(110deg,#06243b,#135336);color:white;text-align:center"><div style="max-width:1000px;margin:auto"><p style="font-size:12px;letter-spacing:2px;text-transform:uppercase;font-weight:bold;margin:0 0 10px;color:#bdebb0">A service from MKT Visibility</p><h2 style="font:700 clamp(26px,4vw,39px)/1.2 Georgia,serif;color:white;margin:0 0 14px">Can customers find your business online?</h2><p style="font-size:17px;line-height:1.6;max-width:760px;margin:0 auto 24px;color:#eef7f0">Your website, Google presence, and social media all shape a customer's first impression. A Visibility Check helps uncover missing information, inconsistent details, and opportunities to make your business easier to discover.</p><a href="https://mktvisibility.com/visibility-check.html" style="display:inline-block;background:#fff;color:#06243b;text-decoration:none;border-radius:7px;padding:13px 25px;font-weight:800">Explore the Visibility Check</a></div></section>
 <footer class="ll-compact-footer lln-footer" data-navigation-version="20261016"><div class="lln-footer-brand"><a href="index.html"><span class="lln-wordmark">Loving Longmont<span class="lln-heart" aria-hidden="true">♥</span></span></a><p>People • Places • Possibilities</p></div><div class="lln-footer-grid"><nav aria-label="Explore footer"><h2>Explore</h2><a href="index.html">Home</a><a href="directory.html">Local Directory</a><a href="things-to-do.html">Things to Do</a><a href="events.html">Events</a><a href="community.html">Community</a><a href="#lln-get-involved">Get Involved</a></nav><nav aria-label="Community footer"><h2>Community</h2><a href="jobs.html">Jobs & Training</a><a href="animals.html">Animals & Pets</a><a href="food-assistance-basic-needs.html">Food & Basic Needs</a><a href="faith-spirituality.html">Faith & Spirituality</a><a href="find-a-local-volunteer-opportunity.html">Volunteer Opportunities</a></nav><nav id="lln-get-involved" aria-label="Get Involved footer"><h2>Get Involved</h2><a href="request-free-profile.html">Add a Business</a><a href="pricing.html#contribute">Become a Sponsor</a><a href="become-a-contributor.html">Share Stories & Photos</a><a href="media-kit.html">Media & Sharing Kit</a></nav><nav aria-label="About & Connect footer"><h2>About & Connect</h2><a href="about.html">About Loving Longmont</a><a href="contact.html">Contact</a><a href="https://www.facebook.com/share/14qusKUCj3m/?mibextid=wwXIfr">Facebook</a><a href="sitemap.html">Site Map</a><a href="https://mktcolorado.com">Explore MKT Colorado ↗</a></nav></div><section class="lln-sponsor-section" aria-labelledby="lln-sponsors-title"><h2 id="lln-sponsors-title">Our Sponsors &amp; Creative Partners</h2><p>Supporting the local businesses and creators who help keep Loving Longmont connected.</p><div class="lln-sponsor-grid"><a class="lln-sponsor-card" href="https://mktvisibility.com" target="_blank" rel="noopener noreferrer"><span class="lln-sponsor-art" role="img" aria-label="MKT Visibility mountain logo" style="background-image:url('assets/sponsors/mkt-visibility.svg')"></span><span class="lln-sponsor-name">MKT Visibility ↗</span></a><a class="lln-sponsor-card" href="https://opentheorycove.com" target="_blank" rel="noopener noreferrer"><span class="lln-sponsor-art" role="img" aria-label="Open Theory Cove tree and book artwork" style="background-image:url('assets/sponsors/open-theory-cove.svg')"></span><span class="lln-sponsor-name">Open Theory Cove ↗</span></a><a class="lln-sponsor-card" href="https://bouldercountyphotography.com" target="_blank" rel="noopener noreferrer"><span class="lln-sponsor-art" role="img" aria-label="Boulder County Photography mountain and camera logo" style="background-image:url('assets/sponsors/boulder-county-photography.svg')"></span><span class="lln-sponsor-name">Boulder County Photography ↗</span></a><a class="lln-sponsor-card" href="https://linktr.ee/art.ificially_intelligent" target="_blank" rel="noopener noreferrer"><span class="lln-sponsor-art" role="img" aria-label="Tim Skolyak Creative Brands artwork" style="background-image:url('assets/sponsors/tim-skolyak-creative.svg')"></span><span class="lln-sponsor-name">Tim Skolyak Creative Brands ↗</span></a></div><div class="lln-sponsor-action"><a href="pricing.html#contribute">Become a Sponsor ↗</a></div></section><div class="lln-footer-bottom"><span>© 2026 Loving Longmont • Powered by <a href="https://mktvisibility.com">MKT Visibility</a></span><nav class="lln-footer-social" aria-label="Loving Longmont social media"><a href="https://www.facebook.com/share/14qusKUCj3m/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" aria-label="Loving Longmont on Facebook" title="Facebook">f</a></nav></div></footer>
 <script src="assets/live/live-page.mjs?v=20261018-listing-photos" type="module"></script>
-<script src="assets/visual-cards.mjs?v=20261018-visits" type="module"></script><script type="module" src="assets/category-directory.mjs?v=20261018-listing-photos"></script>
+<script type="module">
+  // Keep the guide available before the shared directory finishes loading.
+  // Place additional published profiles into the same grid.
+  const feed = document.querySelector('[data-category-directory]');
+  const directory = document.querySelector('.animal-directory');
+  const groups = [...directory.querySelectorAll('.animal-group')];
+  const groupByLabel = new Map([
+    ['Rescues, Shelters & Animal Services', groups[0]],
+    ['Grooming, Boarding & Training', groups[1]],
+    ['Pet Supplies', groups[2]],
+    ['Other Listings', groups[3]],
+    ['Veterinary Care', groups[4]],
+  ]);
+  const nameKey = value => value.toLowerCase().replace(/[^a-z0-9]/g, '');
+  const known = new Set([...directory.querySelectorAll('[data-name]')].map(cell => nameKey(cell.dataset.name)));
+  const images = new Set([...directory.querySelectorAll('img')].map(image => image.src));
+  const observer = new MutationObserver(() => {
+    if (!feed.childNodes.length) return;
+    observer.disconnect();
+    for (const section of feed.querySelectorAll('.ll-category-group')) {
+      const group = groupByLabel.get(section.querySelector('h2').textContent);
+      if (!group) continue;
+      for (const tile of section.querySelectorAll('.ll-directory-tile')) {
+        const name = tile.querySelector('span')?.textContent.trim();
+        const source = tile.querySelector('img');
+        if (!name || known.has(nameKey(name))) continue;
+        const cell = document.createElement('div');
+        cell.className = 'animal-cell';
+        cell.dataset.name = name;
+        const card = document.createElement('article');
+        card.className = 'animal-card';
+        const link = document.createElement('a');
+        link.href = tile.href;
+        const label = document.createElement('span');
+        label.textContent = name;
+        if (source && !images.has(source.src)) {
+          const image = source.cloneNode();
+          image.alt = '';
+          link.append(image);
+          images.add(image.src);
+        }
+        link.append(label);
+        card.append(link);
+        cell.append(card);
+        const next = [...group.children].find(item => item.dataset.name.localeCompare(name, 'en', {sensitivity:'base'}) > 0);
+        if (next === group.firstElementChild) cell.prepend(next.querySelector('h2'));
+        group.insertBefore(cell, next || null);
+        known.add(nameKey(name));
+      }
+    }
+    feed.replaceChildren();
+  });
+  observer.observe(feed, {childList:true});
+</script>
+<script type="module" src="assets/category-directory.mjs?v=20261018-listing-photos"></script>
 </body></html>
