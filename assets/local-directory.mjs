@@ -1,3 +1,4 @@
+import {applyPublicationCorrections} from './live/publication-corrections.mjs';
 const categories = [
   ['animals-pets', 'Animals & Pets', ['animals.html'], /pet|animal|veterinar|groom/],
   ['arts-crafts-classes', 'Arts, Crafts & Classes', ['arts-crafts-makers.html', 'classes-learning.html'], /art studio|craft|pottery|ceramic|textile|woodwork|letterpress|glass art/],
@@ -58,7 +59,7 @@ export function groupDirectory(seeds, catalog, publications, routeMap) {
     const route = item.route || old?.route;
     if (validRoute(route)) byId.set(item.business_id, {...old, id:item.business_id, name:item.name, route, pages:item.pages,gallery:item.gallery,image:item.image_url,logo:item.logo_url});
   }
-  for (const row of publications) {
+  for (const row of applyPublicationCorrections(publications)) {
     const id = row.business_id;
     if (id === 'b8d00942-eb87-5cb3-bb6b-1e34daa74b9b') continue;
     const old = byId.get(id);

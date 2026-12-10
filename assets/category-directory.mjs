@@ -1,3 +1,4 @@
+import {applyPublicationCorrections} from './live/publication-corrections.mjs';
 import {renderBusinessCard} from './live/profile-view.mjs?v=20261018-listing-photos';
 import {directoryTileMarkup,installDirectoryImageFallback} from './local-directory.mjs?v=20261206-category-tiles';
 
@@ -158,7 +159,7 @@ export async function loadCategoryDirectory(doc=document,fetcher=fetch){
  ]);
  if(results.slice(0,2).every(r=>r.status==='rejected')){root.textContent='Listings could not load. Please refresh.';return;}
  const catalog=results[0].status==='fulfilled'?results[0].value:[];
- const publications=(results[1].status==='fulfilled'?results[1].value:[]).filter(row=>row.business_id!=='b8d00942-eb87-5cb3-bb6b-1e34daa74b9b');
+ const publications=(results[1].status==='fulfilled'?applyPublicationCorrections(results[1].value):[]).filter(row=>row.business_id!=='b8d00942-eb87-5cb3-bb6b-1e34daa74b9b');
  const visual=results[2].status==='fulfilled'?results[2].value:{};
  const routes=results[3].status==='fulfilled'?results[3].value:{};
  const catalogById=new Map(catalog.map(item=>[item.business_id,item]));

@@ -1,3 +1,4 @@
+import {applyPublicationCorrections} from './publication-corrections.mjs';
 import './business-events-loader.mjs?v=20261018-visits';
 import {renderProfile} from './profile-view.mjs?v=20261210-call-text';
 const PUBLIC_BASE='https://gvmwkltwrlqwbqegieum.supabase.co';
@@ -21,7 +22,7 @@ if(staticRoot&&staticName){
    fetch(new URL('./verified-profiles.json',import.meta.url),{cache:'no-store'}).catch(()=>null)
   ]);
   if(!publicationResponse.ok)throw Error('Published updates unavailable');
-  const rows=(await publicationResponse.json()).filter(row=>(row.sites||['Loving Longmont']).includes('Loving Longmont'));
+  const rows=applyPublicationCorrections(await publicationResponse.json()).filter(row=>(row.sites||['Loving Longmont']).includes('Loving Longmont'));
   const routes=routeResponse.ok?await routeResponse.json():{};
   const page=location.pathname.split('/').pop(),verified=verifiedResponse?.ok?(await verifiedResponse.json())[page]:null;
   const selected=choosePublication(rows,routes,page,staticName);
