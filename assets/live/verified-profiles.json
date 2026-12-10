@@ -177,7 +177,9 @@
       "Specialist Repair"
     ],
     "description": "An independent specialist in mountain-bike suspension service, repair and tuning, with local and mail-in service.",
-    "website": "https://service.dirtlabs.com/",
+    "website": "https://www.dirtlabs.com/",
+    "visit_url": "https://service.dirtlabs.com/",
+    "visit_label": "Book Suspension Service ↗",
     "email": "service@dirtlabs.com",
     "story": "Mike \u201cLuby\u201d Luebesmier founded DirtLabs in Boulder in 2008 with a focus on mountain-bike suspension service and tuning. The business later grew into a Longmont workshop serving individual riders and bicycle shops across the country.\n\nThe team's work centers on inspecting, rebuilding and tuning forks, shocks and dropper posts. Riders can arrange local drop-off or mail-in service, with booking options tailored to individuals and bike shops.",
     "gallery": [
