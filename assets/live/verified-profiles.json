@@ -1644,7 +1644,7 @@
   },
   "wrens-nest-art-studio.html": {
     "id": "b1f715a3-8051-5da2-a7d9-fdbfd6c41508",
-    "name": "Wren\u2019s Nest Art Studio",
+    "name": "Wren’s Nest Art Studio",
     "phone": "720-340-5837",
     "address": "2030 Ionosphere St., Unit A Longmont, CO",
     "website": "https://wrensneststudio.com/",
@@ -1657,16 +1657,29 @@
     ],
     "description": "Art classes, camps, open studio sessions and creative gatherings for children and adults.",
     "email": "hello@wrensneststudio.com",
-    "story": "Wren's Nest Art Studio gives young artists room to explore materials and develop their own ideas. Its Longmont programs include after-school and homeschool art, camps and other creative studio experiences.\n\nThe studio also offers open studio opportunities and special sessions. Families can use the official calendar to find age ranges, dates and registration details for current programs.",
+    "story": "As told by Saramanda Zurbuch, founder\n\nMy background is in child development and psychology, and I've spent most of my life working with children and families. Before Wren's Nest, I owned a preschool in the Roaring Fork Valley, with 15 teachers and about 100 kids. Those years taught me how much children flourish when they feel safe, seen, and free to explore.\n\nI'm also an abstract artist. I paint large canvases, and making art has always been the place where I feel most like myself. For years I dreamed of bringing those two parts of my life together in a studio where kids and adults could create side by side.\n\nWhat finally made that dream a reality was finding our space on Ionosphere Street. The moment I walked in, I could picture it filled with paint, laughter, and people of all ages making things together. That's when Wren's Nest went from an idea to something real.\n\nI chose the name Wren's Nest because wrens are tiny birds with a big spirit. They're clever, resilient and adaptable, and they have a surprisingly loud voice for such a small body. That always reminded me of children. They may be little, but they're bursting with ideas, courage and things to say. I wanted the studio to be a nest for that energy, a safe, cozy place where every voice is welcome and gets to grow.\n\nMore than anything, I wanted to create a space that feels like a loving community. Today we offer afterschool and homeschool classes, art camps on school days off and through the summer, workshops for adults, and special events. Whatever brings someone through the door, I hope they feel welcomed, encouraged to try something new, and proud of what they make. I hope they leave feeling a little more connected, to their own creativity and to the people around them.",
     "gallery": [
       {
-        "url": "https://mktvisibility.github.io/LovingLongmont/assets/official/profile-repair/wren-s-nest-art-studio-photo.webp",
-        "alt": "Wren's Nest Art Studio",
+        "alt": "A student works with yarn at a studio table",
+        "url": "https://lovinglongmont.com/assets/official/wrens-nest-story/photo-1.webp",
+        "caption": "Photo by Brittney LeighAnn",
+        "enabled": true
+      },
+      {
+        "alt": "Colorful student paintings displayed at Wren’s Nest",
+        "url": "https://lovinglongmont.com/assets/official/wrens-nest-story/photo-2.webp",
+        "caption": "Photo by Brittney LeighAnn",
+        "enabled": true
+      },
+      {
+        "alt": "Paper birds hang from the Wren’s Nest studio ceiling",
+        "url": "https://lovinglongmont.com/assets/official/wrens-nest-story/photo-3.webp",
+        "caption": "Photo by Brittney LeighAnn",
         "enabled": true
       }
     ],
     "events_url": "https://wrensneststudio.com/calendar",
-    "logo_alt": "Wren\u2019s Nest Art Studio logo"
+    "logo_alt": "Wren’s Nest Art Studio logo"
   },
   "callahan-house.html": {
     "name": "Callahan House",
