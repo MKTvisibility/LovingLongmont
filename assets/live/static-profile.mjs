@@ -1,5 +1,5 @@
 import './business-events-loader.mjs?v=20261018-visits';
-import {renderProfile} from './profile-view.mjs?v=20261018-visits';
+import {renderProfile} from './profile-view.mjs?v=20261210-call-text';
 const PUBLIC_BASE='https://gvmwkltwrlqwbqegieum.supabase.co';
 const PUBLIC_KEY='sb_publishable_SFIrQ_kqkLQJdBNMnaRr3g_w6XWKaBJ';
 const normalizeBusinessName=value=>String(value||'').toLowerCase().replace(/[^a-z0-9]/g,'');

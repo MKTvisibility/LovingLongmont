@@ -1687,5 +1687,27 @@
       }
     ],
     "story": "Callahan House was built in 1892 and became the home of Longmont merchants Thomas and Alice Callahan. In 1938, the couple gave the house and garden to the City of Longmont as a place for local people to gather.\n\nThe preserved home and Italian-style garden continue to host community programs, weddings and other events. The city maintains the property and offers information about appointments and public opening dates."
+  },
+  "wells-athletics.html": {
+    "id": "28434f07-2feb-5181-b106-44b784cc4366",
+    "name": "Wells Athletics",
+    "description": "Wells Athletics is a cheer gym in Longmont offering recreational cheer classes and competitive cheer teams.",
+    "categories": [
+      "Sports & Fitness",
+      "Cheerleading"
+    ],
+    "website": "https://www.wellsathleticsco.com/",
+    "phone": "+1 (720) 727-4910",
+    "address": "455 Weaver Park Road, Suite 100, Longmont, CO 80501",
+    "image_url": "https://www.wellsathleticsco.com/wp-content/uploads/2025/06/well-Asthletics-1024x298.webp",
+    "gallery": [
+      {
+        "url": "https://www.wellsathleticsco.com/wp-content/uploads/2025/06/well-Asthletics-1024x298.webp",
+        "alt": "Wells Athletics logo",
+        "enabled": true
+      }
+    ],
+    "phone_contact_mode": "call_or_text",
+    "logo_alt": "Wells Athletics logo"
   }
 }
