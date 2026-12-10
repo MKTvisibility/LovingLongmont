@@ -2104,19 +2104,17 @@
   },
   {
     "business_id": "28434f07-2feb-5181-b106-44b784cc4366",
-    "name": "Wells Athletics Batting Cages",
-    "description": "A locally owned, year-round indoor baseball facility with batting\n              cages, pitching machines and space for individual or team\n              practice.",
-    "route": "wells-athletics-batting-cages.html",
-    "source": "things-to-do.html",
+    "name": "Wells Athletics",
+    "description": "Wells Athletics is a cheer gym in Longmont offering recreational cheer classes and competitive cheer teams.",
+    "route": "wells-athletics.html",
+    "source": "sports-fitness-equipment.html",
     "pages": [
-      "classes-learning.html",
-      "sports-fitness-equipment.html",
-      "things-to-do.html"
+      "sports-fitness-equipment.html"
     ],
     "gallery": [
       {
-        "alt": "",
-        "url": "https://www.wellsathleticsco.com/wp-content/uploads/2025/10/wells-athletics-baseball-3-768x1024.jpg",
+        "alt": "Wells Athletics logo",
+        "url": "https://www.wellsathleticsco.com/wp-content/uploads/2025/06/well-Asthletics-1024x298.webp",
         "caption": ""
       }
     ]
