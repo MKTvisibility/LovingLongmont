@@ -926,6 +926,13 @@ body .quick-section .quick-card h3{font-size:17px!important;overflow-wrap:anywhe
 <link rel="stylesheet" href="assets/navigation.css?v=shared-chrome-20261117">
 <link rel="stylesheet" href="assets/footer.css?v=shared-chrome-20261117">
 <script defer src="assets/live-header.js?v=shared-chrome-20261117"></script>
+<style>
+.ll-start-page-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(16px,3vw,32px);padding:clamp(16px,3vw,32px)}
+.ll-start-page-card>img{display:block;width:100%;height:auto;border-radius:12px}
+.ll-start-page-card h2{margin:0 0 10px;line-height:1.2}
+.ll-start-page-card .business-button{white-space:normal}
+@media(max-width:700px){.ll-start-page-card{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 <!-- ========================================
@@ -954,6 +961,18 @@ Neighbors • Local Food • Connection • Help
 <!-- ========================================
      QUICK NAV
 ======================================== -->
+<section id="loving-longmont-start-page" class="resources" aria-labelledby="ll-start-page-title">
+  <div class="container">
+    <article class="resource-card ll-start-page-card">
+      <img src="assets/loving-longmont-start-page-mockup.webp" width="1440" height="960" alt="The Loving Longmont browser start page shown on a desktop monitor" loading="lazy" decoding="async">
+      <div>
+        <h2 id="ll-start-page-title">Free Loving Longmont Browser Start Page</h2>
+        <p>Open Theory Cove created a free browser homepage featuring Loving Longmont’s downtown parade artwork and 175 local listings. Explore illustrated categories, search for local businesses, and make the page your own with editable shortcuts.</p>
+        <div class="business-links"><a class="business-button" href="https://opentheorycove.com/digital-downloads.html#loving-longmont-start-page">Get the free download from Open Theory Cove →</a></div>
+      </div>
+    </article>
+  </div>
+</section>
 <section class="quick-section">
 <div class="quick-grid" data-ll-visual-grid="">
 <a class="quick-card" data-ll-visual-card="" href="longmont-farmers-market.html"><div class="ll-visual-image" data-image-kind="art" data-image-tone="light"><img alt="Illustration for Markets &amp; Local Food" src="assets/art/farm.webp"></div>
@@ -1531,3 +1550,4 @@ const paragraph=article.querySelector('.ll-home-story-text p');if(paragraph)para
 document.addEventListener('ll-businesses-updated',layoutScoopsFeature);layoutScoopsFeature();
 </script>
 </body></html>
+
