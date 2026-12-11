@@ -995,6 +995,37 @@ footer{background:linear-gradient(135deg,#03233e,#063b62);color:white;padding:55
 </style><link rel="stylesheet" href="assets/navigation.css?v=shared-chrome-20261117">
 <link rel="stylesheet" href="assets/footer.css?v=shared-chrome-20261117">
 <script defer src="assets/live-header.js?v=shared-chrome-20261117"></script>
+<style id="ll-jobs-directory-layout">
+.ll-jobs-jump{display:flex;justify-content:center;flex-wrap:wrap;gap:.45rem;margin:0 auto;padding:0 20px 20px;max-width:1200px}
+.ll-jobs-jump a{padding:.48rem .8rem;border:1px solid #cedbd6;border-radius:.35rem;background:#edf4f0;color:#153c37;font-weight:650;font-size:.85rem;text-decoration:none}
+.ll-jobs-jump a:hover,.ll-jobs-jump a:focus-visible{background:#dcebe4;color:#0b3029}
+.ll-jobs-directory{max-width:1240px;margin:auto;padding:0 22px 28px}
+.ll-jobs-directory>section{padding:21px 0!important;margin:0;background:transparent!important;scroll-margin-top:145px}
+.ll-jobs-directory>section+section{border-top:1px solid #e0e8e4}
+.ll-jobs-directory .section-heading{text-align:left;max-width:none;margin:0 0 13px}
+.ll-jobs-directory .section-heading .eyebrow{display:none}
+.ll-jobs-directory .section-title{font-size:clamp(1.55rem,3vw,2rem);margin:0 0 .35rem}
+.ll-jobs-directory .section-description{max-width:760px;margin:0}
+.ll-jobs-directory #job-search .resource-grid[data-ll-visual-grid],
+.ll-jobs-directory #temp-work .resource-grid[data-ll-visual-grid],
+.ll-jobs-directory #training .resource-grid[data-ll-visual-grid],
+.ll-jobs-directory #remote .site-grid[data-ll-visual-grid],
+.ll-jobs-directory #side-gigs .gig-grid[data-ll-visual-grid]{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:14px!important;margin:0;align-items:stretch}
+.ll-jobs-directory :is(.resource-grid,.site-grid,.gig-grid)>:is(.resource-card,.site-card,.gig-card,.ll-staffing-card,.ll-category-tile){min-width:0;min-height:0;height:auto;box-sizing:border-box;border:1px solid #d9e4df!important;border-radius:10px;background:#fff;box-shadow:none;overflow:hidden}
+.ll-jobs-directory :is(.resource-grid,.site-grid,.gig-grid) .ll-visual-image{height:104px!important;min-height:0!important;aspect-ratio:auto!important;margin-bottom:8px}
+.ll-jobs-directory :is(.resource-grid,.site-grid,.gig-grid) h3{font-size:1.02rem;line-height:1.2;margin-bottom:.28rem}
+.ll-jobs-directory :is(.resource-grid,.site-grid,.gig-grid) p{font-size:.82rem;line-height:1.4}
+.ll-jobs-directory .featured-box{padding:20px;box-shadow:none}
+.ll-jobs-directory .tips{padding-bottom:0!important}
+@media(max-width:900px){
+.ll-jobs-directory #job-search .resource-grid[data-ll-visual-grid],
+.ll-jobs-directory #temp-work .resource-grid[data-ll-visual-grid],
+.ll-jobs-directory #training .resource-grid[data-ll-visual-grid],
+.ll-jobs-directory #remote .site-grid[data-ll-visual-grid],
+.ll-jobs-directory #side-gigs .gig-grid[data-ll-visual-grid]{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(max-width:420px){.ll-jobs-directory{padding-inline:14px}.ll-jobs-jump{justify-content:flex-start}.ll-jobs-directory .section-title{font-size:1.5rem}}
+</style>
 </head>
 <body>
 <!-- =========================================================
@@ -1023,49 +1054,18 @@ Jobs • Careers • Extra Income
 <!-- =========================================================
      QUICK START
 ========================================================= -->
-<section class="quick-start">
-<div class="quick-grid" data-ll-visual-grid="">
-<a class="quick-card" data-ll-visual-card="" href="#job-search"><div class="ll-visual-image" data-image-kind="art" data-image-tone="light"><img alt="Illustration for I Need a Job" src="assets/art/remote.webp"></div>
-<h3>I Need a Job</h3>
-<p>
-Search local and national job boards.
-</p>
-</a>
-<a class="quick-card" data-ll-visual-card="" href="#temp-work"><div class="ll-visual-image" data-image-kind="art" data-image-tone="light"><img alt="Illustration for I Need Work Quickly" src="assets/jobs/trades-illustration.webp"></div>
-<h3>I Need Work Quickly</h3>
-<p>
-Connect with Longmont staffing and temp agencies.
-</p>
-</a>
-<a class="quick-card" data-ll-visual-card="" href="#resume-help"><div class="ll-visual-image" data-image-kind="art" data-image-tone="light"><img alt="Illustration for I Need Résumé Help" src="assets/art/learning.webp"></div>
-<h3>I Need Résumé Help</h3>
-<p>
-Find free résumé, interview and career assistance.
-</p>
-</a>
-<a class="quick-card" data-ll-visual-card="" href="#side-gigs"><div class="ll-visual-image" data-image-kind="art" data-image-tone="light"><img alt="Illustration for I Want a Side Gig" src="assets/category-shop-local-art-small.webp"></div>
-<h3>I Want a Side Gig</h3>
-<p>
-Explore flexible ways to earn extra income.
-</p>
-</a>
-<a class="quick-card" data-ll-visual-card="" href="#training"><div class="ll-visual-image" data-image-kind="art" data-image-tone="light"><img alt="I Want Better Skills" src="assets/jobs/better-skills-watercolor.webp"></div>
-<h3>I Want Better Skills</h3>
-<p>
-Find training, workshops and career-development resources.
-</p>
-</a>
-<a class="quick-card" data-ll-visual-card="" href="#remote"><div class="ll-visual-image" data-image-kind="art" data-image-tone="light"><img alt="I Want Remote Work" src="assets/jobs/remote-work-watercolor.webp"></div>
-<h3>I Want Remote Work</h3>
-<p>
-Search job sites that include work-from-home opportunities.
-</p>
-</a>
-</div>
-</section>
+<nav class="ll-jobs-jump" aria-label="Jump to job resources">
+  <a href="#resume-help">Workforce &amp; Résumé Help</a>
+  <a href="#job-search">Local Job Resources</a>
+  <a href="#temp-work">Staffing &amp; Temp Agencies</a>
+  <a href="#remote">Job Search Websites</a>
+  <a href="#side-gigs">Side Gigs</a>
+  <a href="#training">Training</a>
+</nav>
 <!-- =========================================================
      WORKFORCE BOULDER COUNTY
 ========================================================= -->
+<main class="ll-jobs-directory">
 <section class="featured" id="resume-help">
 <div class="featured-box">
 <div>
@@ -1628,6 +1628,7 @@ instead of clicking the link in a suspicious message.
 <!-- =========================================================
      CTA
 ========================================================= -->
+</main>
 <section class="cta">
 <div class="eyebrow">
 Know a Helpful Resource?
