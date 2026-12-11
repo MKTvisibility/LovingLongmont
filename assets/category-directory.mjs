@@ -173,6 +173,25 @@ export async function loadCategoryDirectory(doc=document,fetcher=fetch){
   const configured=catalogById.get(row.business_id);
   if(row.active&&(row.sites||['Loving Longmont']).includes('Loving Longmont')&&(pages.includes(page)||configured?.listing_type_by_page?.[page]))entries.set(row.business_id,{...configured,...row});
  }
+ if(page==='jobs.html'){
+  const resources=doc.querySelector('#job-search .resource-grid');
+  const staffing=doc.querySelector('#temp-work .resource-grid');
+  const training=doc.querySelector('#training .resource-grid');
+  if(resources&&staffing&&training){
+   const existing=new Set([...doc.querySelectorAll('section h2,section h3,section h4')].filter(h=>!root.contains(h)).map(h=>normalize(h.textContent.trim())));
+   for(const row of [...entries.values()].sort(alphabetical)){
+    const name=normalize(row.public_content.name);
+    if(existing.has(name))continue;
+    const hiring=listingType(row,page)==='Staffing Agencies'||/staffing|employment professionals|labor systems|resourcemfg|labor ?max/i.test(row.public_content.name);
+    const learning=/library|training|apprenticeship/i.test(row.public_content.name);
+    const grid=hiring?staffing:learning?training:resources;
+    grid.append(tile(row));
+    existing.add(name);
+   }
+   root.hidden=true;
+   return;
+  }
+ }
  // Bring older guide cards into the same compact presentation without changing their surrounding guide text.
  const lookup=new Map(catalog.map(item=>[normalize(item.name),item]));
  const routeLookup=new Map(catalog.filter(item=>item.route).map(item=>[item.route,item]));
