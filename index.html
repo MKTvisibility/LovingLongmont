@@ -1006,6 +1006,19 @@ footer{background:linear-gradient(135deg,#03233e,#063b62);color:white;padding:55
 <meta property="og:site_name" content="Loving Longmont">
 <meta property="og:url" content="https://lovinglongmont.com/">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://lovinglongmont.com/#website", "name": "Loving Longmont", "url": "https://lovinglongmont.com/", "publisher": {"@id": "https://lovinglongmont.com/#organization"}}, {"@type": "Organization", "@id": "https://lovinglongmont.com/#organization", "name": "Loving Longmont", "url": "https://lovinglongmont.com/"}]}</script>
+<style>
+.ll-covescapes{background:#fbf7ee;color:#102d44;padding:clamp(1.5rem,4vw,3.5rem) 1rem}
+.ll-covescapes__inner{max-width:1120px;margin:auto;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);align-items:center;gap:clamp(1.4rem,4vw,3.5rem);border-top:1px solid #dcd4c5;padding-top:clamp(1.35rem,3vw,2.5rem)}
+.ll-covescapes__eyebrow{font-size:.76rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#a91d2c;margin:0 0 .55rem}
+.ll-covescapes h2{font:700 clamp(2rem,4vw,3rem)/1.06 Georgia,serif;color:#0b304d;margin:0 0 1rem}
+.ll-covescapes p:not(.ll-covescapes__eyebrow){line-height:1.6;margin:0 0 .95rem}
+.ll-covescapes__links{display:flex;gap:.55rem;flex-wrap:wrap}
+.ll-covescapes__links a{border:1px solid #0b304d;border-radius:.4rem;padding:.6rem .8rem;background:#0b304d;color:#fff;font-weight:700;font-size:.9rem;text-decoration:none}
+.ll-covescapes__links a+a{background:#fff;color:#0b304d}
+.ll-covescapes__links a:focus-visible{outline:3px solid #a91d2c;outline-offset:3px}
+.ll-covescapes video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#0b1824;border-radius:.65rem}
+@media(max-width:760px){.ll-covescapes__inner{grid-template-columns:minmax(0,1fr)}}
+</style>
 </head>
 <body>
 <!-- ========================================
@@ -1027,6 +1040,24 @@ footer{background:linear-gradient(135deg,#03233e,#063b62);color:white;padding:55
       <a class="button button-red" href="directory.html">Explore Longmont</a>
     </div>
     <img class="ll-home-guide__image" src="Local%20Coffee%2C%20Art%20and%20Books.png" alt="Local coffee, art and books in Longmont.">
+  </div>
+</section>
+<section class="ll-covescapes" aria-labelledby="ll-covescapes-title">
+  <div class="ll-covescapes__inner">
+    <div>
+      <p class="ll-covescapes__eyebrow">Discover CoveScapes</p>
+      <h2 id="ll-covescapes-title">Your browser. Your world.</h2>
+      <p>Turn your desktop browser homepage into a workspace with illustrated scenery, quick shortcuts, and organized website categories. Keep favorite sites and everyday tools together in one place.</p>
+      <p>Choose a design that reflects your interests, or ask Open Theory Cove about a custom start page.</p>
+      <div class="ll-covescapes__links">
+        <a href="https://opentheorycove.com/covescapes.html">Explore CoveScapes</a>
+        <a href="https://opentheorycove.com/contact.html">Request a custom design</a>
+      </div>
+    </div>
+    <video controls playsinline preload="none" width="1280" height="720" poster="assets/covescapes-browser-demo.webp" aria-label="CoveScapes browser start-page demo by Open Theory Cove">
+      <source src="assets/covescapes-browser-demo.mp4" type="video/mp4">
+      <a href="assets/covescapes-browser-demo.mp4">Watch the CoveScapes demo</a>
+    </video>
   </div>
 </section>
 <section class="ll-visibility-banner" aria-label="MKT Visibility Check promotion">

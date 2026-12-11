@@ -18,6 +18,7 @@
     "shop": "assets/category-shop-local-art-small.webp"
   },
   "byName": {
+    "opentheorycove": {"src":"https://lovinglongmont.github.io/OpenTheoryCove/Header%20for%20Domain.png","kind":"existing","tone":"light","alt":"Open Theory Cove Create, Restore, Inspire artwork"},
     "lovinglongmont": {
       "src": "assets/official/bcc7daba0052fd.webp",
       "kind": "logo",
