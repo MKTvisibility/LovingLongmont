@@ -30,7 +30,11 @@ function spotlight(rows){
  // Only replace a verified fallback host after its published row arrives.
  for(const row of rows){
   for(const old of document.querySelectorAll('.ll-event-host-card'))if(normalize(old.dataset.eventHost)===normalize(row.name))old.remove();
-  const events=upcomingEvents(row.events).filter(e=>e.spotlight);
+  const events=upcomingEvents(row.events).filter(e=>e.spotlight &&
+    !(row.name==='Longmont Public Library' && (
+      (e.start_date==='2026-12-13' && /^Dogs Enjoy Afternoon Reading/.test(e.title)) ||
+      (e.start_date==='2026-12-26' && /^English Conversation Group/.test(e.title))
+    )));
   for(const month of [...new Set(events.map(e=>e.start_date.slice(0,7)))]){
    const list=events.filter(e=>e.start_date.slice(0,7)===month);
    let grid=document.querySelector('#'+(monthIds[month]||'events-'+month)+' .event-grid');
