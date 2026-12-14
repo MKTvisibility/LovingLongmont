@@ -212,3 +212,14 @@ main :is(.sp-intro,.sp-finale,.sp-social,.media-cta,.sp-why,.sp-sponsor-value) h
 main[data-ll-profile] > h2:has(+ .cards) {
   margin-top: 40px;
 }
+
+@media(min-width:1181px) and (max-width:1480px){
+ .lln-header .lln-main>a:not(.lln-business-nav-link),.lln-header .lln-main summary{padding-inline:clamp(6px,calc(5vw - 53px),21px);font-size:clamp(14px,1.13vw,16px)}
+}
+.ll-hoodie{display:flex;align-items:center;gap:clamp(20px,4vw,56px);margin:24px 0 32px;background:#edf7f8;color:#062f52;border-radius:10px;overflow:hidden}
+.ll-hoodie>a{flex:0 0 clamp(245px,25vw,310px)}
+.ll-hoodie img{display:block;width:100%;height:auto;border-radius:0}
+.ll-hoodie>div{padding:20px 28px 20px 0}
+.ll-hoodie p{margin:10px 0 18px;max-width:48ch}
+.ll-hoodie .btn{background:#062f52;color:white;text-decoration:none}
+@media(max-width:650px){.ll-hoodie{display:block}.ll-hoodie>div{padding:22px}.ll-hoodie img{max-height:340px;object-fit:cover;object-position:center 35%}}
