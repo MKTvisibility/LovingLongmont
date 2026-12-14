@@ -223,3 +223,9 @@ main[data-ll-profile] > h2:has(+ .cards) {
 .ll-hoodie p{margin:10px 0 18px;max-width:48ch}
 .ll-hoodie .btn{background:#062f52;color:white;text-decoration:none}
 @media(max-width:650px){.ll-hoodie{display:block}.ll-hoodie>div{padding:22px}.ll-hoodie img{max-height:340px;object-fit:cover;object-position:center 35%}}
+
+.ll-hoodie{scroll-margin-top:190px}
+.ll-mini h2{font-size:clamp(26px,2.5vw,34px)}
+.foot-links a.ll-shop-note{display:block;margin:4px 0 8px;font-weight:bold}
+.ll-shop-note small{display:block;color:#83e2e7;font:normal 12px/1.5 Arial,sans-serif;text-transform:none;letter-spacing:0}
+@media(min-width:651px){.ll-hoodie.ll-mini>a{flex-basis:215px}.ll-mini>div{padding-block:16px}.ll-mini p{max-width:62ch}}
