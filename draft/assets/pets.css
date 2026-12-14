@@ -7,3 +7,5 @@
 @media(max-width:1020px){.pet-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:760px){.pet-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 15px}.pet-group h3{font-size:21px}.pet-help strong{width:100%}}
 @media(max-width:440px){.pet-grid{grid-template-columns:1fr}.pet-group img{height:150px}.pet-group{scroll-margin-top:245px}}
+.star-key{display:flex;flex-wrap:wrap;gap:6px 24px;font-size:14px;color:#39505e;margin:0 0 22px}.badge-story,.badge-verified{font:18px/1 Arial,sans-serif;color:#f36d25}.badge-verified{color:#00a9bc}.topic img{aspect-ratio:1.85;object-fit:cover;border-radius:4px}.topic h3{font-size:24px;margin:12px 0 4px}#listings{scroll-margin-top:205px}#petsearch{max-width:100%}.pet-title h1{overflow-wrap:anywhere;max-width:100%}
+.pet-grid[hidden],.pet-group[hidden],.pet-group li[hidden]{display:none!important}

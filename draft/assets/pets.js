@@ -14,8 +14,9 @@ function update(){
   group.hidden=!visible
   if(visible)categories++
  }
- document.querySelector('#total').textContent=found.size?found.size+' listing'+(found.size===1?'':'s')+' · '+categories+(categories===1?' category':' categories'):'No matches. Try “vet” or clear the search.'
+ document.querySelector('#total').textContent=found.size?found.size+' listing'+(found.size===1?'':'s')+' · '+categories+(categories===1?' category':' categories'):'No matches. Try another keyword or clear the search.'
 }
+if(document.querySelector("#listings")){const tiles=document.querySelector(".pet-grid");form.addEventListener("input",()=>tiles.hidden=!!field.value.trim());form.addEventListener("reset",()=>tiles.hidden=false)}
 field.oninput=update
 form.onsubmit=e=>{e.preventDefault();update()}
 form.onreset=()=>{field.value='';update();field.focus()}
