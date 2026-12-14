@@ -30,3 +30,5 @@
 #business [id],#listing{scroll-margin-top:200px}
 @media(max-width:900px){#main .offer,.claimarea{grid-template-columns:100%;gap:22px}.offer img{max-width:600px}.claimcopy{display:grid;gap:8px}.claimcopy figure{max-width:350px}}
 @media(max-width:580px){#business{grid-template-columns:100%}.claimarea h2{font-size:29px}#listing{scroll-margin-top:275px}}
+#main .offer>img{width:100%;max-width:410px;height:auto;justify-self:center;object-fit:contain}
+@media(min-width:901px){#main .offer{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:5%}}
