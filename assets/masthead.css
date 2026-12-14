@@ -207,3 +207,8 @@ main :is(h2, .pet-group h3, .info h3, .story h3, .history-chapters h3, .band h3,
 main :is(.sp-intro,.sp-finale,.sp-social,.media-cta,.sp-why,.sp-sponsor-value) h2::after {
   margin-inline: auto;
 }
+
+/* Keep related listings clear of the profile update link at every width. */
+main[data-ll-profile] > a.more + h2 {
+  margin-top: 40px;
+}
