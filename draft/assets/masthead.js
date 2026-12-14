@@ -48,7 +48,7 @@ function search(){
  const q=input.value.trim().toLowerCase()
  out.replaceChildren()
  if(q)all('template')[0].content.querySelectorAll('a').forEach(a=>{if(a.dataset.key.includes(q))out.append(a.cloneNode(true))})
- if(q&&!out.children.length)out.innerHTML='<span>Try pottery, yarn, events or art.</span>'
+ if(q&&!out.children.length)out.innerHTML='<span>Try a business name, pets, events or art.</span>'
 }
 input.oninput=search
 form.onsubmit=e=>{e.preventDefault();search();if(!input.value.trim())out.replaceChildren($('template').content.cloneNode(true));out.querySelector('a')?.focus()}
