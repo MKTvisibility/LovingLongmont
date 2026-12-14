@@ -111,3 +111,5 @@ footer.ll-compact-footer{padding:24px 24px 14px}
 .lln-search .results a,.lln-search .results span{display:block;padding:12px;border-bottom:1px solid #ddd}
 .lln-header .lln-search:focus-within{outline:2px solid #006975}
 }
+.d1 .ey::before{width:16px;height:16px;margin-right:9px;vertical-align:-3px;background:var(--o);clip-path:polygon(50% 0,61.8% 34.5%,98% 34.5%,68.9% 56%,79.4% 91%,50% 70%,20.6% 91%,31.1% 56%,2% 34.5%,38.2% 34.5%)}
+.d1 main>div.band+section.band{border-top:0;padding-top:0}
