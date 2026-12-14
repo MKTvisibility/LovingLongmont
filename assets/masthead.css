@@ -208,7 +208,7 @@ main :is(.sp-intro,.sp-finale,.sp-social,.media-cta,.sp-why,.sp-sponsor-value) h
   margin-inline: auto;
 }
 
-/* Keep related listings clear of the profile update link at every width. */
-main[data-ll-profile] > a.more + h2 {
+/* Separate related listings from the profile at every width. */
+main[data-ll-profile] > h2:has(+ .cards) {
   margin-top: 40px;
 }
