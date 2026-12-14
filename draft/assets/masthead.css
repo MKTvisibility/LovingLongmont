@@ -150,3 +150,37 @@ footer .coffee:focus-visible{outline:3px solid #69e5ed;border-radius:16px}
 footer .support-end p{margin:0 auto;color:#c3d7df;font-size:13px}
 footer .support-end p a{padding:6px 0;color:white;font-size:inherit}
 @media(prefers-reduced-motion:reduce){footer .coffee{transition:none;transform:none}}
+.ll-bottom{padding:0 0 10px}
+.ll-bottom a{padding:0;text-decoration:none;font:400 13px/1.3 Arial,sans-serif;color:#f1f6f9}
+.ll-bottom a:hover,.ll-bottom a:focus-visible{text-decoration:underline;color:white}
+.ll-bottom a:focus-visible,.ll-bottom summary:focus-visible{outline-color:#7ae4ed}
+.ll-bottom .partners{display:flex;justify-content:center;align-items:center;gap:clamp(22px,4vw,66px);padding:10px 0}
+.partners h2{font:700 18px/1.2 Georgia,serif;letter-spacing:0;margin:0}
+.partners h2 span{display:block;font:400 13px/1.5 Arial;color:#bcd1de}
+.partners img{width:130px;height:60px;object-fit:contain}
+.partners a:hover{filter:drop-shadow(0 0 5px #8cd7e88c)}
+.foot-links{width:min(94%,1220px);margin:auto;border-block:1px solid #ffffff32;display:grid;grid-template-columns:.96fr 1fr 1.12fr 1.1fr 1.08fr 1.22fr;align-items:start;gap:12px;padding:10px 0}
+.foot-links summary{color:#83e2e7;display:block;list-style:none;cursor:default;font:bold 14px/20px Arial;padding:0 0 3px}
+.foot-links a{display:flex;align-items:center;min-height:22px}
+.ll-bottom .support-end{border:0;padding:0;margin:6px auto 0}
+.ll-bottom .coffee{width:min(315px,95%);margin:0 auto 9px}
+.ll-bottom .support-end p,.ll-bottom .support-end p a{padding:0;font-size:12px;line-height:21px}
+@media(max-width:1050px){
+.foot-links{display:block;padding:4px 0}
+.foot-links details+details{border-top:1px solid #ffffff20}
+.foot-links summary{cursor:pointer;display:flex;align-items:center;justify-content:space-between;padding:7px 5px}
+.foot-links summary:after{content:'+';font-size:18px}
+.foot-links details[open] summary:after{content:'−'}
+.foot-links a{min-height:35px;padding:0 12px}
+.ll-bottom .partners{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;justify-items:center}
+.partners h2{grid-column:1/-1;font-size:16px}
+.partners h2 span{display:inline}
+.partners img{max-width:100%;height:auto;max-height:56px}
+.ll-bottom .coffee{width:min(295px,92%)}
+}
+@media(min-width:1051px){
+.ll-bottom .partners{padding:6px 0}
+.foot-links{padding:7px 0}
+.ll-bottom .support-end{margin-top:2px}
+.ll-bottom{padding-bottom:6px}
+}
