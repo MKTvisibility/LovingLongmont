@@ -20,6 +20,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  const food=root.querySelector('.lln-directory a[href="food-drink.html"]');
  if(food&&!root.querySelector('a[href="farms-local-essentials.html"]'))food.insertAdjacentHTML('beforebegin','<a href="farms-local-essentials.html">Farms &amp; Local Essentials</a>');
  document.querySelectorAll('footer a[href^="food-drink.html"]').forEach(a=>{if(a.textContent.trim()==='Farms & Local Essentials')a.href='farms-local-essentials.html'});
+ document.querySelectorAll('a[href^="things-to-do.html"]').forEach(a=>{if(a.textContent.trim()==='Music & Entertainment')a.href='things-to-do.html#music'});
  const page=location.pathname.split('/').pop()||'index.html';root.querySelectorAll('a').forEach(link=>{const url=new URL(link.href);if(url.origin===location.origin&&url.pathname.split('/').pop()===page&&!url.hash){link.setAttribute('aria-current','page');const group=link.closest('details');if(group)group.classList.add('lln-current')}});
 });
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)]
