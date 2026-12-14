@@ -184,3 +184,12 @@ footer .support-end p a{padding:6px 0;color:white;font-size:inherit}
 .ll-bottom .support-end{margin-top:2px}
 .ll-bottom{padding-bottom:6px}
 }
+.lln-header .lln-main>a.mkt-link{background:#c8101e;color:white;border-radius:7px;white-space:nowrap}
+.lln-header .lln-main>a.mkt-link:hover{background:#a10d18}
+#claim-form{max-width:880px;margin:24px 0;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+#claim-form label{display:grid;gap:6px;font-weight:bold;min-width:0}
+#claim-form .wide{grid-column:1/-1}
+#claim-form :is(input,select,textarea){width:100%;min-width:0;border:1px solid #91abb5;border-radius:5px;padding:12px;font:16px Arial;color:#071f30;background:white}
+#claim-form a{text-decoration:underline;overflow-wrap:anywhere}
+#claim-form button{background:#c8101e;margin-bottom:12px}
+@media(max-width:680px){#claim-form{grid-template-columns:100%}}

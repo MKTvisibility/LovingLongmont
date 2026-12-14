@@ -4,21 +4,10 @@ document.addEventListener('DOMContentLoaded',()=>{
  if(!toggle||!nav)return;
  toggle.hidden=false;root.classList.add('lln-enhanced');
  toggle.addEventListener('click',()=>{const open=toggle.getAttribute('aria-expanded')!=='true';toggle.setAttribute('aria-expanded',String(open));nav.classList.toggle('lln-open',open)});
- const utility=root.querySelector('.lln-utility');
- const brandAction=root.querySelector('.lln-brandrow .lln-cta');
- if(brandAction&&utility)brandAction.replaceWith(utility);
- if(utility&&!utility.querySelector('.lln-visibility-cta')){
-   const visibility=document.createElement('a');
-   visibility.className='lln-visibility-cta';
-   visibility.href='https://mktvisibility.com/visibility-check.html';
-   visibility.textContent='Get Your Visibility Check';
-   utility.append(visibility);
- }
- nav.querySelectorAll('a[href="pricing.html#contribute"]').forEach(link=>link.remove());
  if(!nav.querySelector('.lln-business-nav-link')){
    const business=document.createElement('a');
    business.className='lln-business-nav-link';
-   business.href='request-free-profile.html';
+   business.href='request-free-profiledraft.html';
    business.textContent='Claim or Add Your Business';
    nav.append(business);
  }
