@@ -16,11 +16,10 @@
 *{box-sizing:border-box}
 body{margin:0;color:#243641;background:#fff;font:16px/1.5 Arial,Helvetica,sans-serif}
 #animal-guide{--ink:#0a3046;--green:#133b33;--sage:#dce7da;--page-width:1240px;--gutter:clamp(16px,3.15vw,40px)}
-#animal-guide .ll-live-banner img{display:block;width:100%;height:clamp(145px,23.5vw,330px);object-fit:cover;object-position:center}
-#animal-guide .intro{background:#faf6ed;text-align:center;padding:15px var(--gutter) 23px}
-#animal-guide .eyebrow{color:#af0c25;letter-spacing:2px;font:bold 11px/1.4 Arial,sans-serif;letter-spacing:2px;text-transform:uppercase}
-#animal-guide h1{color:var(--ink);font:700 clamp(34px,4.3vw,56px)/1.1 Georgia,serif;margin:4px 0 7px}
-#animal-guide .category-introduction{max-width:635px;margin:0 auto;font-style:italic;font-size:14px;line-height:1.45}
+#animal-guide .intro{background:#fffaf1;text-align:center;padding:40px 24px 28px}
+#animal-guide .eyebrow{color:#c8101e;letter-spacing:4px;font:bold 12px/1.6 Arial,sans-serif;text-transform:uppercase;margin-bottom:8px}
+#animal-guide h1{color:#062f52;font:700 clamp(34px,5vw,50px)/1.12 Georgia,serif;margin:0 0 10px}
+#animal-guide .category-introduction{max-width:850px;margin:12px auto 0;font:17px/1.6 Arial,sans-serif;color:#52645f;text-align:center}
 body.animals-directory-page #home-business-stories{max-width:var(--page-width);padding:14px var(--gutter) 22px}
 body.animals-directory-page #home-business-stories>h2{font-size:clamp(29px,4vw,47px);margin:0 0 16px;color:var(--green)}
 body.animals-directory-page #home-business-stories .ll-home-story{padding:0;border:0}
@@ -59,6 +58,7 @@ body.animals-directory-page #home-business-stories .ll-home-story-profile{margin
 <link rel="stylesheet" href="assets/navigation.css?v=shared-chrome-20261117">
 <link rel="stylesheet" href="assets/footer.css?v=shared-chrome-20261117">
 <script defer src="assets/live-header.js?v=shared-chrome-20261117"></script>
+<style>body.animals-directory-page .lln-header{box-shadow:0 5px 12px rgba(6,47,82,.20);z-index:1000}body.animals-directory-page .ll-live-banner{display:none!important}</style>
 </head>
 <body class="animals-directory-page">
 <!-- =========================================================
@@ -68,8 +68,6 @@ body.animals-directory-page #home-business-stories .ll-home-story-profile{margin
 <div class="lln-brandrow"><a class="lln-brand" href="index.html" aria-label="Loving Longmont home"><span class="lln-wordmark">Loving Longmont<span class="lln-heart" aria-hidden="true">♥</span></span></a><form class="lln-search" action="search.html" role="search"><label class="lln-sr" for="lln-search">Search Loving Longmont</label><input id="lln-search" name="q" type="search" placeholder="Search Loving Longmont"><button type="submit" aria-label="Search">Search</button></form><div class="lln-utility"><a href="about.html">About</a><a href="contact.html">Contact</a><a href="https://www.facebook.com/share/14qusKUCj3m/?mibextid=wwXIfr">Facebook</a><a class="lln-visibility-cta" href="https://mktvisibility.com/visibility-check.html">Get Your Visibility Check</a></div></div>
 <button class="lln-toggle" type="button" aria-expanded="false" aria-controls="lln-main" aria-label="Menu" hidden>☰</button><nav class="lln-main" id="lln-main" aria-label="Main navigation"><a href="index.html">Home</a><details class="lln-drop lln-directory"><summary>Local Directory</summary><div class="lln-panel lln-mega"><section><h2>Shop & Eat</h2><a href="food-drink.html">Food & Drink</a><a href="shopping-specialty-stores.html">Shopping</a><a href="home-garden-gifts.html">Home, Garden & Gifts</a><a href="books-comics-games.html">Books, Comics & Games</a></section><section><h2>Create & Explore</h2><a href="arts-crafts-makers.html">Arts, Crafts & Makers</a><a href="music-entertainment.html">Music & Entertainment</a><a href="classes-learning.html">Classes & Learning</a><a href="outdoor-recreation-adventure.html">Outdoor Recreation</a><a href="sports-fitness-equipment.html">Sports & Fitness</a></section><section><h2>Services & Essentials</h2><a href="farms-local-essentials.html">Farms & Local Essentials</a><a href="professional-business-services.html">Professional Services</a><a href="health-wellness.html">Health & Wellness</a><a href="animals.html">Animals & Pets</a></section><a class="lln-all" href="directory.html">View All Categories →</a><a class="lln-all" href="businesses.html">Browse All Businesses →</a></div></details><details class="lln-drop"><summary>Things to Do</summary><div class="lln-panel"><a href="things-to-do.html">All Things to Do</a><a href="outdoor-recreation-adventure.html">Outdoor Adventures</a><a href="classes-learning.html">Classes & Learning</a><a href="music-entertainment.html">Music & Entertainment</a><a href="history.html">Longmont History</a><a href="spotlight.html">In the Spotlight</a></div></details><a href="events.html">Events</a><a href="https://mktvisibility.com/visibility-check.html">Visibility Check</a><details class="lln-drop"><summary>Community</summary><div class="lln-panel"><a href="community.html">Community Overview</a><a href="jobs.html">Jobs & Training</a><a href="animals.html">Animals & Pets</a><a href="food-assistance-basic-needs.html">Food & Basic Needs</a><a href="faith-spirituality.html">Faith & Spirituality</a><a href="find-a-local-volunteer-opportunity.html">Volunteer Opportunities</a></div></details><details class="lln-drop"><summary>Get Involved</summary><div class="lln-panel"><a href="request-free-profile.html">Add a Business</a><a href="become-a-contributor.html">Share Stories & Photos</a><a href="media-kit.html">Media & Sharing Kit</a></div></details><a class="lln-business-nav-link" href="request-free-profile.html">Claim or Add Your Business</a></nav></header>
 <main id="animal-guide">
-<section aria-label="Longmont community parade" class="ll-live-banner"><img alt="Watercolor illustration adapted from a Longmont community parade, with local people at Coffman Street." fetchpriority="high" height="724" sizes="100vw" src="assets/longmont-parade-panorama.webp" srcset="assets/longmont-parade-panorama-small.webp 1050w, assets/longmont-parade-panorama.webp 2172w" width="2172"/></section>
-
 <!-- =========================================================
      HERO
 ========================================================= -->
@@ -79,7 +77,7 @@ body.animals-directory-page #home-business-stories .ll-home-story-profile{margin
 <section class="intro ll-directory-intro">
 <div class="container">
 <div class="eyebrow">
-People • Features • Local • Pets
+Loving Longmont Directory
 </div>
 <h1 class="section-title">Animals &amp; Pets</h1>
 <p class="section-description category-introduction">Find people and places that care for Longmont’s animals—from veterinary teams and neighborhood pet shops to sitters, boarding services and rescue organizations. Explore care for your own pets, ways to help wildlife, and opportunities to meet or support animals nearby.</p>
