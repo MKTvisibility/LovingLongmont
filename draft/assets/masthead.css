@@ -103,7 +103,7 @@ footer.ll-compact-footer{padding:24px 24px 14px}
   }
 
 .ll-live-banner{box-shadow:none;filter:drop-shadow(0 6px 5px rgb(7 31 48 / .20));background:transparent!important}
-.ll-live-banner>img{border-radius:0 0 50% 50% / 0 0 15% 15%}
+.ll-live-banner>img{border-radius:0;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 300' preserveAspectRatio='none'%3E%3Cpath d='M0 0H1000V277C765 194 465 360 0 268Z'/%3E%3C/svg%3E") center/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 300' preserveAspectRatio='none'%3E%3Cpath d='M0 0H1000V277C765 194 465 360 0 268Z'/%3E%3C/svg%3E") center/100% 100% no-repeat}
 .lln-header .lln-search {position:relative;overflow:visible}
 .lln-search input{border-radius:7px 0 0 7px}
 .lln-search button{border-radius:0 6px 6px 0}
