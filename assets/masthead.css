@@ -229,3 +229,21 @@ main[data-ll-profile] > h2:has(+ .cards) {
 .foot-links a.ll-shop-note{display:block;margin:4px 0 8px;font-weight:bold}
 .ll-shop-note small{display:block;color:#83e2e7;font:normal 12px/1.5 Arial,sans-serif;text-transform:none;letter-spacing:0}
 @media(min-width:651px){.ll-hoodie.ll-mini>a{flex-basis:215px}.ll-mini>div{padding-block:16px}.ll-mini p{max-width:62ch}}
+
+/* Creative partner footer */
+.ll-bottom .partners.partners-text{display:grid;grid-template-columns: minmax(0,.83fr) minmax(0,1.50fr) minmax(0,1.04fr) minmax(0,1.4fr) minmax(0,1.04fr);gap:12px;justify-items:stretch;align-items:center;text-align:center;padding:8px 0 10px}
+.ll-bottom .partners.partners-text h2{grid-column:auto;margin:0;color:#fff;font:700 18px/1.2 Georgia,serif;letter-spacing:0}
+.ll-bottom .partners.partners-text a{display:flex;flex-direction:column;justify-content:center;gap:3px;min-width:0;color:#fff;text-decoration:none;min-height:44px;padding:3px 2px}
+.ll-bottom .partners.partners-text .partner-name{font:700 clamp(15px,1.4vw,19px)/1.2 Arial,sans-serif;color:#fff}
+.ll-bottom .partners.partners-text a[href="https://mktvisibility.com"] .partner-name{color:#9cdb77}
+.ll-bottom .partners.partners-text a[href="https://opentheorycove.com"] .partner-name{color:#65d9cc}
+.ll-bottom .partners.partners-text a[href="https://bouldercountyphotography.com"] .partner-name{color:#e8c792}
+.ll-bottom .partners.partners-text a[href="https://linktr.ee/art.ificially_intelligent"] .partner-name{color:#dcc0fa}
+.ll-bottom .partners.partners-text .partner-name-long{font-size:clamp(13px,1.2vw,16px);white-space:nowrap}
+.ll-bottom .partners.partners-text .partner-description{font:400 12px/1.35 Arial,sans-serif;color:#b7dbe5}
+.ll-bottom .partners.partners-text a:hover .partner-name,.ll-bottom .partners.partners-text a:focus-visible .partner-name{text-decoration:underline;text-underline-offset:3px}
+.ll-bottom .partners.partners-text a:focus-visible{outline:2px solid #82dce9;outline-offset:3px;border-radius:3px}
+@media(max-width:1000px){.ll-bottom .partners.partners-text{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 8px;padding:12px 0}.ll-bottom .partners.partners-text h2{grid-column:1/-1}.ll-bottom .partners.partners-text .partner-name-long{white-space:normal}}
+@media(max-width:700px){.ll-bottom .partners.partners-text{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 10px;padding:14px 0}.ll-bottom .partners.partners-text .partner-name{font-size:16px}.ll-bottom .partners.partners-text .partner-name-long{font-size:14px}.ll-bottom .partners.partners-text .partner-description{font-size:12px}}
+@media(min-width:1001px){.ll-bottom .partners.partners-text a[href="https://mktvisibility.com"] .partner-description{font-size:clamp(10px,.9vw,12px);white-space:nowrap}}
+
