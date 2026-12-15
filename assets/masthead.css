@@ -142,8 +142,10 @@ footer.ll-compact-footer{padding:24px 24px 14px}
 .ll-covescapes__links a:hover{text-decoration:underline}
 
 footer .support-end{text-align:center;border-top:1px solid #ffffff30;margin-top:24px;padding-top:16px}
-footer .coffee{display:block;width:min(350px,96%);padding:0;margin:0 auto 18px;filter:drop-shadow(0 2px 0 #ca580f) drop-shadow(0 3px 0 #80350c) drop-shadow(0 8px 9px #0008);transition:transform .16s ease}
+footer .coffee{display:block;width:min(350px,96%);padding:0;margin:0 auto 18px;filter:none;transition:transform .16s ease}
 footer .coffee img{width:100%;height:auto}
+/* Mask the white corners of the original orange-bordered footer artwork. */
+footer .coffee img[src$="coffee-us.webp"]{display:block;clip-path:inset(1.7% .55% 1.5% round 5.1% / 16.5%)}
 footer .coffee:hover{transform:translateY(-3px)}
 footer .coffee:active{transform:translateY(2px)}
 footer .coffee:focus-visible{outline:3px solid #69e5ed;border-radius:16px}
