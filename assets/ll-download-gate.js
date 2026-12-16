@@ -5,7 +5,10 @@ const files={
  "community":["Community Edition","loving-longmont-browser-start-page.zip?v=20261215"],
  "downtown-after-hours":["Downtown After Hours","loving-longmont-downtown-after-hours.zip"],
  "vintage-colorado-postcard":["Vintage Colorado Postcard","loving-longmont-vintage-colorado-postcard.zip"],
- "longmont-in-bloom":["Longmont in Bloom","loving-longmont-longmont-in-bloom.zip"]
+ "longmont-in-bloom":["Longmont in Bloom","loving-longmont-longmont-in-bloom.zip"],
+ "stable-side":["Stable Side","loving-longmont-stable-side.zip"],
+ "curious-paws":["Curious Paws","loving-longmont-curious-paws.zip"],
+ "corner-whiskers":["Corner Whiskers","loving-longmont-corner-whiskers.zip"]
 };
 const source=location.hostname.endsWith("lovinglongmont.com")?"lovinglongmont.com":"opentheorycove.com";
 const dialog=document.createElement("dialog");
@@ -52,3 +55,4 @@ window.addEventListener("message",event=>{
  fallback.focus();
 });
 })();
+;(()=>{const frames=document.querySelectorAll(".ll-preview-frame");function fit(el){const f=el.querySelector("iframe");if(!f)return;const scale=Math.min(el.clientWidth/1440,el.clientHeight/994);f.style.transform="scale("+scale+")";}for(const el of frames)fit(el);if(typeof ResizeObserver==="function"){const obs=new ResizeObserver(entries=>entries.forEach(e=>fit(e.target)));frames.forEach(e=>obs.observe(e));}else window.addEventListener("resize",()=>frames.forEach(fit));})();
