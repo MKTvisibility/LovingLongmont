@@ -2,13 +2,13 @@
 "use strict";
 const formId="KpopOM";
 const files={
- "community":["Community Edition","loving-longmont-browser-start-page.zip?v=20261215"],
- "downtown-after-hours":["Downtown After Hours","loving-longmont-downtown-after-hours.zip"],
- "vintage-colorado-postcard":["Vintage Colorado Postcard","loving-longmont-vintage-colorado-postcard.zip"],
- "longmont-in-bloom":["Longmont in Bloom","loving-longmont-longmont-in-bloom.zip"],
- "stable-side":["Stable Side","loving-longmont-stable-side.zip"],
- "curious-paws":["Curious Paws","loving-longmont-curious-paws.zip"],
- "corner-whiskers":["Corner Whiskers","loving-longmont-corner-whiskers.zip"]
+ "community":["Community Edition","loving-longmont-browser-start-page.zip?v=20261216"],
+ "downtown-after-hours":["Downtown After Hours","loving-longmont-downtown-after-hours.zip?v=20261216"],
+ "vintage-colorado-postcard":["Vintage Colorado Postcard","loving-longmont-vintage-colorado-postcard.zip?v=20261216"],
+ "longmont-in-bloom":["Longmont in Bloom","loving-longmont-longmont-in-bloom.zip?v=20261216"],
+ "stable-side":["Stable Side","loving-longmont-stable-side.zip?v=20261216"],
+ "curious-paws":["Curious Paws","loving-longmont-curious-paws.zip?v=20261216"],
+ "corner-whiskers":["Corner Whiskers","loving-longmont-corner-whiskers.zip?v=20261216"]
 };
 const source=location.hostname.endsWith("lovinglongmont.com")?"lovinglongmont.com":"opentheorycove.com";
 const dialog=document.createElement("dialog");
