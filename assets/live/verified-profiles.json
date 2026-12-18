@@ -1424,7 +1424,7 @@
   "tinkermill.html": {
     "id": "ac659685-a763-53c7-8d20-63ea338b323a",
     "name": "TinkerMill",
-    "description": "A volunteer-powered nonprofit makerspace with woodworking, welding, pottery, textiles, robotics, laser cutting, blacksmithing and more.",
+    "description": "A volunteer-powered nonprofit makerspace with woodworking, welding, pottery, textiles, electronics, laser cutting, blacksmithing and more.",
     "categories": [
       "Makerspace",
       "Workshops",
@@ -1436,9 +1436,9 @@
       "Community & Nonprofits"
     ],
     "website": "https://tinkermill.org/",
-    "phone": "720-204-3090",
+    "phone": "",
     "email": "info@tinkermill.org",
-    "address": "1840 Delaware Place, Unit A, Longmont, CO 80501",
+    "address": "1840 Delaware Pl, Longmont, CO 80501",
     "story": "TinkerMill brings tools, shared workspaces and a community of makers together in Longmont. Members can develop projects across disciplines including woodworking, metalworking, electronics and other hands-on arts.\n\nClasses, shop activities and community events help people learn how to use equipment and work alongside other makers. Check the official calendar for current sessions and any training or membership requirements.",
     "image_url": "https://mktvisibility.github.io/LovingLongmont/assets/official/profile-repair/tinkermill-logo.webp",
     "gallery": [

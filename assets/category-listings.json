@@ -1966,7 +1966,7 @@
   {
     "business_id": "ac659685-a763-53c7-8d20-63ea338b323a",
     "name": "TinkerMill",
-    "description": "A volunteer-powered nonprofit makerspace with woodworking,\n              welding, pottery, textiles, robotics, laser cutting, blacksmithing\n              and more.",
+    "description": "A volunteer-powered nonprofit makerspace with woodworking,\n              welding, pottery, textiles, electronics, laser cutting, blacksmithing\n              and more.",
     "route": "tinkermill.html",
     "source": "things-to-do.html",
     "pages": [
