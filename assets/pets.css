@@ -15,3 +15,6 @@
 .pet-grid a.category-photo:is(:hover,:focus-visible){outline:3px solid #00778b;outline-offset:3px}
 .pet-grid .topic>a.category-photo{padding-top:12px}
 .pet-grid .topic>a.category-photo+a{padding-top:0}
+
+/* Directory listing photo identification */
+.directory-image-frame{position:relative;display:block;overflow:hidden;border-radius:5px;line-height:0}.directory-image-frame>img{display:block;width:100%;margin:0}.directory-image-label{position:absolute;right:0;bottom:0;max-width:100%;box-sizing:border-box;background:rgba(5,39,55,.91);color:#fff;padding:7px 11px;font:700 .82rem/1.25 Arial,sans-serif;text-align:right;overflow-wrap:anywhere;border-top-left-radius:5px;z-index:1}.directory-image-frame:has(img[hidden]) .directory-image-label{display:none}
