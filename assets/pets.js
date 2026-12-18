@@ -1,3 +1,6 @@
+
+/* Identify business and author photos without labeling generic category art. */
+(()=>{for(const a of document.querySelectorAll('.dc-picture,.category-photo,.dc-tile')){if(a.tagName!=='A')continue;const img=a.querySelector('img');if(!img||img.closest('.directory-image-frame'))continue;let label=a.dataset.clientName;const alt=a.getAttribute('aria-label')||'';if(!label&&a.matches('.dc-picture,.category-photo'))label=a.title||alt.replace(/^View\s+/i,'').replace(/\s+profile$/i,'')||img.alt;if(!label&&a.matches('.dc-tile')){const path=img.getAttribute('src')||'';label=({'77.webp':'Ollin Farms','102.webp':'The Flower Bin','50.webp':'Longmont Bicycle Company'})[path.split('/').pop()]}if(!label)continue;const wrap=document.createElement('span');wrap.className='directory-image-frame';img.before(wrap);wrap.append(img);const badge=document.createElement('span');badge.className='directory-image-label';badge.textContent=label;wrap.append(badge);const hide=()=>{badge.hidden=true};img.addEventListener('error',hide,{once:true});if(img.complete&&!img.naturalWidth)hide();}})();
 (()=>{
 const form=document.querySelector('#petsearch'),field=form.querySelector('input')
 function update(){
