@@ -8,3 +8,5 @@ Public, durable technical decisions only. For each new entry record date, decisi
 - Keep edits scoped, preserve approved layouts and shared behavior, and review relevant diffs before publishing. Use Git history for rollback and review rather than replacing files blindly.
 - Loving Longmont is the dedicated local community guide; coordinate overlapping Longmont content with MKT Colorado instead of duplicating or silently deleting it.
 - Preserve approved editorial layout and existing directory indicators.
+
+2026-12-19 — Load the browser exclusion check before GA4 and assets/contact-clicks.js on public pages. Use analytics-preferences.html per browser. Verify website_click, phone_click, email_click and directions_click in GA4 after rollout.

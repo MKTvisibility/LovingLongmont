@@ -8,3 +8,5 @@ Date: 2026-12-19
 - Next session: read the instructions, check the latest branch state and specific authorized request, then update the relevant memory files after meaningful work. No confidential plans are stored here.
 
 Replace this short handoff after meaningful work with date, scope, affected paths, validation performed/not performed, remaining checks, and any authorized non-confidential next step.
+
+2026-12-19 — Load the browser exclusion check before GA4 and assets/contact-clicks.js on public pages. Use analytics-preferences.html per browser. Verify website_click, phone_click, email_click and directions_click in GA4 after rollout.

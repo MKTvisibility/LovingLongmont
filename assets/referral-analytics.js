@@ -3,6 +3,7 @@
 const prod=/^(www\.)?lovinglongmont\.com$/i.test(location.hostname);
 const preview=!prod&&new URLSearchParams(location.search).get("ll_debug")==="1";
 if(!prod&&!preview)return;
+if(window['ga-disable-G-85GTDQHKLW'])return;
 const ga="G-85GTDQHKLW", origin=location.origin, main=document.querySelector("main"), sources=new Set(["directory","spotlight","story","search","direct","other"]);
 const slug=/^[a-z0-9][a-z0-9-]{0,100}$/;
 const pathName=p=>p.split("/").at(-1).replace(/\.html$/i,"");
@@ -35,7 +36,7 @@ const action=(e)=>{
  if(profile&&slug.test(profile)){
   if(h.startsWith("mailto:"))emit("ll_business_email_click",profile,source);
   else if(/^(tel|sms):/.test(h))emit("ll_business_phone_click",profile,source);
-  else if(/directions/.test(label(a))||/google\.[^/]+\/maps/.test(href.href)||href.hostname==="maps.app.goo.gl")emit("ll_business_directions_click",profile,source);
+  else if(/\bdirections\b/.test(label(a))||/\bgoogle\.[^/]+\/maps/.test(href.href)||href.hostname==="maps.app.goo.gl")emit("ll_business_directions_click",profile,source);
   else if(href.origin!==origin&&href.protocol==="https:"&&a.closest("aside.info,.profile-details"))emit("ll_business_website_click",profile,source);
   return;
  }

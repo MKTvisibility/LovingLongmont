@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Analytics preferences | lovinglongmont.com</title>
+<style>body{margin:10vh auto;padding:1rem;max-width:34rem;font:18px/1.6 system-ui;color:#173b46}button{font:inherit;padding:.6rem 1rem;border:0;border-radius:.5rem;background:#185456;color:white;cursor:pointer}a{color:#185456}h1{line-height:1.2}</style></head>
+<body><main><a href="/">lovinglongmont.com</a><h1>Analytics preferences</h1><strong role="status" id="state"></strong><p>This setting applies to this site in this browser profile. Reload open pages after changing it. Clearing site data resets your choice.</p><button id="toggle" hidden></button></main>
+<script>
+const state=document.getElementById('state'), btn=document.getElementById('toggle');
+function refresh(change=false){
+ try{
+  const key='excludeVisits';
+  if(change) localStorage.getItem(key)==='1'?localStorage.removeItem(key):localStorage.setItem(key,'1');
+  const off=localStorage.getItem(key)==='1';
+  state.textContent=off?'Your visits are excluded.':'Your visits are eligible for analytics.';
+  btn.textContent=off?'Allow analytics':'Exclude my visits';
+  btn.hidden=false;
+ }catch{state.textContent='Browser storage unavailable. Preference could not be checked.';btn.hidden=true;}
+}
+btn.onclick=()=>refresh(true);
+refresh();
+</script></body></html>
