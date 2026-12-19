@@ -1,0 +1,8 @@
+# Technical changelog — Loving Longmont
+
+## 2026-12-19
+- Established shared, versioned project instructions and compact technical records for AI and human collaborators.
+- Kept the existing link policy and documented known site paths, workflows and editing conventions.
+- Documentation-only initialization; no site code, layouts, assets or deployment workflows changed by this work.
+
+Append short, dated public-safe summaries of meaningful changes. Include relevant paths and verification; use Git commit history for full diffs. Do not include confidential plans, customer data or private messages.
