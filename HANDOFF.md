@@ -12,3 +12,5 @@ Replace this short handoff after meaningful work with date, scope, affected path
 2026-12-19 — Load the browser exclusion check before GA4 and assets/contact-clicks.js on public pages. Use analytics-preferences.html per browser. Verify website_click, phone_click, email_click and directions_click in GA4 after rollout.
 
 2026-12-20 — Removed the archived membership route from the site search index. The archived page stays retired. Verify the updated deployed JSON; Search Console validation requires property access.
+
+2026-12-21 — Weekly homepage and events update. The orchard article retains its credited photo. Cards use spring blossoms. Checked calendar ranges, source links and rollover logic. Verify live deployment and revisit undated end times during the next refresh.

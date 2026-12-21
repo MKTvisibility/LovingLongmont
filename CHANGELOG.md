@@ -11,3 +11,6 @@ Append short, dated public-safe summaries of meaningful changes. Include relevan
 
 ## 2026-12-20
 - Removed the retired membership page from `assets/site-search-index.json`; retained the archived copy and current layout.
+
+## 2026-12-21
+- Retained the orchard feature and labeled its illustration on the homepage, blog and directory. Refreshed December–February listings and added Denver-local event expiry and homepage rollover.
