@@ -33,3 +33,10 @@
   document.addEventListener('click', track, true);
   document.addEventListener('auxclick', track, true);
 })();
+
+/* Load shared statewide navigation without changing legacy local menus. */
+(() => {
+  if(document.querySelector('script[data-mkt-network-loader]'))return;
+  const source=document.currentScript?.src;if(!source)return;
+  const script=document.createElement('script');script.src=new URL('network-navigation.js?v=20261225-network',source).href;script.dataset.mktNetworkLoader='true';script.defer=true;document.head.append(script);
+})();
