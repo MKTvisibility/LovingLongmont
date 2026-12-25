@@ -20,3 +20,7 @@ Append short, dated public-safe summaries of meaningful changes. Include relevan
 
 ## 2026-12-25
 - Added 15 publicly researched local business profiles, with official websites and published email addresses, source links, and directory/category/search/sitemap entries. Added service subcategories for salons, event venues, motorcycle repair and machining. Existing profiles preserved.
+
+## 2026-12-25 — Event calendar refresh
+- Removed 3 expired cards, 33 expired dated sessions (including sessions within removed cards), and 3 expired homepage items. Added 42 dated event cards and refreshed the homepage's three-visible-event rotation.
+- Existing event markup, artwork conventions, calendar styling and navigation preserved; added later 2027 dates using the existing month/card pattern. All new cards include organizer, venue, or official local-calendar details links. No business hours added.
