@@ -17,3 +17,6 @@ Append short, dated public-safe summaries of meaningful changes. Include relevan
 
 ## 2026-12-24
 - Added six publicly researched musician and visual-artist profiles with official websites, published emails and source links; updated directory, arts and music lists, search indexes and sitemaps. Existing profiles were preserved.
+
+## 2026-12-25
+- Added 15 publicly researched local business profiles, with official websites and published email addresses, source links, and directory/category/search/sitemap entries. Added service subcategories for salons, event venues, motorcycle repair and machining. Existing profiles preserved.

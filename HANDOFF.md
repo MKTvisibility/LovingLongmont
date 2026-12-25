@@ -1,7 +1,7 @@
 # Current technical handoff — Loving Longmont
 
-Date: 2026-12-24
+Date: 2026-12-25
 
-- Added six artist/musician profiles in the existing layout; updated directory, Arts & Culture, Entertainment & Recreation, search indexes and sitemaps. Existing listings, analytics, and custom domain preserved.
-- Artist-provided promotional material used only where identified; other imagery can be added when artists provide permission. No owner confirmation marks applied.
-- Validated new profile links and JSON before publication; check the live site after GitHub Pages deployment.
+- Added 15 local business profiles to the existing Food & Drink, Shopping, and Professional Services categories. Official websites, published email addresses and story sources included. No owner confirmation marks applied; no business hours published.
+- Existing assets and layouts preserved. New profiles use the text-first profile layout because usage permission for new business photographs was not established. Existing artist listings remain intact.
+- Validated new profile links, directory/category entries, JSON and XML before publication. Check live deployment and request authorized business-owned images during listing claims.
