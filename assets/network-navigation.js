@@ -4,7 +4,7 @@
   window.__mktNetworkNavigationLoaded = true;
   const script = document.currentScript;
   if(!script?.src) return;
-  const assetURL = new URL('network-navigation.css?v=20261225-network',script.src);
+  const assetURL = new URL('network-navigation.css?v=20261225-communities',script.src);
   if(!document.querySelector('link[data-mkt-network-css]')){
     const link = document.createElement('link');
     link.rel='stylesheet'; link.href=assetURL.href; link.dataset.mktNetworkCss='true'; document.head.append(link);
@@ -60,6 +60,26 @@
         banner.className='mkt-network-community-mast';banner.setAttribute('aria-label','Discover the people behind the places — Longmont community parade');banner.replaceChildren(copy,visual);
       }
     }
+    if(current==='colorado'){
+      const banner=document.querySelector('.mkt-makers-header');
+      const photos=banner?.querySelector('svg.mkt-makers-photos');
+      if(banner&&photos){
+        const copy=document.createElement('div');copy.className='mkt-mast-copy';
+        copy.innerHTML='<a class="mkt-mast-brand" href="index.html" aria-label="Colorado Communities"></a><div class="mkt-mast-tagline"><span>Discover the People</span><span>Behind the Places</span></div>';
+        const visual=document.createElement('div');visual.className='mkt-mast-visual';
+        const strip=photos.cloneNode(true);strip.removeAttribute('class');strip.setAttribute('preserveAspectRatio','xMidYMid slice');visual.append(strip);
+        banner.className='mkt-network-community-mast';banner.removeAttribute('role');banner.setAttribute('aria-label','Colorado Communities — Discover the People Behind the Places');banner.replaceChildren(copy,visual);
+      }
+    }
+    // Use the approved Colorado Communities wordmark on each network masthead.
+    document.querySelectorAll('.mkt-mast-brand,.community-mast-brand').forEach(brand=>{
+      brand.classList.add('colorado-communities-brand');
+      brand.href=current==='colorado'?root:'https://mktcolorado.com/';
+      if(current==='colorado'){brand.removeAttribute('target');brand.removeAttribute('rel')}
+      else{brand.target='_blank';brand.rel='noopener noreferrer'}
+      brand.setAttribute('aria-label',current==='colorado'?'Colorado Communities — MKT Colorado home':'Colorado Communities — Visit MKT Colorado (opens in a new tab)');
+      const logo=document.createElement('img');logo.src=new URL('colorado-communities-logo.webp',script.src).href;logo.alt='Colorado Communities';logo.width=820;logo.height=344;brand.replaceChildren(logo);
+    });
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();

@@ -33,3 +33,10 @@
 .ll-bottom .partners.partners-text .mkt-network-mtn .partner-name{color:#f1bca2}
 @media(max-width:800px){.ll-bottom .partners.partners-text:has(.mkt-network-mtn){grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:520px){.ll-bottom .partners.partners-text:has(.mkt-network-mtn){grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Approved Colorado Communities mountains-and-heart logo, consistent across the network. */
+.mkt-network-community-mast .mkt-mast-copy,.community-mast .community-mast-copy{grid-template-columns:minmax(0,.95fr) minmax(0,1.55fr)}
+.mkt-network-community-mast .colorado-communities-brand,.community-mast .colorado-communities-brand{display:flex;align-items:center;justify-content:center;min-width:0;padding:6px clamp(9px,1.15vw,18px) 6px 0;line-height:1}
+.mkt-network-community-mast .colorado-communities-brand img,.community-mast .colorado-communities-brand img{display:block;width:100%;height:auto;max-width:205px;max-height:none;object-fit:contain;aspect-ratio:820/344;mix-blend-mode:lighten;border-radius:0;margin:0}
+.mkt-network-community-mast .mkt-mast-visual svg{display:block;width:100%;height:100%;overflow:hidden}
+@media(max-width:800px){.mkt-network-community-mast .mkt-mast-copy,.community-mast .community-mast-copy{grid-template-columns:minmax(0,.95fr) minmax(0,1.55fr)}.mkt-network-community-mast .mkt-mast-visual svg{height:auto;aspect-ratio:4.88}}

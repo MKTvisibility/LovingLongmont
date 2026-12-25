@@ -40,5 +40,5 @@
 (() => {
   if(document.querySelector('script[data-mkt-network-loader]'))return;
   const source=document.currentScript?.src;if(!source)return;
-  const script=document.createElement('script');script.src=new URL('network-navigation.js?v=20261225-network',source).href;script.dataset.mktNetworkLoader='true';script.defer=true;document.head.append(script);
+  const script=document.createElement('script');script.src=new URL('network-navigation.js?v=20261225-communities',source).href;script.dataset.mktNetworkLoader='true';script.defer=true;document.head.append(script);
 })();
