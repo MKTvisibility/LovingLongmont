@@ -14,3 +14,6 @@ Append short, dated public-safe summaries of meaningful changes. Include relevan
 
 ## 2026-12-21
 - Retained the orchard feature and labeled its illustration on the homepage, blog and directory. Refreshed December–February listings and added Denver-local event expiry and homepage rollover.
+
+## 2026-12-24
+- Added six publicly researched musician and visual-artist profiles with official websites, published emails and source links; updated directory, arts and music lists, search indexes and sitemaps. Existing profiles were preserved.
