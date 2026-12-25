@@ -261,3 +261,6 @@ main[data-ll-profile] > h2:has(+ .cards) {
 
 /* Directory marker for profiles with a playable video. */
 .badge-video{font:18px/1 Arial,sans-serif;color:#ba4567}
+
+/* Compact white branding row on desktop; match the Colorado community network. */
+@media(min-width:961px){.lln-header .lln-brandrow{padding-block:9px;min-height:0}.lln-header .lln-wordmark{line-height:1.14}.lln-header .lln-search input{padding:8px 14px!important;line-height:1.45!important}.lln-header .lln-search button{padding:9px 15px;min-height:42px}}
