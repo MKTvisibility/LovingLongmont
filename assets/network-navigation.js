@@ -56,7 +56,7 @@
         const search=document.createElement('input');search.type='search';search.placeholder='Find a town…';search.setAttribute('aria-label','Find a town');search.className='mkt-town-search';
         const list=document.createElement('div');list.className='mkt-town-list';
         panel.append(search,list);
-        const entries=sites.map(site=>{const url=site.url;const a=addLink(list,site.label,url,new URL(url).origin!==location.origin,site.id===current);return {a,site}});
+        const entries=sites.map(site=>{const url=site.url;const a=addLink(list,site.label,url,new URL(url).origin!==location.origin||(['denver','estes','longmont'].includes(site.id)&&site.id!==current),site.id===current);return {a,site}});
         const no=document.createElement('p');no.className='mkt-town-empty';no.textContent='No matching towns';no.hidden=true;list.append(no);
         const filter=()=>{const q=search.value.trim().toLowerCase();let matches=0;entries.forEach(({a,site})=>{const visible=!q||site.label.toLowerCase().includes(q);a.hidden=!visible;if(visible)matches++});no.hidden=matches>0;list.scrollTop=0};
         search.addEventListener('input',filter);
