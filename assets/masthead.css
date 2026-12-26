@@ -196,8 +196,8 @@ footer .support-end p a{padding:6px 0;color:white;font-size:inherit}
 #claim-form button{background:#c8101e;margin-bottom:12px}
 @media(max-width:680px){#claim-form{grid-template-columns:100%}}
 
-/* About page sweep for content sections and directory group titles. */
-main :is(h2, .pet-group h3, .info h3, .story h3, .history-chapters h3, .band h3, .claimarea h3):not(:where(nav *, footer *, .card *, .media-card *, .ll-about aside *, .event-body *, [role="dialog"] *))::after {
+/* Shared turquoise sweep for section headings and directory group titles. */
+main :is(h2, .pet-group h3, .info h3, .story h3, .article h3, .tsw-story h3, .profile-contact h3, .history-chapters h3, .band h3, .claimarea h3):not(:where(nav *, footer *, .card *, .media-card *, .ll-about aside *, .event-body *, [role="dialog"] *))::after {
   content: "";
   display: block;
   width: min(100%, 4.15em, 13rem);
