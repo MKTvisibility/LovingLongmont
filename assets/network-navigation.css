@@ -40,3 +40,6 @@
 .mkt-network-community-mast .colorado-communities-brand img,.community-mast .colorado-communities-brand img{display:block;width:100%;height:auto;max-width:205px;max-height:none;object-fit:contain;aspect-ratio:820/344;mix-blend-mode:lighten;border-radius:0;margin:0}
 .mkt-network-community-mast .mkt-mast-visual svg{display:block;width:100%;height:100%;overflow:hidden}
 @media(max-width:800px){.mkt-network-community-mast .mkt-mast-copy,.community-mast .community-mast-copy{grid-template-columns:minmax(0,.95fr) minmax(0,1.55fr)}.mkt-network-community-mast .mkt-mast-visual svg{height:auto;aspect-ratio:4.88}}
+
+/* Searchable directory of all Colorado communities. */
+.mkt-network-menu{width:min(340px,calc(100vw - 32px));max-height:none;overflow:visible;padding:8px;box-sizing:border-box}.mkt-town-search{display:block;width:100%;box-sizing:border-box;border:1px solid #91b5bf;border-radius:4px;padding:9px 10px;font:400 16px/1.2 Arial;background:#fff;color:#103449;margin:0 0 6px}.mkt-town-list{max-height:min(55vh,400px);overflow-y:auto;overscroll-behavior:contain}.mkt-town-list a[hidden],.mkt-town-empty[hidden]{display:none!important}.mkt-town-empty{color:#385967;font:400 14px Arial;padding:10px}.mkt-town-list a:focus-visible{outline:2px solid #009bb4;outline-offset:-2px}
