@@ -212,7 +212,7 @@ main :is(.sp-intro,.sp-finale,.sp-social,.media-cta,.sp-why,.sp-sponsor-value) h
 
 /* Separate related listings from the profile at every width. */
 main[data-ll-profile] > h2:has(+ .cards) {
-  margin-top: 40px;
+  margin-top: clamp(52px,5vw,72px);
 }
 
 @media(min-width:1181px) and (max-width:1480px){
