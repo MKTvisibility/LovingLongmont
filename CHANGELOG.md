@@ -24,3 +24,6 @@ Append short, dated public-safe summaries of meaningful changes. Include relevan
 ## 2026-12-25 — Event calendar refresh
 - Removed 3 expired cards, 33 expired dated sessions (including sessions within removed cards), and 3 expired homepage items. Added 42 dated event cards and refreshed the homepage's three-visible-event rotation.
 - Existing event markup, artwork conventions, calendar styling and navigation preserved; added later 2027 dates using the existing month/card pattern. All new cards include organizer, venue, or official local-calendar details links. No business hours added.
+
+
+2026-12-26 — Matched Loving Longmont's top network bar to the other town editions: red Explore Colorado action, existing Switch Town search, and synchronized town choices including La Salle. Kept external destinations in new tabs and local navigation unchanged.
