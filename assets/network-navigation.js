@@ -89,14 +89,14 @@
         banner.className='mkt-network-community-mast';banner.removeAttribute('role');banner.setAttribute('aria-label','Loving Colorado — Discover the People Behind the Places');banner.replaceChildren(copy,visual);
       }
     }
-    // Use the approved Colorado Communities wordmark on each network masthead.
+    // Use the Loving Colorado wordmark on each network masthead.
     document.querySelectorAll('.mkt-mast-brand,.community-mast-brand').forEach(brand=>{
       brand.classList.add('colorado-communities-brand');
       brand.href=current==='colorado'?root:'https://lovingcolorado.org/';
       if(current==='colorado'){brand.removeAttribute('target');brand.removeAttribute('rel')}
       else{brand.target='_blank';brand.rel='noopener noreferrer'}
-      brand.setAttribute('aria-label',current==='colorado'?'Loving Colorado home':'Colorado Communities — Visit Loving Colorado (opens in a new tab)');
-      const logo=document.createElement('img');logo.src=new URL(current==='colorado'?'loving-colorado-logo.webp':'colorado-communities-logo.webp',script.src).href;logo.alt=current==='colorado'?'Loving Colorado':'Colorado Communities';logo.width=820;logo.height=344;brand.replaceChildren(logo);
+      brand.setAttribute('aria-label',current==='colorado'?'Loving Colorado home':'Visit Loving Colorado (opens in a new tab)');
+      const logo=document.createElement('img');logo.src=new URL('loving-colorado-logo.webp',script.src).href;logo.alt='Loving Colorado';logo.width=820;logo.height=344;brand.replaceChildren(logo);
     });
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
