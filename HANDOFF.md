@@ -17,3 +17,6 @@ Date: 2026-12-25
 
 ## 2026-12-28 — canonical community links
 - Updated active links to Denver and Estes Park to their direct LovingColorado.org town directories; preserved old handoff routes. Check deployment and all remaining active references.
+
+## 2026-12-28 — direct Spotlight navigation
+- Replace active `spotlight.html` navigation aliases with `blog.html` (verified direct destination), update search links, and retain old redirect pages. Correct Wells Athletics alias where linked.

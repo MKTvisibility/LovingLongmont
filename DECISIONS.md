@@ -16,3 +16,6 @@ Public, durable technical decisions only. For each new entry record date, decisi
 
 ## 2026-12-28 — canonical community links
 - New public navigation goes directly to verified final Loving Colorado town pages instead of legacy GitHub towns or redirect routes. Preserve legacy redirects for shared links.
+
+## 2026-12-28 — direct Spotlight navigation
+- Replace active `spotlight.html` navigation aliases with `blog.html` (verified direct destination), update search links, and retain old redirect pages. Correct Wells Athletics alias where linked.

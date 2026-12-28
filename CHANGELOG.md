@@ -32,3 +32,6 @@ Append short, dated public-safe summaries of meaningful changes. Include relevan
 
 ## 2026-12-28 — canonical community links
 - Corrected active Denver and Estes Park destinations to `https://lovingcolorado.org/denver/` and `https://lovingcolorado.org/estes-park/`, using direct HTTPS targets and preserving old shared redirects.
+
+## 2026-12-28 — direct Spotlight navigation
+- Replace active `spotlight.html` navigation aliases with `blog.html` (verified direct destination), update search links, and retain old redirect pages. Correct Wells Athletics alias where linked.
