@@ -27,3 +27,5 @@ Append short, dated public-safe summaries of meaningful changes. Include relevan
 
 
 2026-12-26 — Matched Loving Longmont's top network bar to the other town editions: red Explore Colorado action, existing Switch Town search, and synchronized town choices including La Salle. Kept external destinations in new tabs and local navigation unchanged.
+
+2026-12-27 — Use the verified shared MKT Visibility contact form on Loving Longmont, with source identification and fallback. Previous Tally form remains published.
