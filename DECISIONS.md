@@ -13,3 +13,6 @@ Public, durable technical decisions only. For each new entry record date, decisi
 
 
 2026-12-26 — Matched Loving Longmont's top network bar to the other town editions: red Explore Colorado action, existing Switch Town search, and synchronized town choices including La Salle. Kept external destinations in new tabs and local navigation unchanged.
+
+## 2026-12-28 — canonical community links
+- New public navigation goes directly to verified final Loving Colorado town pages instead of legacy GitHub towns or redirect routes. Preserve legacy redirects for shared links.

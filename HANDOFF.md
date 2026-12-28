@@ -14,3 +14,6 @@ Date: 2026-12-25
 2026-12-26 — Matched Loving Longmont's top network bar to the other town editions: red Explore Colorado action, existing Switch Town search, and synchronized town choices including La Salle. Kept external destinations in new tabs and local navigation unchanged. Compared shared rules and town entries against the statewide source. Confirm live desktop/mobile rendering and switch-town behavior after deployment.
 
 2026-12-27 — Use the verified shared MKT Visibility contact form on Loving Longmont, with source identification and fallback. Previous Tally form remains published. Source checked; verify live deployment.
+
+## 2026-12-28 — canonical community links
+- Updated active links to Denver and Estes Park to their direct LovingColorado.org town directories; preserved old handoff routes. Check deployment and all remaining active references.
