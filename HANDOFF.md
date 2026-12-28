@@ -20,3 +20,5 @@ Date: 2026-12-25
 
 ## 2026-12-28 — direct Spotlight navigation
 - Replace active `spotlight.html` navigation aliases with `blog.html` (verified direct destination), update search links, and retain old redirect pages. Correct Wells Athletics alias where linked.
+
+- 2026-12-28: Point legacy town/profile and search links at confirmed direct destinations; preserve legacy redirects for previously shared URLs.
