@@ -39,3 +39,6 @@ Append short, dated public-safe summaries of meaningful changes. Include relevan
 - 2026-12-28: Point legacy town/profile and search links at confirmed direct destinations; preserve legacy redirects for previously shared URLs.
 
 - 2026-12-28 — Added missing full-width Longmont Google Maps section just before the footer of `history.html`; existing editorial content and all other pages unchanged. Live verification pending.
+
+## 2026-12-28 — weekly spotlight and calendar
+- Dec 28–Jan 3 homepage spotlight: [Scoops on the Corner](https://lovinglongmont.com/scoops-on-the-corner.html). Updated the linked story, photo credit, local event rotation and calendar through February 28. Preserved later calendar listings.

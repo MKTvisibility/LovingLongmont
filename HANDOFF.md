@@ -24,3 +24,5 @@ Date: 2026-12-25
 - 2026-12-28: Point legacy town/profile and search links at confirmed direct destinations; preserve legacy redirects for previously shared URLs.
 
 - 2026-12-28 — History page only: added full-width Google Maps before footer, retaining existing timeline, cards, mug and resources. Check live map rendering.
+
+- 2026-12-28 — Weekly index.html and events.html refresh. Checked date groups, unique entries, calendar links and Denver year-end rollover. Verify the public pages after deployment. Review holiday schedule changes and the next week's dates at the next rotation.
