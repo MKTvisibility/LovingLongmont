@@ -22,3 +22,5 @@ Date: 2026-12-25
 - Replace active `spotlight.html` navigation aliases with `blog.html` (verified direct destination), update search links, and retain old redirect pages. Correct Wells Athletics alias where linked.
 
 - 2026-12-28: Point legacy town/profile and search links at confirmed direct destinations; preserve legacy redirects for previously shared URLs.
+
+- 2026-12-28 — History page only: added full-width Google Maps before footer, retaining existing timeline, cards, mug and resources. Check live map rendering.
