@@ -175,6 +175,7 @@
   }
   function init(){
     if(window.__lcThemedMastheadApplied)return;
+    if(document.body?.dataset.lcCustomMasthead==='true'||document.querySelector('.skunk-concert-hero,.motp-showcase,.book-hero,.ms-book-hero'))return;
     // Static audited mastheads are authoritative; never replace them with a cached or inferred banner.
     if(document.querySelector('.lc-theme-mast[data-theme]')?.querySelectorAll('.lc-theme-pane').length===4){window.__lcThemedMastheadApplied=true;return;}
     if(/\/(?:archive|archives|design-draft|backup)(?:\/|$)/i.test(location.pathname))return;
