@@ -311,7 +311,7 @@ def main():
             updated,item=transform(source,path,args.site,town_ids)
             if item['status'] in {'verified-static','approved-custom-masthead','approved-home-reference'}:
                 updated=re.sub(r'<link\b[^>]*data-lc-section-headings=["\']true["\'][^>]*>','',updated,flags=re.I)
-                updated=re.sub(r'</head>',"<link rel=\"stylesheet\" href=\"/assets/headers/lc-section-headings.css?v=20261229-serif-teal\" data-lc-section-headings=\"true\">"+'</head>',updated,count=1,flags=re.I)
+
                 if updated!=source:
                     p.write_text(updated,encoding='utf8');changed+=1
             if item['status']=='needs-review': errors.append(str(path)+': '+item.get('reason',''))
