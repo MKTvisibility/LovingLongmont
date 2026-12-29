@@ -12,16 +12,16 @@
     "shopping": 20,
     "community": 36,
     "professional": 24,
-    "pets": 20,
-    "food": 34,
+    "pets": 22,
+    "food": 35,
     "history": 7,
     "arts": 30,
     "events": 16,
     "farm": 17,
     "photography": 2,
-    "education": 3,
-    "outdoors": 15,
-    "wellness": 13,
+    "education": 1,
+    "outdoors": 16,
+    "wellness": 11,
     "auto": 5,
     "trades": 2,
     "authors": 1
@@ -309,8 +309,8 @@
     },
     "dee-o-gee-longmont.html": {
       "status": "verified-static",
-      "theme": "education",
-      "classification": "explicit-profile-tag"
+      "theme": "pets",
+      "classification": "reviewed-override"
     },
     "dickens-farm-nature-area.html": {
       "status": "verified-static",
@@ -324,8 +324,8 @@
     },
     "dirtlabs-suspension.html": {
       "status": "verified-static",
-      "theme": "wellness",
-      "classification": "directory-category"
+      "theme": "outdoors",
+      "classification": "reviewed-override"
     },
     "doordash.html": {
       "status": "verified-static",
@@ -843,8 +843,8 @@
     },
     "olde-towne-animal-medical-center.html": {
       "status": "verified-static",
-      "theme": "wellness",
-      "classification": "profile-name"
+      "theme": "pets",
+      "classification": "reviewed-override"
     },
     "ollin-farms.html": {
       "status": "verified-static",
@@ -883,8 +883,8 @@
     },
     "penny-university-coffee-company.html": {
       "status": "verified-static",
-      "theme": "education",
-      "classification": "profile-name"
+      "theme": "food",
+      "classification": "reviewed-override"
     },
     "plume-furrow.html": {
       "status": "verified-static",
