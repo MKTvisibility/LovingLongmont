@@ -1,0 +1,33 @@
+/* Loving Colorado / Loving Longmont: shared editorial section headings.
+   Preserve custom book/video artwork, individual names, card headlines and navigation. */
+main :is(h2,.pet-group h3,.story h3,.article h3,.tsw-story h3,.history-chapters h3,.band h3,.claimarea h3):not(:where(nav *,footer *,[role="dialog"] *, .card *, .media-card *, .directory-card *, .te-card *, .event-body *, .ll-card *, .book-hero *, .ms-book-hero *, .author-intro *, .skunk-concert-hero *, .motp-showcase *, .skunk-band-name)){
+  font-family:Georgia,"Times New Roman",serif!important;
+  font-weight:700!important;
+  letter-spacing:-.035em!important;
+  line-height:1.12!important;
+}
+main h2:not(:where(nav *,footer *,[role="dialog"] *,aside *, .card *, .media-card *, .directory-card *, .te-card *, .event-body *, .ll-card *, .book-hero *, .ms-book-hero *, .author-intro *, .skunk-concert-hero *, .motp-showcase *, .skunk-band-name, .ms-author-intro *, .ms-meet *, .profile-copy *)){
+  font-size:clamp(26px,3vw,39px);
+}
+main :is(h2,.pet-group h3,.story h3,.article h3,.tsw-story h3,.history-chapters h3,.band h3,.claimarea h3):not(:where(nav *,footer *,[role="dialog"] *, .card *, .media-card *, .directory-card *, .te-card *, .event-body *, .ll-card *, .book-hero *, .ms-book-hero *, .author-intro *, .skunk-concert-hero *, .motp-showcase *, .skunk-band-name))::after{
+  content:""!important;
+  display:block!important;
+  width:min(100%,4.15em,10rem)!important;
+  height:auto!important;
+  min-height:0!important;
+  aspect-ratio:240/19!important;
+  margin:.13em 0 .32em!important;
+  border:0!important;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='%23009bb4' viewBox='0 0 240 19'%3E%3Cpath d='M0 16Q148 -11 240 16V19Q128 2 0 19Z'/%3E%3C/svg%3E") left center/contain no-repeat!important;
+  pointer-events:none;
+}
+main :is(.sp-intro,.sp-finale,.sp-social,.media-cta,.sp-why,.sp-sponsor-value) h2::after{margin-inline:auto!important}
+/* Restore Memories' section heading in the same left-aligned style as Meet the Author. */
+main .motp-meet{
+  display:block!important;text-align:left!important;justify-content:initial!important;gap:0!important;
+  font-size:clamp(26px,3vw,39px)!important;color:#092c40!important;
+  margin:24px 0 8px!important;padding:0 0 10px!important;border-bottom:2px solid #009bb4;
+}
+main .motp-meet::before{content:none!important;display:none!important}
+main .motp-meet::after{flex:none!important;max-width:10rem!important}
+main .motp-caption{text-align:left!important;margin:0 0 26px!important;max-width:none!important}
