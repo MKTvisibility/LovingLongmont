@@ -1,0 +1,41 @@
+name: Audit and standardize public community mastheads
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/scripts/community-masthead-audit.py'
+      - '.github/workflows/community-masthead-audit.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: community-masthead-audit-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Audit all public HTML pages and publish static themed banners
+        shell: bash
+        run: |
+          set -e
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git reset --hard origin/main
+            python3 .github/scripts/community-masthead-audit.py longmont
+            git add -- '*.html' header-audit-report.json
+            if git diff --cached --quiet; then
+              exit 0
+            fi
+            git commit -m 'Audit and bake four industry-themed masthead photos into all public community pages'
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+          done
+          echo 'Masthead update could not be pushed after three attempts'
+          exit 1
