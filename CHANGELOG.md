@@ -42,3 +42,5 @@ Append short, dated public-safe summaries of meaningful changes. Include relevan
 
 ## 2026-12-28 — weekly spotlight and calendar
 - Dec 28–Jan 3 homepage spotlight: [Scoops on the Corner](https://lovinglongmont.com/scoops-on-the-corner.html). Updated the linked story, photo credit, local event rotation and calendar through February 28. Preserved later calendar listings.
+
+- 2026-12-29 — Refreshed published contact information on reviewed business profiles using current official/contact sources; used official telephone or contact pages when no reliable substitute address was available. Preserved profile layouts and existing directory indicators.
