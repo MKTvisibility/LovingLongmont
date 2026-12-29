@@ -5,7 +5,7 @@ from dataclasses import dataclass, field
 from html.parser import HTMLParser
 from pathlib import Path
 
-VERSION = '20261229-static-four-panels'
+VERSION = '20261229-static-four-panels-v2'
 THEMES = {
     'authors':('creative',0), 'arts':('creative',1), 'food':('creative',2), 'shopping':('creative',3),
     'professional':('services',0), 'trades':('services',1), 'wellness':('services',2), 'farm':('services',3),
@@ -70,10 +70,10 @@ def first(nodes,pred):
 
 RULES = [
 ('authors',r'\bauthors?\b|\bnovelist\b|publishing|\bwriter\b|science fiction|fantasy author|book writing|poetry'),
-('photography',r'photograph|portrait studio|portraits|videograph|film production|video production|camera studio'),
+('photography',r'photography|photographer|portrait studio|portraits|videograph|film production|video production|camera studio'),
 ('pets',r'\bpets?\b|animal hospital|veterinar|dog groom|dog walk|kennel|pet care|animal rescue|animal shelter|wildlife rehab|animal control'),
 ('auto',r'automotive|auto repair|car repair|vehicle repair|mechanic|tire shop|auto detail|car detailing|collision repair|body shop|auto glass'),
-('trades',r'plumb|electrician|electrical contractor|roof|locksmith|carpenter|construction|handyman|hvac|heating|remodel|home repair|painting contractor|home improvement|home garden|landscap|house cleaning|general contractor'),
+('trades',r'plumb|electrician|electrical contractor|roof|locksmith|carpenter|construction|handyman|hvac|heating|remodel|home repair|painting contractor|home improvement|home garden|landscaping|landscape design|house cleaning|general contractor'),
 ('wellness',r'yoga|pilates|wellness|fitness|gym|massage|\bspa\b|salon|barber|skincare|beauty|dental|dentist|medical|health|therapy|chiropract|tattoo|physical therapy|athletic|optomet|acupunct'),
 ('farm',r'\bfarm\b|farming|ranch|orchard|grower|agricultur|produce farm|farmers market|nursery|florist|flower farm|local essentials|apiary'),
 ('food',r'coffee|cafe|café|barista|bakery|baker|restaurant|bistro|catering|food|brewery|brewpub|distill|winery|chocolat|\bdeli\b|ice cream|\bchef\b|pizza|tavern|\bdin(er|ing)\b|\bbar\b|cheese|creamery'),
@@ -111,36 +111,113 @@ def pick(s,rules=RULES):
     s=re.sub(r'\b(?:estes park|colorado springs|woodland park|winter park|mountain village|commerce city|farmington)\b','',s)
     return next((k for k,r in rules if re.search(r,s,re.I)),None)
 
-def theme_for(nodes,path,town_ids):
+# Name- and category-specific rules take precedence over incidental terms in
+# long descriptions. These rules cover the most common known listing types.
+NAME_RULES = [
+    ('authors',r'\bauthors?\b|\bnovelist\b|\bwriter\b|\bpoet\b|publishing|\bpress\b(?=.*(?:book|author))'),
+    ('history',r'\bhistoric(?:al)?\b|\bheritage\b|\bmuseum\b|\barchives\b|\bhistoric depot\b|\bpreservation\b|\bhistory\b|\bfarmstead\b'),
+    ('community',r'\blibrary\b|\btown hall\b|\bcity hall\b|\bcommunity association\b|\bchamber of commerce\b|\bcommunity foundation\b|\bpublic media\b|\bchurch\b|\btemple\b|\bsenior center\b|\bfood bank\b|\bfood pantry\b|\bfood rescue\b|\bmeals on wheels\b|\bfood assistance\b|\bvolunteer fire\b|\bfire protection district\b|\bnonprofit\b|\bfaith\b|\bhumane society\b(?=.*(?:community|volunteer))'),
+    ('professional',r'\bstaffing\b|\brecruit(?:ing|ment)?\b|\bemployment\b|\bjobs\b|\bcareers\b|\barchitecture\b|\barchitects?\b|\baccount(?:ing|ants?)\b|\bbookkeep\w*\b|\bfinancial\b|\binsurance\b|\battorneys?\b|\bmarketing\b|\bconsult(?:ing|ants?)\b|\breal estate\b|\bengineering\b|\bweb design\b|\bcomputer\b|\bsoftware\b|\btechnology\b|\bprinting\b'),
+    ('photography',r'\bphotography\b|\bphotographer\b|\bportraits? studio\b|\bold time portraits\b|\bvideography\b|\bfilm production\b|\bvideo production\b|\bphoto studio\b'),
+    ('education',r'\buniversity\b|\bcollege\b|\bpreschool\b|\bdaycare\b|\bchildcare\b|\bschool\b$|\bschools\b|\btutor\w*\b|\bclassroom\b|\bmusic lessons\b|\bteaching\b'),
+    ('pets',r'\bpets?\b|\banimal hospital\b|\bveterinar\w*\b|\bdog grooming\b|\bkennels?\b|\banimal rescue\b|\bhorse rescue\b|\bwildlife rehabilitation\b|\bhumane society\b|\banimal control\b'),
+    ('auto',r'\bautomotive\b|\bauto \b|\bcar repair\b|\bmuffler\b|\bmotorcycle\b|\bmechanic\b|\btire\b|\bdetailing\b|\bdetail hub\b|\bvehicle repair\b|\bcollision\b'),
+    ('trades',r'\blocksmith\b|\bplumb\w*\b|\belectrician\b|\belectrical\b|\bconstruction\b|\broofing\b|\bhandyman\b|\bcarpentry\b|\bwell supply\b|\bpump & well\b|\bhvac\b|\bheating\b|\bbuilding supply\b|\blumber\b|\bforestry products\b'),
+    ('events',r'\bfairgrounds?\b|\bcounty fair\b|\bevents? center\b|\bevent venue\b|\bfestival\b|\btheat(?:re|er)\b|\bopera house\b|\bmusicians?\b|\bband\b|\bguitarist\b|\bmusic\b$|\bamphitheat\w*\b|\bperforming arts\b|\bbowling\b|\baxe throwing\b|\bice pavilion\b|\bsteampunk festival\b'),
+    ('outdoors',r'\bnational park\b|\bstate park\b|\bpark\b$|\btrail\b|\btrails\b|\bcanyon\b|\bwetlands\b|\bwildlife area\b|\bwildlife refuge\b|\bnature area\b|\bnational forest\b|\briver corridor\b|\briver confluence\b|\breservoir\b|\bpond\b|\blake\b|\bwaterfalls?\b|\bscenic byway\b|\bmountain pass\b|\bgolf\b|\bski\b|\bsnowboard\b|\bbicycles?\b|\bbike\b|\bcycling\b|\bclimbing\b|\bskydiving\b|\bcamping\b|\bguesthouse\b|\blodge\b|\bhotel\b|\brv park\b|\bbed & breakfast\b'),
+    ('food',r'\bcoffee\b|\bcaf[eé]\b|\brestaurant\b|\bbakery\b|\bbread\b|\bbistro\b|\bbarbecue\b|\bbbq\b|\bbrewing\b|\bbrewery\b|\bdistilling\b|\bwinery\b|\bchocolat\w*\b|\bcheese\b|\bice cream\b|\bpizza\b|\btavern\b|\bchefs?\b|\bdeli\b|\bloaf\b|\bq shack\b|\bcreamery\b|\bdinner\b|\bbiscuit\b|\bscoops\b'),
+    ('arts',r'\bpottery\b|\bceramic\w*\b|\bstained glass\b|\bglass art\b|\barts? studio\b|\bart gallery\b|\bfine art\b|\barts? center\b|\bartworks?\b|\bartists?\b|\barts\b|\bartisan\b|\bmakers?\b|\bcrafts?\b|\bjewelry\b|\bwoodwork\w*\b|\bsculpt\w*\b|\bsewing\b|\btailor\w*\b|\balterations\b|\bembroidery\b|\bscreenprint\b|\byarn\b|\bmetal works\b|\btextiles?\b|\bcreative studio\b|\bart & design\b|\bflamework\b'),
+    ('farm',r'\bfarms?\b|\branch\b|\borchard\b|\bfarmers market\b|\bgrower\b|\bflower farm\b|\bflorist\b|\bapiary\b|\bdairy\b|\bseed\b|\bgrain\b|\bproduce\b'),
+    ('wellness',r'\byoga\b|\bpilates\b|\bwellness\b|\bfitness\b|\bgym\b|\bmassage\b|\bspa\b|\bsalon\b|\bbarber\b|\bskin care\b|\bskincare\b|\bbeauty\b|\bdental\b|\bdentist\b|\bmedical\b|\bchiropract\w*\b|\btattoo\b|\bphysical therapy\b|\boptomet\w*\b|\bacupunct\w*\b'),
+    ('shopping',r'\bretail\b|\bshopping\b|\bboutique\b|\bbookshop\b|\bbookstore\b|\bantiques?\b|\bvintage\b|\bgifts?\b|\bapparel\b|\bclothing\b|\bvinyl records\b|\bcomics?\b|\bfurniture\b|\bvendor market\b|\bhardware\b|\bgeneral store\b|\bmercantile\b|\bmarketplace\b'),
+]
+# Hand-reviewed ambiguous Longmont pages. Match exact slug so no other business
+# inadvertently inherits an unrelated theme.
+LL_OVERRIDES = {
+ '5280-staffing-solutions':'professional','labormax-staffing':'professional','rolinc-staffing-search':'professional',
+ 'amazon-flex':'professional','apprenticeship-gov':'professional','connecting-colorado':'professional',
+ 'flexjobs':'professional','glassdoor':'professional','indeed':'professional','workforce-boulder-county':'professional',
+ 'ziprecruiter':'professional','city-of-longmont-careers':'professional','lyft':'auto','uber':'auto','instacart':'shopping',
+ 'eliot-arts':'arts','firehouse-art-center':'arts','open-window-studio':'arts','longmont-sign-company':'arts',
+ 'sam-hauser-art-design':'arts','mati-metal-works':'arts','longmont-museum':'history','old-st-stephens-church':'history',
+ 'longmont-public-media':'community','longmont-public-library':'community','cultivate':'community',
+ 'longmont-area-chamber-of-commerce':'community','longmont-economic-development-partnership':'community',
+ 'longmont-buddhist-temple':'community','heart-of-longmont':'community','longmont-meals-on-wheels':'community',
+ 'longmont-senior-center':'community','st-john-the-baptist-catholic-church':'community','st-john-the-baptist-food-bank':'community',
+ 'longmont-food-rescue':'community','food-assistance-basic-needs':'community','our-center':'community',
+ 'table-of-hope-food-pantry':'community','the-round-pantry':'community','recovery-cafe-longmont':'community',
+ 'colorado-horse-rescue':'pets','colorado-reptile-humane-society':'pets','good-life-refuge':'pets',
+ 'ollin-farms':'farm','agricultural-heritage-center':'history','hover-farmstead':'history','longmont-florist':'farm',
+ 'dickens-farm-nature-area':'outdoors','sandstone-ranch-visitors-learning-center':'outdoors','mile-hi-skydiving-center':'outdoors',
+ 'longmont-recreation-center':'outdoors','longmont-climbing-collective':'outdoors','longmont-baseball-league-cages':'outdoors',
+ 'longmont-ice-pavilion':'events','grandudes-motorcycle-shop':'auto',
+ 'antonio-lopez-music':'events','jason-olson-guitarist':'events','violet-press':'arts','plume-furrow':'farm',
+ 'queso-ra':'food','the-art-of-cheese':'food','the-canvas-local-art-bar':'arts',
+ 'magic-fairy-candles':'arts','retail-therapy-vendor-market':'shopping','juniper-goods':'shopping','longmont-supply':'shopping',
+ 'greenfield-architects':'professional','mkt-visibility':'professional','barbed-wire-books':'shopping',
+ 'the-quill-candle-bookshop':'shopping','composition-shop':'arts','story-scoops-on-the-corner':'food',
+ 'the-royal-treatment':'wellness','the-flower-bin':'farm','open-theory-cove':'authors'
+}
+CO_OVERRIDES = {
+ 'profile-alamosa-woody-s-q-shack':'food','profile-aurora-annette':'food','profile-atwood-kuntz-pump-well-supply':'trades',
+ 'profile-antonito-riffle-water':'outdoors','profile-atwood-atwood-s-agricultural-landscape':'farm','profile-battlement-mesa-mountain-visual':'photography',
+ 'profile-bayfield-pine-river-pressworks':'arts','profile-aurora-stanley-marketplace':'shopping',
+ 'profile-arvada-cussler-museum':'history','profile-canon-city-royal-gorge-museum':'history','profile-broomfield-veterans-museum':'history',
+ 'profile-yuma-the-orphanage':'arts','profile-bailey-drive-trophies-gifts':'shopping','profile-delta-cocos-flowers':'farm',
+ 'profile-castle-pines-castle-pines-connection':'community','profile-eads-kiowa-county-press':'community',
+ 'profile-eads-kiowa-county-independent':'community','profile-cotopaxi-oswald-cattle-company':'farm',
+ 'profile-cotopaxi-consolidated-schools':'education','profile-cotopaxi-cotopaxi-store':'shopping'
+}
+
+def theme_for(nodes,path,town_ids,site):
     main=first(nodes,lambda n:n.tag=='main')
     title=first(nodes,lambda n:n.tag=='title')
     heading=first(nodes,lambda n:n.tag=='h1' and n.main) or first(nodes,lambda n:n.tag=='h1')
     desc=first(nodes,lambda n:n.tag=='meta' and (n.attrs.get('name') or '').lower()=='description')
     header=first(nodes,lambda n:n.tag=='header' and n.classes & HEADER)
-    tags=[n.value for n in nodes if n.main and n.classes & TAGS and n.value][:3]
+    first_tag=first(nodes,lambda n:n.main and n.classes & {'tsw-tag','tag','profile-kicker','ey','category','profile-category'} and n.value)
     summary=first(nodes,lambda n:n.main and n.classes & {'profile-summary','summary'})
     first_p=first(nodes,lambda n:n.main and n.tag=='p' and len(n.value)>30)
     slug=clean(path.stem)
     heading_text=heading.value if heading else (title.value.split('|')[0] if title else slug)
     has_profile=bool((main and (main.classes & {'profile','author-page','community-new-profile'} or 'data-ll-profile' in main.attrs)) or path.stem.startswith('profile-') or any(n.main and n.classes & {'tsw-intro','author-intro','identity'} for n in nodes))
     if (main and 'te-home' in main.classes) or path.stem=='index' or (len(path.parts)==1 and path.stem in town_ids) or (header and header.attrs.get('data-community-town')==path.stem and not has_profile): return 'community','town-home'
+    override=(LL_OVERRIDES if site=='longmont' else CO_OVERRIDES).get(path.stem)
+    if override:return override,'reviewed-override'
     if not has_profile:
         route=pick(slug,ROUTE)
         if route:return route,'page-type'
         if main and main.classes & {'town-edition-directory','community-directory'}:return 'community','directory'
-        # Profile-like pages from older templates still benefit from title/description.
-        title_match=pick(heading_text)
+        title_match=pick(heading_text,NAME_RULES) or pick(heading_text)
         if title_match:return title_match,'heading'
         description=desc.attrs.get('content','') if desc else ''
-        return pick(description) or 'community','description-or-general'
-    category=' '.join(tags)
+        return pick(description,NAME_RULES) or pick(description) or 'community','description-or-general'
+    # Specific name is most authoritative. A gallery mentioning landscapes
+    # remains arts; a museum mentioning photographs remains history.
+    name_theme=pick(heading_text,NAME_RULES)
+    if name_theme:return name_theme,'profile-name'
+    tag=first_tag.value if first_tag else ''
+    tag_theme=pick(tag,NAME_RULES) or pick(tag)
+    if tag_theme and tag_theme not in {'professional','community'}:return tag_theme,'explicit-profile-tag'
+    # Existing directory category links are stronger than incidental prose.
+    crumbs=[n for n in nodes if n.main and n.classes & {'crumb','co-crumb','tsw-breadcrumb'}]
+    for c in crumbs:
+        for n in nodes:
+            if n.tag=='a' and (n is c or c.start<n.start<c.end):
+                href=(n.attrs.get('href') or '').split('#')[0].split('?')[0]
+                t=pick(clean(Path(href).stem),ROUTE)
+                if t and t not in {'community','professional'}:
+                    return t,'directory-category'
     description=desc.attrs.get('content','') if desc else ''
     lead=summary.value if summary else (first_p.value if first_p else '')
-    # Start with name and precise description. A broad category can be a false positive.
-    primary=pick(' '.join([heading_text,description,lead]))
-    if primary and primary!='community':return primary,'profile-description'
-    secondary=pick(category)
-    return secondary or primary or 'professional','profile-category-or-general'
+    # Prefer explicit descriptions over broad categories when they are present.
+    specific=clean(description or lead)
+    specific=re.sub(r'\blandscapes?\b|\bphotographs?\b|\bphotography exhibits?\b|\bhealth[y]? soil\b','',specific)
+    # First sentence is usually the core activity, further text is context.
+    specific=specific.split('. ')[0]
+    primary=pick(specific,NAME_RULES) or pick(specific)
+    if primary:return primary,'profile-description'
+    return tag_theme or pick(heading_text) or 'professional','profile-category-or-general'
 
 def mast(theme):
     atlas,row=THEMES[theme]; tw,th=362,271.5
@@ -166,7 +243,7 @@ def transform(source,path,site,town_ids):
     # microsites and ordinary redirect/error documents are not community pages.
     if not header and not masts:return source,{'status':'non-community-template'}
     if not header and masts and any(not n.end for n in masts):return source,{'status':'needs-review','reason':'unclosed mast'}
-    theme,reason=theme_for(nodes,path,town_ids)
+    theme,reason=theme_for(nodes,path,town_ids,site)
     replacement=mast(theme)
     if masts:
         # Replace the outermost standard mast; remove duplicate siblings only.
