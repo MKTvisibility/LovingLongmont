@@ -22,5 +22,6 @@ For all website pages and templates in this repository:
 
 - Do not publish business hours. Keep profile details factual and do not mark information verified without evidence.
 - Directory indicators: a star means confirmed information, an additional star means a shared story, a heart means video. Preserve the site's implemented representation and update only when supported.
-- For a profile, preserve the approved layout; owner/video panels belong at the upper right where used, with readable full-width story content as applicable. Keep faces visible in photo crops.
+- Preserve the approved owner/video panel layout and keep faces visible in photo crops.
+- Full-width text: all existing and new business/author/resource profiles must use the full available main content or intentionally allocated panel width for prose, introductions, gallery-wide credits, attribution, notes, sources and small print. Retain page gutters, individual image captions, photo/video positioning, responsive contact columns and custom book scenes. Remove local width caps or use the shared profile-specific override; verify desktop/mobile when changing the layout.
 - Remove past events from active listings when doing event maintenance; keep the requested homepage count/layout. Archive rather than destroy content when asked to retire pages.

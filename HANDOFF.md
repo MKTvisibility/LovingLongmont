@@ -26,3 +26,6 @@ Date: 2026-12-25
 - 2026-12-28 — History page only: added full-width Google Maps before footer, retaining existing timeline, cards, mug and resources. Check live map rendering.
 
 - 2026-12-28 — Weekly index.html and events.html refresh. Checked date groups, unique entries, calendar links and Denver year-end rollover. Verify the public pages after deployment. Review holiday schedule changes and the next week's dates at the next rotation.
+
+## 2026-12-29 — Profile text-width rollout
+- Checked the active profile templates and legacy paths. Shared profile styles now remove arbitrary text caps throughout content sections and intentional columns. Source audit complete; check deployment and representative desktop/mobile rendering. Preserve redirects and custom book/video layouts.

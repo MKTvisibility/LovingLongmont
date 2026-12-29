@@ -21,3 +21,6 @@ Public, durable technical decisions only. For each new entry record date, decisi
 - Replace active `spotlight.html` navigation aliases with `blog.html` (verified direct destination), update search links, and retain old redirect pages. Correct Wells Athletics alias where linked.
 
 - 2026-12-28: Point legacy town/profile and search links at confirmed direct destinations; preserve legacy redirects for previously shared URLs.
+
+## 2026-12-29 — Full-width existing business profiles
+- Full-width text: all existing and new business/author/resource profiles must use the full available main content or intentionally allocated panel width for prose, introductions, gallery-wide credits, attribution, notes, sources and small print. Retain page gutters, individual image captions, photo/video positioning, responsive contact columns and custom book scenes. Remove local width caps or use the shared profile-specific override; verify desktop/mobile when changing the layout.

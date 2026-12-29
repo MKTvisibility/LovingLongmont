@@ -44,3 +44,5 @@ Append short, dated public-safe summaries of meaningful changes. Include relevan
 - Dec 28–Jan 3 homepage spotlight: [Scoops on the Corner](https://lovinglongmont.com/scoops-on-the-corner.html). Updated the linked story, photo credit, local event rotation and calendar through February 28. Preserved later calendar listings.
 
 - 2026-12-29 — Refreshed published contact information on reviewed business profiles using current official/contact sources; used official telephone or contact pages when no reliable substitute address was available. Preserved profile layouts and existing directory indicators.
+
+- 2026-12-29 — Source-audited 257 existing HTML pages; 206 active profile pages. Applied full-width story, small-print and attribution styling through shared profile CSS across the active templates. No listing facts, links, indicators, media, navigation or archived redirects changed.
