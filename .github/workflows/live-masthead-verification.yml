@@ -176,7 +176,7 @@ jobs:
                                 const visual=mast.querySelector('.mkt-mast-visual'),panes=[...mast.querySelectorAll('.lc-theme-pane')];
                                 const box=visual?.getBoundingClientRect(), style=visual?getComputedStyle(visual):null;
                                 const items=await Promise.all(panes.map(async p=>{const r=p.getBoundingClientRect(),s=getComputedStyle(p),svg=p.querySelector('svg'),im=p.querySelector('image');const href=im?.getAttribute('href');let decoded=false;try{const i=new Image();i.src=href;await i.decode();decoded=i.naturalWidth>0&&i.naturalHeight>0}catch{}return {width:r.width,height:r.height,display:s.display,visibility:s.visibility,opacity:s.opacity,clip:s.clipPath,crop:svg?.getAttribute('viewBox'),decoded};}));
-                                return {theme:mast.dataset.theme,items,visualWidth:box?.width,visualHeight:box?.height,background:style?.backgroundColor,slant:style?.getPropertyValue('--slant'),seam:style?.getPropertyValue('--seam'),pageWidth:document.documentElement.scrollWidth,viewport:innerWidth,mastVisible:mast.getBoundingClientRect().height>0};
+                                return {theme:mast.dataset.theme,items,visualWidth:box?.width,visualHeight:box?.height,background:style?.backgroundColor,slant:style?.getPropertyValue('--slant'),seam:style?.getPropertyValue('--seam'),pageWidth:document.documentElement.scrollWidth,viewport:innerWidth,mastVisible:mast.getBoundingClientRect().height>0,mastBounds:{left:mast.getBoundingClientRect().left,right:mast.getBoundingClientRect().right},overflowElements:document.documentElement.scrollWidth>innerWidth+2?[...document.querySelectorAll('body *')].map(e=>{const r=e.getBoundingClientRect();return {tag:e.tagName,id:e.id,cls:typeof e.className==='string'?e.className:'svg',right:Math.round(r.right),width:Math.round(r.width),left:Math.round(r.left),display:getComputedStyle(e).display,position:getComputedStyle(e).position,inHeader:!!e.closest('header,.lc-theme-mast')}}).filter(e=>e.right>innerWidth+2&&e.width>0&&e.display!=='none').sort((a,b)=>b.right-a.right).slice(0,8):[]};
                               }""")
                               result['metrics']=metrics
                               if metrics.get('reference'):
@@ -190,8 +190,8 @@ jobs:
                                       if m['clip']=='none':result['issues'].append('panel '+str(i+1)+' missing diagonal clip')
                                   if len(set(m.get('crop') for m in items))!=4:result['issues'].append('rendered crops not distinct')
                                   if metrics.get('background')!='rgb(255, 255, 255)' or not metrics.get('seam'):result['issues'].append('white separator background/seam missing')
-                                  if metrics.get('pageWidth',0)>width+2:result['issues'].append('page has horizontal overflow')
-                              if capture:
+                                  if metrics.get('pageWidth',0)>width+2:result['issues'].append('page has horizontal overflow'); print('OVERFLOW_DETAIL '+json.dumps({'path':path,'width':width,'pageWidth':metrics['pageWidth'],'mastBounds':metrics.get('mastBounds'),'elements':metrics.get('overflowElements')},ensure_ascii=False),flush=True)
+                              if capture or result['issues']:
                                   f=OUT/(slug+'-'+re.sub(r'[^a-zA-Z0-9-]','-',path)+'-'+str(width)+'.png')
                                   loc=page.locator('.lc-theme-mast,.mkt-makers-header,.mkt-network-community-mast').first
                                   await loc.screenshot(path=str(f),timeout=10000,animations='disabled')
@@ -211,6 +211,13 @@ jobs:
                   try:inventory=repo_info(repo)
                   except Exception as e:inventory_error=str(e)
                   r=get(base+'header-audit-report.json');r.raise_for_status();report=r.json()
+                  if repo=='LovingLongmont':
+                      wanted={'penny-university-coffee-company.html':'food','dee-o-gee-longmont.html':'pets','olde-towne-animal-medical-center.html':'pets','dirtlabs-suspension.html':'outdoors'}
+                      for attempt in range(24):
+                          if all(report['pages'].get(k,{}).get('theme')==v for k,v in wanted.items()):break
+                          time.sleep(15)
+                          r=get(base+'header-audit-report.json');r.raise_for_status();report=r.json()
+                      else:raise RuntimeError('New Longmont theme corrections not yet deployed')
                   active={k:v for k,v in report['pages'].items() if v['status'] in ('verified-static','approved-home-reference')}
                   unknown=[k for k,v in report['pages'].items() if v['status']=='needs-review']
                   repo_extra=sorted(set(inventory.get('html_paths',[]))-set(report['pages']))
