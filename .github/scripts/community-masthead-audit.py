@@ -134,6 +134,8 @@ NAME_RULES = [
 # Hand-reviewed ambiguous Longmont pages. Match exact slug so no other business
 # inadvertently inherits an unrelated theme.
 LL_OVERRIDES = {
+ 'penny-university-coffee-company':'food','dee-o-gee-longmont':'pets',
+ 'olde-towne-animal-medical-center':'pets','dirtlabs-suspension':'outdoors',
  '5280-staffing-solutions':'professional','labormax-staffing':'professional','rolinc-staffing-search':'professional',
  'amazon-flex':'professional','apprenticeship-gov':'professional','connecting-colorado':'professional',
  'flexjobs':'professional','glassdoor':'professional','indeed':'professional','workforce-boulder-county':'professional',
