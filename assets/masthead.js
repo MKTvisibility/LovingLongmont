@@ -1,3 +1,124 @@
+
+// Standard business profile layout — 5280 Staffing Solutions (2026-12-28).
+(function networkBusinessProfileLayout(){
+  'use strict';
+  function init(){
+    const main=document.querySelector('main[data-ll-profile],main.co.profile,main.wrap.profile');
+    if(!main||main.dataset.profileLayout==='5280'||main.matches('[data-custom-profile]')||main.querySelector('.motp-flow,.custom-profile,.branded-profile,.author-book,.book-mockup'))return;
+    const direct=(node,selector)=>node&&Array.from(node.children).find(el=>el.matches(selector));
+    const make=(cls)=>{const el=document.createElement('div');el.className=cls;return el;};
+    const isLogo=(el)=>{const im=el.matches('img')?el:el.querySelector('img');return !!im&&(im.matches('.logo,.tsw-logo,.community-logo')||/\blogo\b/i.test(im.alt)||/[-_]logo\./i.test(im.getAttribute('src')||''));};
+    function logoTo(el,target){
+      if(!el)return;
+      const next=el.nextElementSibling;
+      el.classList.add('network-profile-logo');target.prepend(el);
+      if(next&&next.matches('.credit,.image-credit')&&/^\s*logo\b/i.test(next.textContent)){el.after(next);next.classList.add('network-logo-credit');}
+    }
+    function photoTo(el,target){
+      if(!el)return;
+      const next=el.nextElementSibling;
+      el.classList.add('network-profile-photo');target.append(el);
+      if(next&&next.matches('.credit,.image-credit')&&/^\s*(photo|image)\b/i.test(next.textContent))target.append(next);
+      const img=el.matches('img')?el:el.querySelector('img');
+      if(img){
+        const hide=()=>{el.hidden=true;};
+        img.addEventListener('error',hide,{once:true});
+        if(img.complete&&!img.naturalWidth&&img.getAttribute('src'))hide();
+      }
+    }
+    const removeJump=(intro,story)=>{if(story&&intro)intro.querySelectorAll('a[href="#story"]').forEach(a=>{if(/^\s*read (their |the )?story/i.test(a.textContent))a.remove();});};
+    const frame=make('network-profile-v2'),left=make('network-profile-copy'),right=make('network-profile-rail');
+    frame.append(left,right);
+    if(main.hasAttribute('data-ll-profile')){
+      const old=direct(main,'.business-profile'),identity=direct(main,'.identity'),intro=direct(main,'.intro');
+      if(!old||!identity||old.classList.contains('profile-story-first'))return;
+      const details=direct(old,'.profile-details'),story=direct(old,'.story');
+      if(!details||!identity.querySelector('h1'))return;
+      // Keep the original wrapper, related cards, galleries, events, and dialog handlers.
+      old.classList.add('network-profile-v2');
+      left.classList.add('profile-content');details.classList.add('network-profile-rail');
+      old.prepend(left);left.append(identity);
+      if(intro)left.append(intro);
+      if(story)left.append(story);
+      removeJump(intro,story);
+      Array.from(old.children).filter(el=>el!==left&&el!==details).forEach(el=>{
+        if(el.matches('figure')&&isLogo(el)){
+          if(!identity.querySelector('img'))logoTo(el,identity);
+          else left.append(el);
+        }else if(el.matches('figure')){el.classList.add('network-profile-photo');details.prepend(el);}
+        else left.append(el);
+      });
+    }else if(main.matches('.co.profile')){
+      const intro=direct(main,'.tsw-intro'),copy=intro&&direct(intro,'.profile-copy'),details=direct(main,'.tsw-details');
+      if(!intro||!copy||!copy.querySelector('h1')||!details||intro.querySelector('video,iframe'))return;
+      const stories=Array.from(main.children).filter(el=>el.matches('.tsw-story'));
+      intro.before(frame);left.append(intro);
+      const introMedia=Array.from(intro.children).filter(el=>el!==copy&&el.matches('img,figure,.profile-media'));
+      const detailMedia=Array.from(details.children).filter(el=>el.matches('.profile-feature,.profile-media'));
+      const logos=[...introMedia,...detailMedia,...details.querySelectorAll('img.community-logo,img.tsw-logo,img.logo')].filter(isLogo);
+      // A real logo belongs above the title, never as a substitute for a photograph.
+      if(logos.length)logoTo(logos[0],copy);
+      [...introMedia,...detailMedia].filter(el=>el!==logos[0]).forEach(el=>{if(isLogo(el)){logoTo(el,copy);}else photoTo(el,right);});
+      // A story-only hero photograph is moved to the rail only when it is clearly a standalone figure.
+      if(!right.querySelector('.network-profile-photo')){
+        const fig=stories.flatMap(story=>Array.from(story.children)).find(el=>el.matches('figure')&&el.querySelector('img')&&!isLogo(el));
+        if(fig)photoTo(fig,right);
+      }
+      stories.forEach(story=>left.append(story));
+      removeJump(copy,stories[0]);
+      right.append(details);details.classList.add('network-profile-contact');
+      const actions=direct(copy,'.tsw-actions');
+      if(actions)details.append(actions);
+    }else{
+      const top=direct(main,'.profile-top'),story=direct(main,'article.article');
+      const info=top&&direct(top,'aside.info'),copy=top&&Array.from(top.children).find(el=>el!==info&&el.querySelector('h1'));
+      if(!top||!info||!copy||top.querySelector('video,iframe'))return;
+      top.before(frame);left.append(top);top.classList.add('network-profile-top');
+      const logo=Array.from(info.children).find(el=>el.matches('img,figure')&&isLogo(el));
+      if(logo)logoTo(logo,copy);
+      Array.from(copy.children).filter(el=>el!==logo&&el.matches('.profile-image,figure')).forEach(el=>{if(isLogo(el))logoTo(el,copy);else photoTo(el,right);});
+      if(story)left.append(story);
+      removeJump(copy,story);
+      right.append(info);info.classList.add('network-profile-contact');
+      const visit=direct(info,'a.button');if(visit)info.append(visit);
+    }
+    main.dataset.profileLayout='5280';
+    const style=document.createElement('style');style.id='network-profile-layout-5280';
+    style.textContent=`
+      main[data-profile-layout="5280"] .network-profile-v2{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,4fr);gap:clamp(18px,3vw,42px);align-items:start;margin:0 0 32px;overflow-wrap:anywhere}
+      main[data-profile-layout="5280"] .network-profile-v2>.network-profile-copy,main[data-profile-layout="5280"] .network-profile-v2>.network-profile-rail{min-width:0;width:auto;max-width:none;float:none;margin:0}
+      main[data-profile-layout="5280"] .network-profile-v2 .identity{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+      main[data-profile-layout="5280"] .network-profile-v2 .identity>img,main[data-profile-layout="5280"] .network-profile-logo,main[data-profile-layout="5280"] .network-profile-logo img{display:block;width:min(190px,100%);height:auto;max-height:72px;object-fit:contain;object-position:left center;margin:0 0 10px!important;padding:0!important;aspect-ratio:auto}
+      main[data-profile-layout="5280"] .network-profile-logo[hidden],main[data-profile-layout="5280"] .network-profile-photo[hidden],main[data-profile-layout="5280"] .network-profile-photo:not(img):not(:has(img,video,iframe)),main[data-profile-layout="5280"] .network-profile-rail figure:not(:has(img,video,iframe)){display:none!important}
+      main[data-profile-layout="5280"] .network-profile-logo figcaption,main[data-profile-layout="5280"] .network-logo-credit{font-size:.8rem;text-align:left;margin:0 0 10px}
+      main[data-profile-layout="5280"] .network-profile-v2 .identity>div{width:100%;min-width:0}
+      main[data-profile-layout="5280"] .network-profile-v2 .identity h1{margin-left:0}
+      main[data-profile-layout="5280"] .network-profile-v2 .intro{padding:14px 0 10px}
+      main[data-profile-layout="5280"] .network-profile-copy :is(.tsw-intro,.profile-top){display:block;padding:0;border:0;margin:0;max-width:none}
+      main[data-profile-layout="5280"] .network-profile-copy :is(.tsw-intro,.profile-top) h1{font-size:clamp(2rem,4.15vw,3.65rem);margin:10px 0 16px;line-height:1.06}
+      main[data-profile-layout="5280"] .network-profile-copy :is(.tsw-intro,.profile-top) :is(p,.summary,.profile-summary),main[data-profile-layout="5280"] .network-profile-copy :is(.story,.tsw-story,.article),main[data-profile-layout="5280"] .network-profile-copy :is(.story,.tsw-story,.article)>p{max-width:none;width:auto}
+      main[data-profile-layout="5280"] .network-profile-copy :is(.story,.tsw-story,.article){margin:14px 0 0;padding:0;border:0}
+      main[data-profile-layout="5280"] .network-profile-copy .tsw-story>figure{float:none;width:100%;margin:12px 0 18px}
+      main[data-profile-layout="5280"] .network-profile-rail :is(.network-profile-photo,figure,.profile-image){display:block;width:100%;max-width:none;margin:0 0 18px;padding:0;border:0;background:none;aspect-ratio:auto}
+      main[data-profile-layout="5280"] .network-profile-rail :is(figure,.profile-image,.network-profile-photo) img,main[data-profile-layout="5280"] .network-profile-rail img.network-profile-photo{display:block;width:100%;height:auto;max-width:100%;max-height:420px;margin:0;object-fit:contain;object-position:center;aspect-ratio:auto;border-radius:0}
+      main[data-profile-layout="5280"] .network-profile-rail .credit{margin:-8px 0 18px}
+      main[data-profile-layout="5280"] .network-profile-contact{display:block;box-sizing:border-box;background:#eaf7f8;border:0;border-top:4px solid #00a9bc;border-radius:0;margin:0;padding:clamp(18px,2vw,26px);width:100%;max-width:none}
+      main[data-profile-layout="5280"] .network-profile-contact .tsw-contact{padding:16px 0 0;margin-top:16px;border:0;border-top:1px solid #c4dce0}
+      main[data-profile-layout="5280"] .network-profile-contact :is(h2,h3){font-size:clamp(1.25rem,2vw,1.65rem);margin:0 0 12px}
+      main[data-profile-layout="5280"] .network-profile-contact .tsw-actions{display:flex;flex-direction:column;margin-top:18px;gap:8px}
+      main[data-profile-layout="5280"] .network-profile-contact :is(.tsw-actions a,a.button){display:block;width:100%;box-sizing:border-box;text-align:center;background:#0b2233;color:white;border:1px solid #0b2233;border-radius:3px;padding:12px 14px;margin:8px 0 0;font-weight:bold;text-decoration:none}
+      main[data-profile-layout="5280"] .network-profile-contact :is(.tsw-actions a,a.button):hover{background:#006975;border-color:#006975;color:white}
+      @media(max-width:780px){
+        main[data-profile-layout="5280"] .network-profile-v2{grid-template-columns:minmax(0,1fr);gap:22px}
+        main[data-profile-layout="5280"] .network-profile-v2 .identity>img,main[data-profile-layout="5280"] .network-profile-logo,main[data-profile-layout="5280"] .network-profile-logo img{width:min(160px,100%);max-height:64px}
+        main[data-profile-layout="5280"] .network-profile-copy :is(.tsw-intro,.profile-top) h1{font-size:clamp(1.8rem,7.8vw,2.6rem)}
+      }
+    `;
+    document.head.append(style);
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+})();
+
 document.addEventListener('DOMContentLoaded',()=>{
  const root=document.querySelector('.lln-header');if(!root)return;
  const toggle=root.querySelector('.lln-toggle'),nav=root.querySelector('.lln-main');
