@@ -3,6 +3,7 @@ on:
   push:
     branches: [main]
     paths:
+      - '**/*.html'
       - '.github/scripts/community-masthead-audit.py'
       - '.github/workflows/community-masthead-audit.yml'
   workflow_dispatch:
