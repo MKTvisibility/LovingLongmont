@@ -1,0 +1,261 @@
+name: Live community masthead verification
+on:
+  push:
+    branches: [qa/live-masthead-verification-20261229]
+    paths: ['.github/workflows/live-masthead-verification.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Install browser and audit dependencies
+        run: |
+          python -m pip install requests beautifulsoup4 pillow playwright
+          python -m playwright install --with-deps chromium
+      - name: Check both public sites
+        shell: bash
+        run: |
+          mkdir -p live-qa
+          cat > /tmp/live_qa.py <<'PY'
+          import asyncio, collections, concurrent.futures, io, json, math, re, threading, time, traceback
+          import xml.etree.ElementTree as ET
+          from pathlib import Path
+          from urllib.parse import quote, urljoin, urlsplit, unquote
+          import requests
+          from bs4 import BeautifulSoup
+          from PIL import Image
+          from playwright.async_api import async_playwright
+
+          SITES=[('Colorado','https://lovingcolorado.org/'),('LovingLongmont','https://lovinglongmont.com/')]
+          THEMES={'authors':('creative',0),'arts':('creative',1),'food':('creative',2),'shopping':('creative',3),'professional':('services',0),'trades':('services',1),'wellness':('services',2),'farm':('services',3),'outdoors':('community',0),'events':('community',1),'history':('community',2),'community':('community',3),'pets':('specialty',0),'auto':('specialty',1),'education':('specialty',2),'photography':('specialty',3)}
+          OUT=Path('live-qa'); LOCK=threading.Lock(); LOCAL=threading.local(); NEXT={}
+          def get(url,rate=5):
+              host=urlsplit(url).netloc
+              if not hasattr(LOCAL,'session'):
+                  LOCAL.session=requests.Session()
+                  LOCAL.session.headers['User-Agent']='MKTVisibility-Live-Masthead-QA/1.0'
+              for attempt in range(3):
+                  with LOCK:
+                      now=time.monotonic(); slot=max(now,NEXT.get(host,now)); NEXT[host]=slot+1/rate
+                  time.sleep(max(0,slot-time.monotonic()))
+                  try:
+                      r=LOCAL.session.get(url,timeout=(12,30),allow_redirects=True)
+                      if r.status_code not in (429,500,502,503,504):return r
+                      time.sleep(2**attempt)
+                  except requests.RequestException:
+                      if attempt==2:raise
+                      time.sleep(2**attempt)
+              return r
+          def image_ok(data):
+              with Image.open(io.BytesIO(data)) as im:
+                  im.load(); return list(im.size)
+          def repo_info(repo):
+              url='https://api.github.com/repos/MKTvisibility/'+repo
+              r=get(url+'/actions/runs?per_page=30');r.raise_for_status()
+              runs=[x for x in r.json()['workflow_runs'] if x['name']=='pages build and deployment']
+              run=next(x for x in runs if x['conclusion']=='success')
+              sha=run['head_sha']
+              r=get(url+'/git/trees/'+sha+'?recursive=1');r.raise_for_status()
+              tree=r.json()
+              if tree.get('truncated'):raise RuntimeError('Repository inventory is truncated')
+              return {'sha':sha,'deployment_url':run['html_url'],'completed':run['updated_at'],'latest_status':runs[0]['status'],'html_paths':sorted(x['path'] for x in tree['tree'] if x['type']=='blob' and x['path'].endswith('.html'))}
+          def sitemap(base):
+              r=get(base+'sitemap.xml')
+              if not r.ok:return [],'sitemap.xml HTTP '+str(r.status_code)
+              try:
+                  root=ET.fromstring(r.content)
+                  locs=[(n.text or '').strip() for n in root.iter() if n.tag.split('}')[-1]=='loc']
+                  return locs,None
+              except Exception as e:return [],str(e)
+          def inspect_page(base,path,expected):
+              url=urljoin(base,quote(path,safe='/'))
+              row={'path':path,'expected':expected.get('theme'),'classification':expected.get('classification'),'issues':[]}
+              issues=row['issues']
+              try:
+                  r=get(url); row['status']=r.status_code;row['final_url']=r.url
+                  if r.status_code!=200 and not (path=='404.html' and r.status_code==404):issues.append('HTTP '+str(r.status_code));return row,None
+                  if urlsplit(r.url).netloc!=urlsplit(base).netloc:issues.append('off-site redirect');return row,None
+                  soup=BeautifulSoup(r.content,'html.parser')
+                  if soup.find('meta',attrs={'http-equiv':re.compile('refresh',re.I)}):issues.append('unexpected redirect');return row,None
+                  row['title']=soup.title.get_text(' ',strip=True) if soup.title else ''
+                  row['template']='profile' if soup.select_one('main.profile,main[data-ll-profile],main.author-page,main.community-new-profile') else 'town-home' if soup.select_one('main.te-home') else 'directory' if soup.select_one('main.community-directory,main.town-edition-directory') else 'general'
+                  if expected['status']=='approved-home-reference':
+                      row['reference']=True
+                      strip=soup.select_one('.mkt-makers-photos,.mkt-mast-visual svg')
+                      if not strip:issues.append('approved home composite not found')
+                      elif 'meet-the-makers-source.webp' not in str(strip):issues.append('approved home image source missing')
+                      row['asset_refs']=list(dict.fromkeys(urljoin(url,i.get('href') or i.get('xlink:href')) for i in strip.select('image') if i.get('href') or i.get('xlink:href'))) if strip else []
+                      return row,r.content
+                  masts=soup.select('.lc-theme-mast')
+                  if len(masts)!=1:issues.append('masthead count '+str(len(masts)));return row,r.content
+                  mast=masts[0];row['actual']=mast.get('data-theme')
+                  if row['actual']!=row['expected']:issues.append('theme differs from report')
+                  panes=mast.select('.lc-theme-pane')
+                  if len(panes)!=4:issues.append('panel count '+str(len(panes)))
+                  crops=[];refs=[]
+                  for p in panes:
+                      svg=p.select_one('svg');im=p.select_one('svg image')
+                      if not svg or not im:issues.append('panel missing SVG image');continue
+                      crops.append(svg.get('viewbox') or svg.get('viewBox'))
+                      href=im.get('href') or im.get('xlink:href')
+                      if href:refs.append(urljoin(url,href))
+                      else:issues.append('missing image reference')
+                  row['crops']=crops;row['asset_refs']=list(dict.fromkeys(refs))
+                  if len(set(crops))!=4:issues.append('crop positions not distinct')
+                  if row['expected'] in THEMES:
+                      atlas,y=THEMES[row['expected']]
+                      want=urljoin(base,'assets/headers/lc-theme-'+atlas+'.webp')
+                      if len(refs)!=4 or any(x!=want for x in refs):issues.append('incorrect or business-specific header asset')
+                      for i,crop in enumerate(crops):
+                          try:
+                              x,v,w,h=map(float,crop.split())
+                              if not (i*362<=x<(i+1)*362 and y*271.5<=v<(y+1)*271.5 and w>0 and h>0):issues.append('crop outside expected tile')
+                          except Exception:issues.append('invalid crop coordinates')
+                  css=soup.select_one('link[data-lc-theme-css]')
+                  if not css:issues.append('shared stylesheet missing')
+                  else:row['css']=urljoin(url,css.get('href',''))
+                  logo=mast.select_one('.mkt-mast-brand img')
+                  if not logo or not logo.get('src'):issues.append('logo missing')
+                  else:row['asset_refs'].append(urljoin(url,logo['src']))
+                  return row,r.content
+              except Exception as e:issues.append(str(e));return row,None
+          async def browser_checks(base,rows,bodies,slug):
+              host=urlsplit(base).netloc
+              cache={}; pending={}; samples=set(); sampled=[]
+              for row in rows:
+                  if row['path'] in bodies:
+                      key=(row.get('actual',row.get('expected')),row.get('template'))
+                      if key not in samples:samples.add(key);sampled.append(row['path'])
+              tasks=[(row['path'],1432, row['path'] in sampled) for row in rows if row['path'] in bodies]
+              tasks += [(p,390,True) for p in sampled]
+              results={}; queue=asyncio.Queue()
+              for item in tasks:queue.put_nowait(item)
+              async with async_playwright() as p:
+                  browser=await p.chromium.launch(headless=True)
+                  async def load_asset(url):
+                      if url in cache:return cache[url]
+                      if url in pending:return await pending[url]
+                      async def fetch():
+                          try:
+                              r=await asyncio.to_thread(get,url)
+                              value=(r.status_code,r.headers.get('Content-Type','application/octet-stream'),r.content)
+                              cache[url]=value;return value
+                          except Exception:return (502,'text/plain',b'Asset unavailable')
+                      task=asyncio.create_task(fetch());pending[url]=task
+                      try:return await task
+                      finally:pending.pop(url,None)
+                  async def worker():
+                      context=await browser.new_context(viewport={'width':1432,'height':900},service_workers='block')
+                      await context.add_init_script("try{localStorage.setItem('excludeVisits','1')}catch(e){}")
+                      page=await context.new_page(); current={}
+                      async def route_handler(route):
+                          req=route.request;u=req.url
+                          if req.is_navigation_request() and u==current.get('url'):
+                              await route.fulfill(status=current['status'],content_type='text/html; charset=utf-8',body=current['body']);return
+                          if urlsplit(u).netloc!=host:await route.abort();return
+                          path=urlsplit(u).path
+                          if req.resource_type in ('stylesheet','script','font') or (req.resource_type=='image' and ('/assets/headers/' in path or 'loving-colorado-logo' in path or 'meet-the-makers-source' in path)):
+                              status,ctype,data=await load_asset(u)
+                              await route.fulfill(status=status,content_type=ctype,body=data);return
+                          await route.abort()
+                      await context.route('**/*',route_handler)
+                      while not queue.empty():
+                          try:path,width,capture=queue.get_nowait()
+                          except asyncio.QueueEmpty:break
+                          key=f'{path}@{width}'; result={'path':path,'width':width,'issues':[]}
+                          try:
+                              url=urljoin(base,quote(path,safe='/')); current.update(url=url,body=bodies[path],status=404 if path=='404.html' else 200)
+                              await page.set_viewport_size({'width':width,'height':900})
+                              await page.goto(url,wait_until='domcontentloaded',timeout=30000)
+                              await page.wait_for_selector('.lc-theme-mast,.mkt-makers-header,.mkt-network-community-mast',timeout=12000)
+                              metrics=await page.evaluate("""async () => {
+                                const mast=document.querySelector('.lc-theme-mast');
+                                if(!mast){const ref=document.querySelector('.mkt-makers-header,.mkt-network-community-mast');const svg=ref?.querySelector('svg');return {reference:true,visible:!!ref&&ref.getBoundingClientRect().height>0,svgImages:svg?.querySelectorAll('image').length||0,clips:svg?.querySelectorAll('clipPath').length||0};}
+                                const visual=mast.querySelector('.mkt-mast-visual'),panes=[...mast.querySelectorAll('.lc-theme-pane')];
+                                const box=visual?.getBoundingClientRect(), style=visual?getComputedStyle(visual):null;
+                                const items=await Promise.all(panes.map(async p=>{const r=p.getBoundingClientRect(),s=getComputedStyle(p),svg=p.querySelector('svg'),im=p.querySelector('image');const href=im?.getAttribute('href');let decoded=false;try{const i=new Image();i.src=href;await i.decode();decoded=i.naturalWidth>0&&i.naturalHeight>0}catch{}return {width:r.width,height:r.height,display:s.display,visibility:s.visibility,opacity:s.opacity,clip:s.clipPath,crop:svg?.getAttribute('viewBox'),decoded};}));
+                                return {theme:mast.dataset.theme,items,visualWidth:box?.width,visualHeight:box?.height,background:style?.backgroundColor,slant:style?.getPropertyValue('--slant'),seam:style?.getPropertyValue('--seam'),pageWidth:document.documentElement.scrollWidth,viewport:innerWidth,mastVisible:mast.getBoundingClientRect().height>0};
+                              }""")
+                              result['metrics']=metrics
+                              if metrics.get('reference'):
+                                  if not metrics['visible'] or not metrics['svgImages']:result['issues'].append('reference banner not visible')
+                              else:
+                                  items=metrics.get('items',[])
+                                  if len(items)!=4:result['issues'].append('rendered panel count '+str(len(items)))
+                                  if not metrics.get('mastVisible') or not metrics.get('visualHeight'):result['issues'].append('header invisible')
+                                  for i,m in enumerate(items):
+                                      if m['width']<=0 or m['height']<=0 or m['display']=='none' or m['visibility']!='visible' or m['opacity']=='0' or not m['decoded']:result['issues'].append('panel '+str(i+1)+' hidden or undecodable')
+                                      if m['clip']=='none':result['issues'].append('panel '+str(i+1)+' missing diagonal clip')
+                                  if len(set(m.get('crop') for m in items))!=4:result['issues'].append('rendered crops not distinct')
+                                  if metrics.get('background')!='rgb(255, 255, 255)' or not metrics.get('seam'):result['issues'].append('white separator background/seam missing')
+                                  if metrics.get('pageWidth',0)>width+2:result['issues'].append('page has horizontal overflow')
+                              if capture:
+                                  f=OUT/(slug+'-'+re.sub(r'[^a-zA-Z0-9-]','-',path)+'-'+str(width)+'.png')
+                                  loc=page.locator('.lc-theme-mast,.mkt-makers-header,.mkt-network-community-mast').first
+                                  await loc.screenshot(path=str(f),timeout=10000,animations='disabled')
+                          except Exception as e:result['issues'].append(str(e)[:600])
+                          results[key]=result
+                          if len(results)%250==0:print(slug,'browser rendered',len(results),'/',len(tasks),flush=True)
+                          queue.task_done()
+                      await context.close()
+                  await asyncio.gather(*(worker() for _ in range(4)))
+                  await browser.close()
+              return results
+          def main():
+              summaries=[]
+              for repo,base in SITES:
+                  slug=repo.lower();print('AUDIT',repo,flush=True)
+                  inventory_error=None;inventory={}
+                  try:inventory=repo_info(repo)
+                  except Exception as e:inventory_error=str(e)
+                  r=get(base+'header-audit-report.json');r.raise_for_status();report=r.json()
+                  active={k:v for k,v in report['pages'].items() if v['status'] in ('verified-static','approved-home-reference')}
+                  unknown=[k for k,v in report['pages'].items() if v['status']=='needs-review']
+                  repo_extra=sorted(set(inventory.get('html_paths',[]))-set(report['pages']))
+                  sm,sitemap_error=sitemap(base);sm_paths={unquote(urlsplit(x).path).lstrip('/') or 'index.html' for x in sm if urlsplit(x).netloc==urlsplit(base).netloc}
+                  sm_extra=sorted(x for x in sm_paths if x not in report['pages'] and x.endswith('.html'))
+                  rows=[];bodies={}
+                  with concurrent.futures.ThreadPoolExecutor(max_workers=6) as ex:
+                      futures={ex.submit(inspect_page,base,path,v):path for path,v in active.items()}
+                      for f in concurrent.futures.as_completed(futures):
+                          row,body=f.result();rows.append(row)
+                          if body is not None:bodies[row['path']]=body
+                          if len(rows)%250==0:print(repo,'HTTP checked',len(rows),'/',len(active),flush=True)
+                  rows.sort(key=lambda r:r['path'])
+                  assets={}
+                  for row in rows:
+                      for u in row.get('asset_refs',[]):
+                          if u not in assets:
+                              try:
+                                  a=get(u);a.raise_for_status();assets[u]={'status':a.status_code,'dimensions':image_ok(a.content)}
+                              except Exception as e:assets[u]={'error':str(e)}
+                          if 'error' in assets[u]:row['issues'].append('broken image asset: '+u)
+                      if row.get('css'):
+                          u=row['css']
+                          if u not in assets:
+                              try:
+                                  a=get(u);a.raise_for_status();assets[u]={'status':a.status_code,'css':'.lc-theme-pane' in a.text}
+                                  if not assets[u]['css']:assets[u]['error']='expected CSS absent'
+                              except Exception as e:assets[u]={'error':str(e)}
+                          if 'error' in assets[u]:row['issues'].append('broken stylesheet: '+u)
+                  browser=asyncio.run(browser_checks(base,rows,bodies,slug))
+                  bad=[{'path':r['path'],'issues':r['issues']} for r in rows if r['issues']]
+                  bad_browser=[{'path':r['path'],'width':r['width'],'issues':r['issues']} for r in browser.values() if r['issues']]
+                  summary={'site':repo,'base':base,'deployment':{k:v for k,v in inventory.items() if k!='html_paths'},'inventory_error':inventory_error,'reported_status_counts':report.get('status_counts'),'active':len(active),'http_checked':len(rows),'http_passed':len(rows)-len(bad),'http_failed':len(bad),'desktop_rendered':sum(x['width']==1432 for x in browser.values()),'mobile_rendered':sum(x['width']==390 for x in browser.values()),'browser_failures':len(bad_browser),'needs_review':unknown,'repo_unlisted_html':repo_extra,'sitemap_unlisted_html':sm_extra,'sitemap_error':sitemap_error,'assets_checked':len(assets),'asset_failures':{k:v for k,v in assets.items() if 'error' in v},'http_exceptions':bad,'browser_exceptions':bad_browser}
+                  (OUT/(slug+'-detail.json')).write_text(json.dumps({'summary':summary,'pages':rows,'browser':browser,'assets':assets},indent=2))
+                  summaries.append(summary)
+                  print('LIVE_QA_SUMMARY '+json.dumps(summary,ensure_ascii=False),flush=True)
+                  del bodies
+              (OUT/'summary.json').write_text(json.dumps(summaries,indent=2))
+          if __name__=='__main__':main()
+          PY
+          python -u /tmp/live_qa.py
+      - name: Preserve audit evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: live-masthead-verification
+          path: live-qa/
+          retention-days: 7
