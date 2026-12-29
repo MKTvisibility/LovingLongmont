@@ -24,3 +24,5 @@ Public, durable technical decisions only. For each new entry record date, decisi
 
 ## 2026-12-29 — Full-width existing business profiles
 - Full-width text: all existing and new business/author/resource profiles must use the full available main content or intentionally allocated panel width for prose, introductions, gallery-wide credits, attribution, notes, sources and small print. Retain page gutters, individual image captions, photo/video positioning, responsive contact columns and custom book scenes. Remove local width caps or use the shared profile-specific override; verify desktop/mobile when changing the layout.
+
+- 2026-12-29 — Full-width profile flow: the shared 5280 profile layout now places the business story after the top introduction and contact/photo rail, spanning the complete content grid. Preserve the upper-right rail, original story content, related galleries, links, custom book/video layouts and responsive stacking. JavaScript syntax checked; live representative QA after deployment.

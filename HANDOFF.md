@@ -29,3 +29,5 @@ Date: 2026-12-25
 
 ## 2026-12-29 — Profile text-width rollout
 - Checked the active profile templates and legacy paths. Shared profile styles now remove arbitrary text caps throughout content sections and intentional columns. Source audit complete; check deployment and representative desktop/mobile rendering. Preserve redirects and custom book/video layouts.
+
+- 2026-12-29 — Full-width profile flow: the shared 5280 profile layout now places the business story after the top introduction and contact/photo rail, spanning the complete content grid. Preserve the upper-right rail, original story content, related galleries, links, custom book/video layouts and responsive stacking. JavaScript syntax checked; live representative QA after deployment.

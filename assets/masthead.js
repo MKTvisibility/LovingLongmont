@@ -171,15 +171,16 @@
       left.classList.add('profile-content');details.classList.add('network-profile-rail');
       old.prepend(left);left.append(identity);
       if(intro)left.append(intro);
-      if(story)left.append(story);
+      if(story)story.classList.add('network-profile-full-story');
       removeJump(intro,story);
-      Array.from(old.children).filter(el=>el!==left&&el!==details).forEach(el=>{
+      Array.from(old.children).filter(el=>el!==left&&el!==details&&el!==story).forEach(el=>{
         if(el.matches('figure')&&isLogo(el)){
           if(!identity.querySelector('img'))logoTo(el,identity);
           else left.append(el);
         }else if(el.matches('figure')){el.classList.add('network-profile-photo');details.prepend(el);}
         else left.append(el);
       });
+      if(story)old.append(story);
     }else if(main.matches('.co.profile')){
       const intro=direct(main,'.tsw-intro'),copy=intro&&direct(intro,'.profile-copy'),details=direct(main,'.tsw-details');
       if(!intro||!copy||!copy.querySelector('h1')||!details||intro.querySelector('video,iframe'))return;
@@ -196,7 +197,8 @@
         const fig=stories.flatMap(story=>Array.from(story.children)).find(el=>el.matches('figure')&&el.querySelector('img')&&!isLogo(el));
         if(fig)photoTo(fig,right);
       }
-      stories.forEach(story=>left.append(story));
+      stories.forEach(story=>story.classList.add('network-profile-full-story'));
+      if(stories.length)frame.after(...stories);
       removeJump(copy,stories[0]);
       right.append(details);details.classList.add('network-profile-contact');
       const actions=direct(copy,'.tsw-actions');
@@ -209,7 +211,7 @@
       const logo=Array.from(info.children).find(el=>el.matches('img,figure')&&isLogo(el));
       if(logo)logoTo(logo,copy);
       Array.from(copy.children).filter(el=>el!==logo&&el.matches('.profile-image,figure')).forEach(el=>{if(isLogo(el))logoTo(el,copy);else photoTo(el,right);});
-      if(story)left.append(story);
+      if(story){story.classList.add('network-profile-full-story');frame.after(story);}
       removeJump(copy,story);
       right.append(info);info.classList.add('network-profile-contact');
       const visit=direct(info,'a.button');if(visit)info.append(visit);
@@ -218,6 +220,8 @@
     const style=document.createElement('style');style.id='network-profile-layout-5280';
     style.textContent=`
       main[data-profile-layout="5280"] .network-profile-v2{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,4fr);gap:clamp(18px,3vw,42px);align-items:start;margin:0 0 32px;overflow-wrap:anywhere}
+      main[data-profile-layout="5280"] .network-profile-full-story{grid-column:1/-1;max-width:none!important;width:auto;margin:24px 0 30px;min-width:0}
+      main[data-profile-layout="5280"] .network-profile-full-story :is(p,small,.credit,.tsw-source,.basic-source){max-width:none!important}
       main[data-profile-layout="5280"] .network-profile-v2>.network-profile-copy,main[data-profile-layout="5280"] .network-profile-v2>.network-profile-rail{min-width:0;width:auto;max-width:none;float:none;margin:0}
       main[data-profile-layout="5280"] .network-profile-v2 .identity{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
       main[data-profile-layout="5280"] .network-profile-v2 .identity>img,main[data-profile-layout="5280"] .network-profile-logo,main[data-profile-layout="5280"] .network-profile-logo img{display:block;width:min(190px,100%);height:auto;max-height:72px;object-fit:contain;object-position:left center;margin:0 0 10px!important;padding:0!important;aspect-ratio:auto}
