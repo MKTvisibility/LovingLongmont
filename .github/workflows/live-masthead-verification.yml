@@ -129,6 +129,10 @@ jobs:
                       key=(row.get('actual',row.get('expected')),row.get('template'))
                       if key not in samples:samples.add(key);sampled.append(row['path'])
               tasks=[(row['path'],1432, row['path'] in sampled) for row in rows if row['path'] in bodies]
+              if slug=='colorado':
+                  # Retest every previous overflow page at mobile width too.
+                  for path in ["profile-bailey-bailey-area-historic-sites.html","profile-bailey-mcgraw-memorial-park.html","profile-bailey-off-the-rails.html","profile-bailey-the-sasquatch-outpost.html","profile-basalt-fryingpan-and-roaring-fork-rivers.html","profile-basalt-frying-pan-anglers.html","profile-basalt-heather-s-savory-pies.html","profile-basalt-historic-downtown-walking-tour.html","profile-battlement-mesa-battlement-mesa-golf-club-dining.html","profile-battlement-mesa-battlement-mesa-golf-club-pro-shop.html","profile-battlement-mesa-battlement-mesa-schoolhouse.html","profile-battlement-mesa-parachute-battlement-mesa-parks-recreation.html","profile-bennett-bennett-and-the-i-70-corridor.html","profile-bennett-high-plains-diner.html","profile-bennett-trupp-park.html","profile-berthoud-fickel-park.html","profile-berthoud-little-thompson-valley-pioneer-museum.html","profile-berthoud-mccarty-fickel-home-museum.html","profile-beulah-beulah-cemetery.html","profile-beulah-beulah-inn.html","profile-beulah-pueblo-mountain-park.html","profile-blanca-blanca-wetlands.html","profile-blanca-historic-blanca.html","profile-blanca-lu-s-main-street-caf.html","profile-boulder-moksha-chocolate.html","profile-boulder-throwing-mud.html","profile-breckenridge-discover-local-history.html","profile-breckenridge-plan-your-mountain-visit.html"]:
+                      if path in bodies and path not in sampled:sampled.append(path)
               tasks += [(p,390,True) for p in sampled]
               results={}; queue=asyncio.Queue()
               for item in tasks:queue.put_nowait(item)
@@ -207,6 +211,14 @@ jobs:
               summaries=[]
               for repo,base in SITES:
                   slug=repo.lower();print('AUDIT',repo,flush=True)
+                  if repo=='Colorado':
+                      # Verify the actual published CSS, rather than assuming the commit is deployed.
+                      for attempt in range(40):
+                          live_css=get(base+'assets/headers/lc-theme-mast.css?v=20261229-static-four-panels-v2')
+                          if live_css.ok and 'LC legacy town navigation fit' in live_css.text:break
+                          time.sleep(15)
+                      else:raise RuntimeError('Colorado navigation repair not yet available on public site')
+                      print('VERIFIED LIVE CSS REPAIR',flush=True)
                   inventory_error=None;inventory={}
                   try:inventory=repo_info(repo)
                   except Exception as e:inventory_error=str(e)
