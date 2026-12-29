@@ -1,5 +1,5 @@
 {
-  "version": "20261229-static-four-panels",
+  "version": "20261229-static-four-panels-v2",
   "site": "longmont",
   "scanned": 258,
   "status_counts": {
@@ -9,28 +9,28 @@
     "redirect": 10
   },
   "themes": {
-    "arts": 28,
-    "community": 21,
-    "trades": 10,
+    "shopping": 20,
+    "community": 36,
+    "professional": 24,
     "pets": 20,
-    "food": 41,
-    "shopping": 18,
-    "farm": 22,
-    "education": 21,
-    "professional": 12,
-    "events": 11,
-    "authors": 5,
-    "photography": 3,
-    "history": 5,
-    "outdoors": 9,
-    "wellness": 17,
-    "auto": 2
+    "food": 34,
+    "history": 7,
+    "arts": 30,
+    "events": 16,
+    "farm": 17,
+    "photography": 2,
+    "education": 3,
+    "outdoors": 15,
+    "wellness": 13,
+    "auto": 5,
+    "trades": 2,
+    "authors": 1
   },
   "pages": {
     "23rd-day.html": {
       "status": "verified-static",
-      "theme": "arts",
-      "classification": "profile-description"
+      "theme": "shopping",
+      "classification": "explicit-profile-tag"
     },
     "404.html": {
       "status": "verified-static",
@@ -39,18 +39,18 @@
     },
     "5280-staffing-solutions.html": {
       "status": "verified-static",
-      "theme": "trades",
-      "classification": "profile-description"
+      "theme": "professional",
+      "classification": "reviewed-override"
     },
     "a-pet-s-place-animal-hospital.html": {
       "status": "verified-static",
       "theme": "pets",
-      "classification": "profile-description"
+      "classification": "profile-name"
     },
     "abbott-wallace-distilling.html": {
       "status": "verified-static",
       "theme": "food",
-      "classification": "profile-description"
+      "classification": "profile-name"
     },
     "about.html": {
       "status": "verified-static",
@@ -60,37 +60,37 @@
     "absolute-vinyl-records-stereo.html": {
       "status": "verified-static",
       "theme": "shopping",
-      "classification": "profile-description"
+      "classification": "profile-name"
     },
     "adorn-home-gift-gallery.html": {
       "status": "verified-static",
-      "theme": "arts",
-      "classification": "profile-description"
+      "theme": "shopping",
+      "classification": "profile-name"
     },
     "agricultural-heritage-center.html": {
       "status": "verified-static",
-      "theme": "farm",
-      "classification": "profile-description"
+      "theme": "history",
+      "classification": "reviewed-override"
     },
     "altuza.html": {
       "status": "verified-static",
-      "theme": "farm",
-      "classification": "profile-description"
+      "theme": "food",
+      "classification": "explicit-profile-tag"
     },
     "amazon-flex.html": {
       "status": "verified-static",
-      "theme": "education",
-      "classification": "profile-category-or-general"
+      "theme": "professional",
+      "classification": "reviewed-override"
     },
     "ambrosia-glass-art.html": {
       "status": "verified-static",
       "theme": "arts",
-      "classification": "profile-description"
+      "classification": "profile-name"
     },
     "ana-balz-n.html": {
       "status": "verified-static",
       "theme": "arts",
-      "classification": "profile-description"
+      "classification": "explicit-profile-tag"
     },
     "analytics-preferences.html": {
       "status": "non-community-template"
@@ -102,13 +102,13 @@
     },
     "antonio-lopez-music.html": {
       "status": "verified-static",
-      "theme": "professional",
-      "classification": "profile-category-or-general"
+      "theme": "events",
+      "classification": "reviewed-override"
     },
     "apprenticeship-gov.html": {
       "status": "verified-static",
-      "theme": "education",
-      "classification": "profile-category-or-general"
+      "theme": "professional",
+      "classification": "reviewed-override"
     },
     "archive/membership.html": {
       "status": "excluded-archive"
@@ -116,12 +116,12 @@
     "art-by-jantz-anita-jantz.html": {
       "status": "verified-static",
       "theme": "arts",
-      "classification": "profile-description"
+      "classification": "explicit-profile-tag"
     },
     "artemis-flower-farm.html": {
       "status": "verified-static",
       "theme": "farm",
-      "classification": "profile-description"
+      "classification": "profile-name"
     },
     "arts-crafts-makers.html": {
       "status": "verified-static",
@@ -131,32 +131,32 @@
     "aspen-moon-farm.html": {
       "status": "verified-static",
       "theme": "farm",
-      "classification": "profile-description"
+      "classification": "profile-name"
     },
     "atomic-goblin-games.html": {
       "status": "verified-static",
-      "theme": "shopping",
-      "classification": "profile-description"
+      "theme": "events",
+      "classification": "explicit-profile-tag"
     },
     "axe-me-out.html": {
       "status": "verified-static",
       "theme": "events",
-      "classification": "profile-description"
+      "classification": "explicit-profile-tag"
     },
     "bakewell.html": {
       "status": "verified-static",
       "theme": "food",
-      "classification": "profile-description"
+      "classification": "explicit-profile-tag"
     },
     "barbed-wire-books.html": {
       "status": "verified-static",
-      "theme": "authors",
-      "classification": "profile-description"
+      "theme": "shopping",
+      "classification": "reviewed-override"
     },
     "bark-me-beautiful.html": {
       "status": "verified-static",
       "theme": "pets",
-      "classification": "profile-description"
+      "classification": "directory-category"
     },
     "become-a-contributor.html": {
       "status": "verified-static",
@@ -166,22 +166,22 @@
     "bella-la-crema.html": {
       "status": "verified-static",
       "theme": "food",
-      "classification": "profile-category-or-general"
+      "classification": "explicit-profile-tag"
     },
     "belle-isa-boutique.html": {
       "status": "verified-static",
       "theme": "shopping",
-      "classification": "profile-description"
+      "classification": "profile-name"
     },
     "bestow-events.html": {
       "status": "verified-static",
       "theme": "events",
-      "classification": "profile-description"
+      "classification": "explicit-profile-tag"
     },
     "biscuit-mike-s.html": {
       "status": "verified-static",
       "theme": "food",
-      "classification": "profile-category-or-general"
+      "classification": "profile-name"
     },
     "blog.html": {
       "status": "verified-static",
@@ -193,23 +193,23 @@
     },
     "boulder-county-jobs.html": {
       "status": "verified-static",
-      "theme": "community",
-      "classification": "profile-category-or-general"
+      "theme": "professional",
+      "classification": "profile-name"
     },
     "boulder-county-photography.html": {
       "status": "verified-static",
       "theme": "photography",
-      "classification": "profile-description"
+      "classification": "profile-name"
     },
     "bowen-bakery.html": {
       "status": "verified-static",
       "theme": "food",
-      "classification": "profile-description"
+      "classification": "profile-name"
     },
     "bricks-on-main.html": {
       "status": "verified-static",
       "theme": "food",
-      "classification": "profile-description"
+      "classification": "directory-category"
     },
     "brickscape-cafe.html": {
       "status": "verified-static",
@@ -229,28 +229,28 @@
     },
     "butterscotch-studios.html": {
       "status": "verified-static",
-      "theme": "education",
-      "classification": "profile-description"
+      "theme": "events",
+      "classification": "explicit-profile-tag"
     },
     "callahan-house.html": {
       "status": "verified-static",
       "theme": "history",
-      "classification": "profile-description"
+      "classification": "explicit-profile-tag"
     },
     "centennial-lanes.html": {
       "status": "verified-static",
       "theme": "events",
-      "classification": "profile-description"
+      "classification": "explicit-profile-tag"
     },
     "cheese-importers.html": {
       "status": "verified-static",
       "theme": "food",
-      "classification": "profile-description"
+      "classification": "profile-name"
     },
     "city-of-longmont-careers.html": {
       "status": "verified-static",
-      "theme": "outdoors",
-      "classification": "profile-description"
+      "theme": "professional",
+      "classification": "reviewed-override"
     },
     "classes-learning.html": {
       "status": "verified-static",
@@ -259,13 +259,13 @@
     },
     "colorado-horse-rescue.html": {
       "status": "verified-static",
-      "theme": "education",
-      "classification": "profile-description"
+      "theme": "pets",
+      "classification": "reviewed-override"
     },
     "colorado-reptile-humane-society.html": {
       "status": "verified-static",
-      "theme": "education",
-      "classification": "profile-description"
+      "theme": "pets",
+      "classification": "reviewed-override"
     },
     "community.html": {
       "status": "verified-static",
@@ -274,13 +274,13 @@
     },
     "composition-shop.html": {
       "status": "verified-static",
-      "theme": "authors",
-      "classification": "profile-description"
+      "theme": "arts",
+      "classification": "reviewed-override"
     },
     "connecting-colorado.html": {
       "status": "verified-static",
-      "theme": "education",
-      "classification": "profile-description"
+      "theme": "professional",
+      "classification": "reviewed-override"
     },
     "contact.html": {
       "status": "verified-static",
@@ -290,32 +290,32 @@
     "cottage-kennels-farm.html": {
       "status": "verified-static",
       "theme": "pets",
-      "classification": "profile-description"
+      "classification": "profile-name"
     },
     "crackpots-pottery-studio.html": {
       "status": "verified-static",
       "theme": "arts",
-      "classification": "profile-description"
+      "classification": "profile-name"
     },
     "creative-treasures.html": {
       "status": "verified-static",
       "theme": "arts",
-      "classification": "profile-description"
+      "classification": "explicit-profile-tag"
     },
     "cultivate.html": {
       "status": "verified-static",
-      "theme": "trades",
-      "classification": "profile-description"
+      "theme": "community",
+      "classification": "reviewed-override"
     },
     "dee-o-gee-longmont.html": {
       "status": "verified-static",
-      "theme": "pets",
-      "classification": "profile-description"
+      "theme": "education",
+      "classification": "explicit-profile-tag"
     },
     "dickens-farm-nature-area.html": {
       "status": "verified-static",
-      "theme": "farm",
-      "classification": "profile-description"
+      "theme": "outdoors",
+      "classification": "reviewed-override"
     },
     "directory.html": {
       "status": "verified-static",
@@ -324,8 +324,8 @@
     },
     "dirtlabs-suspension.html": {
       "status": "verified-static",
-      "theme": "outdoors",
-      "classification": "profile-description"
+      "theme": "wellness",
+      "classification": "directory-category"
     },
     "doordash.html": {
       "status": "verified-static",
@@ -335,27 +335,27 @@
     "drifters.html": {
       "status": "verified-static",
       "theme": "food",
-      "classification": "profile-description"
+      "classification": "directory-category"
     },
     "duets-bistro-deli.html": {
       "status": "verified-static",
       "theme": "food",
-      "classification": "profile-description"
+      "classification": "profile-name"
     },
     "e8yoga.html": {
       "status": "verified-static",
       "theme": "wellness",
-      "classification": "profile-description"
+      "classification": "explicit-profile-tag"
     },
     "eliot-arts.html": {
       "status": "verified-static",
-      "theme": "pets",
-      "classification": "profile-description"
+      "theme": "arts",
+      "classification": "reviewed-override"
     },
     "elwood-staffing.html": {
       "status": "verified-static",
       "theme": "professional",
-      "classification": "profile-description"
+      "classification": "profile-name"
     },
     "events.html": {
       "status": "verified-static",
@@ -365,17 +365,17 @@
     "express-employment-professionals.html": {
       "status": "verified-static",
       "theme": "professional",
-      "classification": "profile-description"
+      "classification": "profile-name"
     },
     "faith-spirituality.html": {
       "status": "verified-static",
       "theme": "community",
-      "classification": "description-or-general"
+      "classification": "heading"
     },
     "family-pet-hospital.html": {
       "status": "verified-static",
       "theme": "pets",
-      "classification": "profile-description"
+      "classification": "profile-name"
     },
     "farms-local-essentials.html": {
       "status": "verified-static",
@@ -390,27 +390,27 @@
     "firedrake.html": {
       "status": "verified-static",
       "theme": "shopping",
-      "classification": "profile-description"
+      "classification": "explicit-profile-tag"
     },
     "firehouse-art-center.html": {
       "status": "verified-static",
-      "theme": "education",
-      "classification": "profile-description"
+      "theme": "arts",
+      "classification": "reviewed-override"
     },
     "flexjobs.html": {
       "status": "verified-static",
-      "theme": "education",
-      "classification": "profile-category-or-general"
+      "theme": "professional",
+      "classification": "reviewed-override"
     },
     "flour-garden-bakery.html": {
       "status": "verified-static",
       "theme": "food",
-      "classification": "profile-description"
+      "classification": "profile-name"
     },
     "food-assistance-basic-needs.html": {
       "status": "verified-static",
-      "theme": "food",
-      "classification": "heading"
+      "theme": "community",
+      "classification": "reviewed-override"
     },
     "food-drink.html": {
       "status": "verified-static",
@@ -420,45 +420,45 @@
     "four-paws-co.html": {
       "status": "verified-static",
       "theme": "pets",
-      "classification": "profile-description"
+      "classification": "explicit-profile-tag"
     },
     "full-circle-yoga.html": {
       "status": "verified-static",
       "theme": "wellness",
-      "classification": "profile-description"
+      "classification": "profile-name"
     },
     "garden-acres-community-park.html": {
       "status": "verified-static",
       "theme": "outdoors",
-      "classification": "profile-category-or-general"
+      "classification": "profile-name"
     },
     "get-air-longmont.html": {
       "status": "verified-static",
       "theme": "events",
-      "classification": "profile-category-or-general"
+      "classification": "explicit-profile-tag"
     },
     "glassdoor.html": {
       "status": "verified-static",
-      "theme": "education",
-      "classification": "profile-category-or-general"
+      "theme": "professional",
+      "classification": "reviewed-override"
     },
     "golden-loaves.html": {
       "status": "verified-static",
       "theme": "food",
-      "classification": "profile-description"
+      "classification": "explicit-profile-tag"
     },
     "golden-ponds-nature-area.html": {
       "status": "verified-static",
       "theme": "outdoors",
-      "classification": "profile-description"
+      "classification": "profile-name"
     },
     "good-life-refuge-kindness-tours.html": {
       "status": "redirect"
     },
     "good-life-refuge.html": {
       "status": "verified-static",
-      "theme": "farm",
-      "classification": "profile-description"
+      "theme": "pets",
+      "classification": "reviewed-override"
     },
     "google24ef7fbdb181bc1f.html": {
       "status": "non-community-template"
@@ -466,22 +466,22 @@
     "grace-gutierrez.html": {
       "status": "verified-static",
       "theme": "arts",
-      "classification": "profile-description"
+      "classification": "explicit-profile-tag"
     },
     "grandudes-motorcycle-shop.html": {
       "status": "verified-static",
-      "theme": "shopping",
-      "classification": "profile-description"
+      "theme": "auto",
+      "classification": "reviewed-override"
     },
     "greenfield-architects.html": {
       "status": "verified-static",
-      "theme": "history",
-      "classification": "profile-description"
+      "theme": "professional",
+      "classification": "reviewed-override"
     },
     "greenwood-wildlife-rehabilitation-center.html": {
       "status": "verified-static",
       "theme": "pets",
-      "classification": "profile-description"
+      "classification": "profile-name"
     },
     "health-wellness.html": {
       "status": "verified-static",
@@ -490,18 +490,18 @@
     },
     "heart-of-longmont.html": {
       "status": "verified-static",
-      "theme": "events",
-      "classification": "profile-description"
+      "theme": "community",
+      "classification": "reviewed-override"
     },
     "hisco-screenprint-embroidery.html": {
       "status": "verified-static",
       "theme": "arts",
-      "classification": "profile-description"
+      "classification": "profile-name"
     },
     "historic-hoverhome.html": {
       "status": "verified-static",
       "theme": "history",
-      "classification": "profile-description"
+      "classification": "profile-name"
     },
     "history.html": {
       "status": "verified-static",
@@ -515,13 +515,13 @@
     },
     "hover-farmstead.html": {
       "status": "verified-static",
-      "theme": "farm",
-      "classification": "profile-description"
+      "theme": "history",
+      "classification": "reviewed-override"
     },
     "indeed.html": {
       "status": "verified-static",
-      "theme": "education",
-      "classification": "profile-category-or-general"
+      "theme": "professional",
+      "classification": "reviewed-override"
     },
     "index.html": {
       "status": "verified-static",
@@ -531,17 +531,17 @@
     "instacart.html": {
       "status": "verified-static",
       "theme": "shopping",
-      "classification": "profile-description"
+      "classification": "reviewed-override"
     },
     "jason-olson-guitarist.html": {
       "status": "verified-static",
-      "theme": "professional",
-      "classification": "profile-category-or-general"
+      "theme": "events",
+      "classification": "reviewed-override"
     },
     "javastop.html": {
       "status": "verified-static",
       "theme": "food",
-      "classification": "profile-description"
+      "classification": "explicit-profile-tag"
     },
     "jobs.html": {
       "status": "verified-static",
@@ -550,13 +550,13 @@
     },
     "juniper-goods.html": {
       "status": "verified-static",
-      "theme": "trades",
-      "classification": "profile-description"
+      "theme": "shopping",
+      "classification": "reviewed-override"
     },
     "kawaii-konbini.html": {
       "status": "verified-static",
-      "theme": "shopping",
-      "classification": "profile-description"
+      "theme": "food",
+      "classification": "explicit-profile-tag"
     },
     "labor-systems.html": {
       "status": "verified-static",
@@ -565,73 +565,73 @@
     },
     "labormax-staffing.html": {
       "status": "verified-static",
-      "theme": "trades",
-      "classification": "profile-description"
+      "theme": "professional",
+      "classification": "reviewed-override"
     },
     "lifebridge-christian-church.html": {
       "status": "verified-static",
       "theme": "community",
-      "classification": "profile-category-or-general"
+      "classification": "profile-name"
     },
     "linkedin-jobs.html": {
       "status": "verified-static",
       "theme": "professional",
-      "classification": "profile-description"
+      "classification": "profile-name"
     },
     "lobos-cocina-bar.html": {
       "status": "verified-static",
       "theme": "food",
-      "classification": "profile-description"
+      "classification": "directory-category"
     },
     "loco-guitar-works.html": {
       "status": "verified-static",
       "theme": "shopping",
-      "classification": "profile-description"
+      "classification": "directory-category"
     },
     "loco-skateshop.html": {
       "status": "verified-static",
-      "theme": "shopping",
-      "classification": "profile-description"
+      "theme": "outdoors",
+      "classification": "explicit-profile-tag"
     },
     "longmont-animal-control.html": {
       "status": "verified-static",
       "theme": "pets",
-      "classification": "profile-description"
+      "classification": "profile-name"
     },
     "longmont-area-chamber-of-commerce.html": {
       "status": "verified-static",
-      "theme": "education",
-      "classification": "profile-category-or-general"
+      "theme": "community",
+      "classification": "reviewed-override"
     },
     "longmont-baseball-league-cages.html": {
       "status": "verified-static",
-      "theme": "wellness",
-      "classification": "profile-category-or-general"
+      "theme": "outdoors",
+      "classification": "reviewed-override"
     },
     "longmont-bicycle-company.html": {
       "status": "verified-static",
       "theme": "outdoors",
-      "classification": "profile-description"
+      "classification": "profile-name"
     },
     "longmont-buddhist-temple.html": {
       "status": "verified-static",
-      "theme": "education",
-      "classification": "profile-description"
+      "theme": "community",
+      "classification": "reviewed-override"
     },
     "longmont-climbing-collective.html": {
       "status": "verified-static",
-      "theme": "wellness",
-      "classification": "profile-description"
+      "theme": "outdoors",
+      "classification": "reviewed-override"
     },
     "longmont-economic-development-partnership.html": {
       "status": "verified-static",
-      "theme": "education",
-      "classification": "profile-category-or-general"
+      "theme": "community",
+      "classification": "reviewed-override"
     },
     "longmont-farmers-market.html": {
       "status": "verified-static",
       "theme": "farm",
-      "classification": "profile-description"
+      "classification": "profile-name"
     },
     "longmont-first-fruit-tree-hub.html": {
       "status": "verified-static",
@@ -641,92 +641,92 @@
     "longmont-florist.html": {
       "status": "verified-static",
       "theme": "farm",
-      "classification": "profile-description"
+      "classification": "reviewed-override"
     },
     "longmont-food-rescue.html": {
       "status": "verified-static",
-      "theme": "food",
-      "classification": "profile-description"
+      "theme": "community",
+      "classification": "reviewed-override"
     },
     "longmont-fruit-tree-hub.html": {
       "status": "verified-static",
       "theme": "farm",
-      "classification": "profile-description"
+      "classification": "explicit-profile-tag"
     },
     "longmont-humane-society.html": {
       "status": "verified-static",
       "theme": "pets",
-      "classification": "profile-description"
+      "classification": "profile-name"
     },
     "longmont-humane-veterinary-clinic.html": {
       "status": "verified-static",
       "theme": "pets",
-      "classification": "profile-description"
+      "classification": "profile-name"
     },
     "longmont-ice-pavilion.html": {
       "status": "verified-static",
-      "theme": "education",
-      "classification": "profile-description"
+      "theme": "events",
+      "classification": "reviewed-override"
     },
     "longmont-indian-kitchen.html": {
       "status": "verified-static",
       "theme": "food",
-      "classification": "profile-description"
+      "classification": "explicit-profile-tag"
     },
     "longmont-meals-on-wheels.html": {
       "status": "verified-static",
-      "theme": "wellness",
-      "classification": "profile-description"
+      "theme": "community",
+      "classification": "reviewed-override"
     },
     "longmont-museum.html": {
       "status": "verified-static",
-      "theme": "arts",
-      "classification": "profile-description"
+      "theme": "history",
+      "classification": "reviewed-override"
     },
     "longmont-public-library.html": {
       "status": "verified-static",
-      "theme": "authors",
-      "classification": "profile-description"
+      "theme": "community",
+      "classification": "reviewed-override"
     },
     "longmont-public-media.html": {
       "status": "verified-static",
-      "theme": "arts",
-      "classification": "profile-description"
+      "theme": "community",
+      "classification": "reviewed-override"
     },
     "longmont-recreation-center.html": {
       "status": "verified-static",
-      "theme": "trades",
-      "classification": "profile-description"
+      "theme": "outdoors",
+      "classification": "reviewed-override"
     },
     "longmont-senior-center.html": {
       "status": "verified-static",
-      "theme": "wellness",
-      "classification": "profile-description"
+      "theme": "community",
+      "classification": "reviewed-override"
     },
     "longmont-sign-company.html": {
       "status": "verified-static",
-      "theme": "shopping",
-      "classification": "profile-description"
+      "theme": "arts",
+      "classification": "reviewed-override"
     },
     "longmont-small-animal-hospital.html": {
       "status": "verified-static",
       "theme": "pets",
-      "classification": "profile-description"
+      "classification": "profile-name"
     },
     "longmont-supply.html": {
       "status": "verified-static",
-      "theme": "trades",
-      "classification": "profile-description"
+      "theme": "shopping",
+      "classification": "reviewed-override"
     },
     "longmont-theatre-company.html": {
       "status": "verified-static",
       "theme": "events",
-      "classification": "profile-description"
+      "classification": "profile-name"
     },
     "longmont-yarn-shoppe.html": {
       "status": "verified-static",
       "theme": "arts",
-      "classification": "profile-description"
+      "classification": "profile-name"
     },
     "loving-longmont-browser-start-page.html": {
       "status": "verified-static",
@@ -735,38 +735,38 @@
     },
     "lyft.html": {
       "status": "verified-static",
-      "theme": "education",
-      "classification": "profile-category-or-general"
+      "theme": "auto",
+      "classification": "reviewed-override"
     },
     "lynon-aksamit.html": {
       "status": "verified-static",
       "theme": "arts",
-      "classification": "profile-description"
+      "classification": "explicit-profile-tag"
     },
     "magic-fairy-candles.html": {
       "status": "verified-static",
-      "theme": "wellness",
-      "classification": "profile-description"
+      "theme": "arts",
+      "classification": "reviewed-override"
     },
     "maker-general.html": {
       "status": "verified-static",
       "theme": "arts",
-      "classification": "profile-description"
+      "classification": "profile-name"
     },
     "mati-metal-works.html": {
       "status": "verified-static",
-      "theme": "shopping",
-      "classification": "profile-description"
+      "theme": "arts",
+      "classification": "reviewed-override"
     },
     "mcintosh-lake-nature-area.html": {
       "status": "verified-static",
       "theme": "outdoors",
-      "classification": "profile-description"
+      "classification": "profile-name"
     },
     "meco-coffee-collective.html": {
       "status": "verified-static",
       "theme": "food",
-      "classification": "profile-description"
+      "classification": "profile-name"
     },
     "media-kit.html": {
       "status": "verified-static",
@@ -776,37 +776,37 @@
     "mesdames-salon.html": {
       "status": "verified-static",
       "theme": "wellness",
-      "classification": "profile-description"
+      "classification": "profile-name"
     },
     "mike-oshays.html": {
       "status": "verified-static",
       "theme": "food",
-      "classification": "profile-description"
+      "classification": "explicit-profile-tag"
     },
     "mile-hi-skydiving-center.html": {
       "status": "verified-static",
-      "theme": "education",
-      "classification": "profile-description"
+      "theme": "outdoors",
+      "classification": "reviewed-override"
     },
     "minkler-pottery.html": {
       "status": "verified-static",
       "theme": "arts",
-      "classification": "profile-description"
+      "classification": "profile-name"
     },
     "mkt-visibility.html": {
       "status": "verified-static",
-      "theme": "photography",
-      "classification": "profile-description"
+      "theme": "professional",
+      "classification": "reviewed-override"
     },
     "moroccan-rugs-gifts.html": {
       "status": "verified-static",
-      "theme": "arts",
-      "classification": "profile-description"
+      "theme": "shopping",
+      "classification": "profile-name"
     },
     "moxie-bread-co-longmont-cafe.html": {
       "status": "verified-static",
       "theme": "food",
-      "classification": "profile-description"
+      "classification": "profile-name"
     },
     "music-entertainment.html": {
       "status": "redirect"
@@ -814,62 +814,62 @@
     "newcastle-comics-games.html": {
       "status": "verified-static",
       "theme": "shopping",
-      "classification": "profile-description"
+      "classification": "profile-name"
     },
     "nimbus-coffee-roasters.html": {
       "status": "verified-static",
       "theme": "food",
-      "classification": "profile-description"
+      "classification": "profile-name"
     },
     "nobilette-cycles.html": {
       "status": "verified-static",
       "theme": "outdoors",
-      "classification": "profile-description"
+      "classification": "explicit-profile-tag"
     },
     "obra-arts.html": {
       "status": "verified-static",
       "theme": "arts",
-      "classification": "profile-description"
+      "classification": "profile-name"
     },
     "old-mill-park.html": {
       "status": "verified-static",
-      "theme": "history",
-      "classification": "profile-description"
+      "theme": "outdoors",
+      "classification": "profile-name"
     },
     "old-st-stephens-church.html": {
       "status": "verified-static",
-      "theme": "arts",
-      "classification": "profile-category-or-general"
+      "theme": "history",
+      "classification": "reviewed-override"
     },
     "olde-towne-animal-medical-center.html": {
       "status": "verified-static",
-      "theme": "pets",
-      "classification": "profile-description"
+      "theme": "wellness",
+      "classification": "profile-name"
     },
     "ollin-farms.html": {
       "status": "verified-static",
-      "theme": "wellness",
-      "classification": "profile-description"
+      "theme": "farm",
+      "classification": "reviewed-override"
     },
     "on-the-avenue-salon.html": {
       "status": "verified-static",
       "theme": "wellness",
-      "classification": "profile-description"
+      "classification": "profile-name"
     },
     "open-theory-cove.html": {
       "status": "verified-static",
       "theme": "authors",
-      "classification": "profile-description"
+      "classification": "reviewed-override"
     },
     "open-window-studio.html": {
       "status": "verified-static",
-      "theme": "farm",
-      "classification": "profile-description"
+      "theme": "arts",
+      "classification": "reviewed-override"
     },
     "our-center.html": {
       "status": "verified-static",
-      "theme": "food",
-      "classification": "profile-category-or-general"
+      "theme": "community",
+      "classification": "reviewed-override"
     },
     "outdoor-recreation-adventure.html": {
       "status": "verified-static",
@@ -879,22 +879,22 @@
     "paw-au-pair.html": {
       "status": "verified-static",
       "theme": "pets",
-      "classification": "profile-description"
+      "classification": "explicit-profile-tag"
     },
     "penny-university-coffee-company.html": {
       "status": "verified-static",
-      "theme": "food",
-      "classification": "profile-description"
+      "theme": "education",
+      "classification": "profile-name"
     },
     "plume-furrow.html": {
       "status": "verified-static",
-      "theme": "events",
-      "classification": "profile-description"
+      "theme": "farm",
+      "classification": "reviewed-override"
     },
     "premier-touch-detailing.html": {
       "status": "verified-static",
       "theme": "auto",
-      "classification": "profile-description"
+      "classification": "profile-name"
     },
     "pricing.html": {
       "status": "verified-static",
@@ -909,22 +909,22 @@
     "pumphouse-brewery.html": {
       "status": "verified-static",
       "theme": "food",
-      "classification": "profile-description"
+      "classification": "profile-name"
     },
     "quarters-bar-arcade.html": {
       "status": "verified-static",
-      "theme": "food",
-      "classification": "profile-description"
+      "theme": "events",
+      "classification": "explicit-profile-tag"
     },
     "queso-ra.html": {
       "status": "verified-static",
-      "theme": "arts",
-      "classification": "profile-category-or-general"
+      "theme": "food",
+      "classification": "reviewed-override"
     },
     "recovery-cafe-longmont.html": {
       "status": "verified-static",
-      "theme": "food",
-      "classification": "profile-description"
+      "theme": "community",
+      "classification": "reviewed-override"
     },
     "red-mountain-studio.html": {
       "status": "verified-static",
@@ -934,7 +934,7 @@
     "regal-village-at-the-peaks.html": {
       "status": "verified-static",
       "theme": "events",
-      "classification": "profile-description"
+      "classification": "directory-category"
     },
     "request-free-profile.html": {
       "status": "redirect"
@@ -947,32 +947,32 @@
     "resq-coffees.html": {
       "status": "verified-static",
       "theme": "food",
-      "classification": "profile-description"
+      "classification": "explicit-profile-tag"
     },
     "retail-therapy-vendor-market.html": {
       "status": "verified-static",
-      "theme": "wellness",
-      "classification": "profile-description"
+      "theme": "shopping",
+      "classification": "reviewed-override"
     },
     "robin-chocolates.html": {
       "status": "verified-static",
       "theme": "food",
-      "classification": "profile-description"
+      "classification": "profile-name"
     },
     "rocky-mountain-kennels.html": {
       "status": "verified-static",
       "theme": "pets",
-      "classification": "profile-description"
+      "classification": "profile-name"
     },
     "rocky-mountain-pumpkin-ranch.html": {
       "status": "verified-static",
       "theme": "farm",
-      "classification": "profile-description"
+      "classification": "profile-name"
     },
     "rolinc-staffing-search.html": {
       "status": "verified-static",
-      "theme": "trades",
-      "classification": "profile-description"
+      "theme": "professional",
+      "classification": "reviewed-override"
     },
     "rover.html": {
       "status": "verified-static",
@@ -982,22 +982,22 @@
     "salt-and-bread.html": {
       "status": "verified-static",
       "theme": "food",
-      "classification": "profile-description"
+      "classification": "profile-name"
     },
     "sam-hauser-art-design.html": {
       "status": "verified-static",
-      "theme": "trades",
-      "classification": "profile-description"
+      "theme": "arts",
+      "classification": "reviewed-override"
     },
     "sandstone-ranch-visitors-learning-center.html": {
       "status": "verified-static",
-      "theme": "farm",
-      "classification": "profile-description"
+      "theme": "outdoors",
+      "classification": "reviewed-override"
     },
     "scoops-on-the-corner.html": {
       "status": "verified-static",
       "theme": "food",
-      "classification": "profile-description"
+      "classification": "profile-name"
     },
     "search.html": {
       "status": "verified-static",
@@ -1007,7 +1007,7 @@
     "shoes-brews.html": {
       "status": "verified-static",
       "theme": "wellness",
-      "classification": "profile-category-or-general"
+      "classification": "directory-category"
     },
     "shopping-specialty-stores.html": {
       "status": "verified-static",
@@ -1017,7 +1017,7 @@
     "simply-bulk-market.html": {
       "status": "verified-static",
       "theme": "food",
-      "classification": "profile-description"
+      "classification": "explicit-profile-tag"
     },
     "sitemap.html": {
       "status": "verified-static",
@@ -1027,22 +1027,22 @@
     "snow-apparel.html": {
       "status": "verified-static",
       "theme": "shopping",
-      "classification": "profile-description"
+      "classification": "profile-name"
     },
     "socios.html": {
       "status": "verified-static",
       "theme": "food",
-      "classification": "profile-description"
+      "classification": "explicit-profile-tag"
     },
     "soul-19.html": {
       "status": "verified-static",
       "theme": "wellness",
-      "classification": "profile-description"
+      "classification": "explicit-profile-tag"
     },
     "splendent-stones-jewelry.html": {
       "status": "verified-static",
       "theme": "arts",
-      "classification": "profile-description"
+      "classification": "profile-name"
     },
     "sports-fitness-equipment.html": {
       "status": "verified-static",
@@ -1064,18 +1064,18 @@
     },
     "st-john-the-baptist-catholic-church.html": {
       "status": "verified-static",
-      "theme": "food",
-      "classification": "profile-description"
+      "theme": "community",
+      "classification": "reviewed-override"
     },
     "st-john-the-baptist-food-bank.html": {
       "status": "verified-static",
-      "theme": "food",
-      "classification": "profile-description"
+      "theme": "community",
+      "classification": "reviewed-override"
     },
     "story-scoops-on-the-corner.html": {
       "status": "verified-static",
-      "theme": "community",
-      "classification": "description-or-general"
+      "theme": "food",
+      "classification": "reviewed-override"
     },
     "story-wrens-nest-art-studio.html": {
       "status": "verified-static",
@@ -1085,12 +1085,12 @@
     "sunflower-farm.html": {
       "status": "verified-static",
       "theme": "farm",
-      "classification": "profile-description"
+      "classification": "profile-name"
     },
     "table-of-hope-food-pantry.html": {
       "status": "verified-static",
-      "theme": "food",
-      "classification": "profile-description"
+      "theme": "community",
+      "classification": "reviewed-override"
     },
     "taskrabbit.html": {
       "status": "verified-static",
@@ -1104,53 +1104,53 @@
     },
     "the-art-of-cheese.html": {
       "status": "verified-static",
-      "theme": "farm",
-      "classification": "profile-description"
+      "theme": "food",
+      "classification": "reviewed-override"
     },
     "the-bee-hugger-farm.html": {
       "status": "verified-static",
       "theme": "farm",
-      "classification": "profile-description"
+      "classification": "profile-name"
     },
     "the-blackbird-house.html": {
       "status": "verified-static",
       "theme": "shopping",
-      "classification": "profile-description"
+      "classification": "explicit-profile-tag"
     },
     "the-canvas-local-art-bar.html": {
       "status": "verified-static",
-      "theme": "food",
-      "classification": "profile-description"
+      "theme": "arts",
+      "classification": "reviewed-override"
     },
     "the-detail-hub.html": {
       "status": "verified-static",
       "theme": "auto",
-      "classification": "profile-description"
+      "classification": "profile-name"
     },
     "the-flower-bin.html": {
       "status": "verified-static",
-      "theme": "shopping",
-      "classification": "profile-description"
+      "theme": "farm",
+      "classification": "reviewed-override"
     },
     "the-quill-candle-bookshop.html": {
       "status": "verified-static",
-      "theme": "authors",
-      "classification": "profile-description"
+      "theme": "shopping",
+      "classification": "reviewed-override"
     },
     "the-roost.html": {
       "status": "verified-static",
       "theme": "food",
-      "classification": "profile-description"
+      "classification": "explicit-profile-tag"
     },
     "the-round-pantry.html": {
       "status": "verified-static",
-      "theme": "food",
-      "classification": "profile-description"
+      "theme": "community",
+      "classification": "reviewed-override"
     },
     "the-royal-treatment.html": {
       "status": "verified-static",
-      "theme": "education",
-      "classification": "profile-description"
+      "theme": "wellness",
+      "classification": "reviewed-override"
     },
     "things-to-do.html": {
       "status": "verified-static",
@@ -1163,37 +1163,37 @@
     "tinkermill.html": {
       "status": "verified-static",
       "theme": "arts",
-      "classification": "profile-description"
+      "classification": "explicit-profile-tag"
     },
     "tribonacci.html": {
       "status": "verified-static",
-      "theme": "professional",
-      "classification": "profile-category-or-general"
+      "theme": "events",
+      "classification": "explicit-profile-tag"
     },
     "tumbleweed-art-collective.html": {
       "status": "verified-static",
       "theme": "arts",
-      "classification": "profile-description"
+      "classification": "explicit-profile-tag"
     },
     "twin-peaks-pet-care.html": {
       "status": "verified-static",
       "theme": "pets",
-      "classification": "profile-description"
+      "classification": "profile-name"
     },
     "two-dog-blooms.html": {
       "status": "verified-static",
       "theme": "farm",
-      "classification": "profile-description"
+      "classification": "explicit-profile-tag"
     },
     "uber.html": {
       "status": "verified-static",
-      "theme": "education",
-      "classification": "profile-category-or-general"
+      "theme": "auto",
+      "classification": "reviewed-override"
     },
     "union-reservoir-nature-area.html": {
       "status": "verified-static",
       "theme": "outdoors",
-      "classification": "profile-description"
+      "classification": "profile-name"
     },
     "upwork.html": {
       "status": "verified-static",
@@ -1208,25 +1208,25 @@
     "valley-veterinary-hospital.html": {
       "status": "verified-static",
       "theme": "pets",
-      "classification": "profile-description"
+      "classification": "profile-name"
     },
     "vintology.html": {
       "status": "verified-static",
       "theme": "shopping",
-      "classification": "profile-description"
+      "classification": "directory-category"
     },
     "violet-press.html": {
       "status": "verified-static",
-      "theme": "events",
-      "classification": "profile-description"
+      "theme": "arts",
+      "classification": "reviewed-override"
     },
     "visit-colorado-horse-rescue.html": {
       "status": "redirect"
     },
     "wax-crescent.html": {
       "status": "verified-static",
-      "theme": "arts",
-      "classification": "profile-description"
+      "theme": "shopping",
+      "classification": "explicit-profile-tag"
     },
     "wells-athletics-batting-cages.html": {
       "status": "redirect"
@@ -1234,62 +1234,62 @@
     "wells-athletics.html": {
       "status": "verified-static",
       "theme": "wellness",
-      "classification": "profile-description"
+      "classification": "directory-category"
     },
     "westside-art-studio.html": {
       "status": "verified-static",
       "theme": "arts",
-      "classification": "profile-description"
+      "classification": "profile-name"
     },
     "westview-presbyterian-church.html": {
       "status": "verified-static",
       "theme": "community",
-      "classification": "profile-category-or-general"
+      "classification": "profile-name"
     },
     "wheelhouse.html": {
       "status": "verified-static",
       "theme": "arts",
-      "classification": "profile-description"
+      "classification": "explicit-profile-tag"
     },
     "whispering-pines-pet-resort.html": {
       "status": "verified-static",
       "theme": "pets",
-      "classification": "profile-description"
+      "classification": "profile-name"
     },
     "winners-circle.html": {
       "status": "verified-static",
-      "theme": "food",
-      "classification": "profile-description"
+      "theme": "events",
+      "classification": "explicit-profile-tag"
     },
     "wolf-wren.html": {
       "status": "verified-static",
       "theme": "shopping",
-      "classification": "profile-category-or-general"
+      "classification": "explicit-profile-tag"
     },
     "workforce-boulder-county.html": {
       "status": "verified-static",
-      "theme": "education",
-      "classification": "profile-description"
+      "theme": "professional",
+      "classification": "reviewed-override"
     },
     "wrens-nest-art-studio.html": {
       "status": "verified-static",
       "theme": "arts",
-      "classification": "profile-description"
+      "classification": "profile-name"
     },
     "ya-ya-farm-orchard.html": {
       "status": "verified-static",
       "theme": "farm",
-      "classification": "profile-description"
+      "classification": "profile-name"
     },
     "yoga-pod-longmont.html": {
       "status": "verified-static",
       "theme": "wellness",
-      "classification": "profile-description"
+      "classification": "profile-name"
     },
     "ziprecruiter.html": {
       "status": "verified-static",
-      "theme": "education",
-      "classification": "profile-category-or-general"
+      "theme": "professional",
+      "classification": "reviewed-override"
     }
   }
 }
