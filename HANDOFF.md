@@ -44,3 +44,7 @@ Date: 2026-12-25
 
 ## 2026-12-30 — Profile content consistency
 Restored confirmed profile indicators, owner-supplied farm description and visitor details; corrected cheer category and removed outdated hours from affected profile pages. Source checks passed; deployment and remaining image checks pending.
+
+
+## 2026-12-30 — Sunflower Farm
+- Restored matching published original photo asset. Verified image match; deployment pending.

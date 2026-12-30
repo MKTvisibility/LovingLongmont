@@ -61,3 +61,7 @@ Append short, dated public-safe summaries of meaningful changes. Include relevan
 
 ## 2026-12-30 — Profile content consistency
 - Restored confirmed profile indicators, owner-supplied farm description and visitor details; corrected cheer category and removed outdated hours from affected profile pages.
+
+
+## 2026-12-30 — Restore original farm photo
+- Restored the verified original Sunflower Farm photo and attribution without cropping or modifying it.
