@@ -48,3 +48,5 @@ Append short, dated public-safe summaries of meaningful changes. Include relevan
 - 2026-12-29 — Source-audited 257 existing HTML pages; 206 active profile pages. Applied full-width story, small-print and attribution styling through shared profile CSS across the active templates. No listing facts, links, indicators, media, navigation or archived redirects changed.
 
 - 2026-12-29 — Full-width profile flow: the shared 5280 profile layout now places the business story after the top introduction and contact/photo rail, spanning the complete content grid. Preserve the upper-right rail, original story content, related galleries, links, custom book/video layouts and responsive stacking. JavaScript syntax checked; live representative QA after deployment.
+
+- 2026-12-29 — Updated the shared standard profile flow to use the space beneath introductions for the initial story, and added a scoped cleanup for redundant prose breaks, empty paragraphs, labelled hours and broken image figures. Removed the equipment-storage photograph and posted hours from Longmont Public Media.

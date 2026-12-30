@@ -216,6 +216,34 @@
       right.append(info);info.classList.add('network-profile-contact');
       const visit=direct(info,'a.button');if(visit)info.append(visit);
     }
+    // Keep the first prose section immediately beneath the introduction, beside the rail.
+    // Later sections, full-width media and galleries keep their original position.
+    if(main.hasAttribute('data-ll-profile')||main.matches('.wrap.profile')){
+      const container=main.querySelector('.network-profile-v2');
+      const first=container&&Array.from(container.children).find(el=>el.classList.contains('network-profile-full-story'))||
+        Array.from(main.children).find(el=>el.classList.contains('network-profile-full-story'));
+      if(first&&first.firstElementChild?.matches('h2,h3')){
+        const elements=Array.from(first.children);
+        let count=1, paragraphs=0;
+        while(count<elements.length){
+          const el=elements[count];
+          if(!el.matches('p,small,ul,ol,blockquote,.credit,.image-credit,.community-sweep')||el.querySelector('img,video,iframe,form'))break;
+          if(el.matches('p,ul,ol,blockquote')&&++paragraphs>2)break;
+          count++;
+        }
+        if(count>1){
+          let section=first;
+          if(count<elements.length){
+            section=first.cloneNode(false);
+            if(first.id){section.id=first.id;first.removeAttribute('id');}
+            elements.slice(0,count).forEach(el=>section.append(el));
+          }
+          section.classList.remove('network-profile-full-story');
+          section.classList.add('network-profile-story-lead');
+          left.append(section);
+        }
+      }
+    }
     main.dataset.profileLayout='5280';
     const style=document.createElement('style');style.id='network-profile-layout-5280';
     style.textContent=`
@@ -244,6 +272,9 @@
       main[data-profile-layout="5280"] .network-profile-contact .tsw-actions{display:flex;flex-direction:column;margin-top:18px;gap:8px}
       main[data-profile-layout="5280"] .network-profile-contact :is(.tsw-actions a,a.button){display:block;width:100%;box-sizing:border-box;text-align:center;background:#0b2233;color:white;border:1px solid #0b2233;border-radius:3px;padding:12px 14px;margin:8px 0 0;font-weight:bold;text-decoration:none}
       main[data-profile-layout="5280"] .network-profile-contact :is(.tsw-actions a,a.button):hover{background:#006975;border-color:#006975;color:white}
+      main[data-profile-layout="5280"] .network-profile-copy>.network-profile-story-lead{margin:18px 0 0;padding:0;border:0;max-width:none!important;width:auto;min-width:0}
+      main[data-profile-layout="5280"] .network-profile-story-lead :is(p,small,.credit){max-width:none!important}
+      main[data-profile-layout="5280"] .network-profile-story-lead h2{margin:0 0 12px}
       @media(max-width:780px){
         main[data-profile-layout="5280"] .network-profile-v2{grid-template-columns:minmax(0,1fr);gap:22px}
         main[data-profile-layout="5280"] .network-profile-v2 .identity>img,main[data-profile-layout="5280"] .network-profile-logo,main[data-profile-layout="5280"] .network-profile-logo img{width:min(160px,100%);max-height:64px}

@@ -117,3 +117,45 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',init,{once:true});
   else init();
 })();
+
+/* Standard business profiles: compact prose, no empty spacers or published business hours.
+   Preserve address lines, gallery captions, intentional custom layouts and upgraded previews. */
+(() => {
+  function clean() {
+    if(/\/(?:upgrade|upgrades|upgraded-listings|previews|archive)\//i.test(location.pathname))return;
+    const main=document.querySelector('main[data-ll-profile],main.co.profile,main.wrap.profile,main.bp-main,main.basic-profile');
+    if(!main||main.matches('[data-custom-profile],.author-page')||main.querySelector('.motp-flow,.custom-profile,.branded-profile,.author-book,.book-mockup,.book-hero,.upright-author-scene,video,iframe'))return;
+    const contact='aside,.info,.profile-contact,.tsw-contact,.bp-contact,.tsw-details,.network-profile-contact,.profile-details, address';
+    const prose='.intro,.story,.tsw-intro,.tsw-story,.article,.profile-copy,.profile-summary,.bp-story,.bp-intro,.basic-identity,.basic-profile';
+    // An explicit hours field is not part of the published contact card. Do not remove narrative mentions or event times.
+    main.querySelectorAll('p,li,dt').forEach(el=>{
+      if(!el.closest(contact))return;
+      const label=el.textContent.trim().replace(/\s+/g,' ');
+      if(!/^(?:(?:public|business|opening|office|store|regular|operating|visitor)\s+)?hours\s*(?::|$)/i.test(label))return;
+      if(el.matches('dt')&&el.nextElementSibling?.matches('dd'))el.nextElementSibling.remove();
+      el.remove();
+    });
+    main.querySelectorAll('p').forEach(p=>{
+      if(!p.closest(prose)||p.closest('figure,figcaption,address,pre,blockquote,form,nav')||p.matches('[aria-live],[role],[id]'))return;
+      if(!p.textContent.trim()&&!p.querySelector('img,svg,video,iframe,a,button,input,object,embed')){p.remove();return;}
+      if(p.closest(contact)||p.matches('.credit,.image-credit,.photo-credit,.tsw-source,.basic-source,.bp-credit,.source-links')||p.querySelector('a[href^="tel:"],a[href^="mailto:"]'))return;
+      // Text wraps naturally at desktop and mobile widths; remove only break markup in ordinary prose.
+      p.querySelectorAll('br').forEach(br=>br.replaceWith(document.createTextNode(' ')));
+      p.normalize();
+    });
+    main.querySelectorAll('h1,h2,h3').forEach(h=>{
+      if(!h.closest(prose+',.identity,.bp-heading')||h.closest(contact+',figure,figcaption,nav,header'))return;
+      h.querySelectorAll('br').forEach(br=>br.replaceWith(document.createTextNode(' ')));
+      h.normalize();
+    });
+    // A failed standalone photograph must not leave its empty figure or caption behind.
+    main.querySelectorAll('.network-profile-rail figure,.business-profile>figure,.tsw-story>figure,.bp-gallery figure').forEach(fig=>{
+      const img=fig.querySelector('img');
+      if(!img||fig.querySelector('video,iframe,svg'))return;
+      const hide=()=>{if(img.complete&&!img.naturalWidth){fig.hidden=true;fig.style.display='none';}};
+      img.addEventListener('error',hide,{once:true});hide();
+    });
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',clean,{once:true});else clean();
+  window.addEventListener('load',clean,{once:true});
+})();
