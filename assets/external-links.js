@@ -159,3 +159,43 @@
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',clean,{once:true});else clean();
   window.addEventListener('load',clean,{once:true});
 })();
+
+
+/* General search is network-wide; dedicated page/directory filters stay local. */
+(() => {
+  const endpoint='https://lovingcolorado.org/search.html';
+  const selector='header form[role="search"], form.lln-search, header form.search, form#searchForm';
+  const searchUrl=q=>endpoint+'?q='+encodeURIComponent(q.trim());
+  function normalize(form){
+    const input=form.querySelector('input[name="q"]');
+    if(!input)return;
+    form.action=endpoint; form.method='get';
+    input.placeholder='Search all websites';
+    const label=form.querySelector('label');
+    if(label)label.textContent='Search all websites';
+    input.setAttribute('aria-label','Search all websites');
+  }
+  function init(){document.querySelectorAll(selector).forEach(normalize)}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+  document.addEventListener('submit',e=>{
+    const form=e.target;
+    if(!form.matches?.(selector))return;
+    const input=form.querySelector('input[name="q"]');
+    if(!input)return;
+    e.preventDefault();e.stopImmediatePropagation();
+    location.assign(input.value.trim()?searchUrl(input.value):endpoint);
+  },true);
+  document.addEventListener('input',e=>{
+    const input=e.target,form=input.closest?.(selector);
+    if(!form||input.name!=='q')return;
+    const out=form.querySelector('.results');if(!out)return;
+    e.stopImmediatePropagation();out.replaceChildren();
+    const q=input.value.trim();if(!q)return;
+    const a=document.createElement('a');a.href=searchUrl(q);a.textContent='Search all websites for “'+q+'”';
+    // A search submission is navigation, not an outbound result link.
+    a.setAttribute('data-open-same-tab','');out.append(a);
+  },true);
+  if(location.hostname.replace(/^www\./,'')!=='lovingcolorado.org'&&/\/search\.html$/.test(location.pathname)){
+    const q=new URLSearchParams(location.search).get('q');if(q?.trim())location.replace(searchUrl(q));
+  }
+})();
