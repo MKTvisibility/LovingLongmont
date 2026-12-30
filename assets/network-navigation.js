@@ -37,6 +37,79 @@
       
       header.prepend(bar);
     }
+    // Compact MKT Visibility wordmark for the shared Loving Colorado top bar.
+    const networkBrand=bar.querySelector('.mkt-network-brand');
+    if(networkBrand){
+      const wordmark=document.createElement('span');wordmark.className='mkt-network-brand-wordmark';
+      wordmark.append(document.createTextNode('MKT '));
+      const green=document.createElement('span');green.className='mkt-network-brand-visibility';green.textContent='VISIBILITY';wordmark.append(green);
+      const tagline=document.createElement('span');tagline.className='mkt-network-brand-tagline';tagline.textContent='We Keep Your Business Visible.';
+      networkBrand.replaceChildren(wordmark,tagline);
+      networkBrand.href='https://mktvisibility.com/';
+      networkBrand.target='_blank';networkBrand.rel='noopener noreferrer';
+      networkBrand.setAttribute('aria-label','MKT Visibility — We Keep Your Business Visible. Opens in a new tab.');
+      if(!document.getElementById('mkt-network-wordmark-style')){
+        const brandStyle=document.createElement('style');brandStyle.id='mkt-network-wordmark-style';
+        brandStyle.textContent=`
+          .lln-header .mkt-network-bar .mkt-network-brand{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;line-height:1.1;min-width:0;letter-spacing:0;white-space:normal;padding:2px 0}
+          .lln-header .mkt-network-bar .mkt-network-brand-wordmark{display:block;color:#fff;font:800 clamp(16px,1.5vw,22px)/1.05 Arial,Helvetica,sans-serif;letter-spacing:-.025em;white-space:nowrap}
+          .lln-header .mkt-network-bar .mkt-network-brand-visibility{color:#7ec34b}
+          .lln-header .mkt-network-bar .mkt-network-brand-tagline{color:#fff;font:400 12px/1.3 Arial,Helvetica,sans-serif;letter-spacing:0;white-space:normal}
+          .lln-header .mkt-network-bar .mkt-network-brand:hover{text-decoration:none}
+          .lln-header .mkt-network-bar .mkt-network-brand:hover .mkt-network-brand-wordmark{text-decoration:underline;text-underline-offset:3px}
+          .mkt-network-bar .mkt-network-links{flex-shrink:0}
+          @media(max-width:540px){.lln-header .mkt-network-bar .mkt-network-brand-wordmark{font-size:clamp(11px,3.2vw,16px)}.lln-header .mkt-network-bar .mkt-network-brand-tagline{font-size:10px;max-width:155px;line-height:1.2}}
+          @media(max-width:370px){.lln-header .mkt-network-bar .mkt-network-brand-wordmark{font-size:11px}.lln-header .mkt-network-bar .mkt-network-brand-tagline{font-size:9px;max-width:106px}}
+        `;
+        document.head.append(brandStyle);
+      }
+    }
+    // Repeat the approved wordmark in the Creative Partners footer.
+    const footerPartner=document.querySelector('.ll-bottom .co-partners a[href="https://mktvisibility.com/"],.ll-bottom .co-partners a[href="https://mktvisibility.com"],.ll-bottom .partners.partners-text a[href="https://mktvisibility.com/"],.ll-bottom .partners.partners-text a[href="https://mktvisibility.com"]');
+    if(footerPartner){
+      footerPartner.classList.add('mkt-footer-brand');
+      const mark=document.createElement('strong');mark.className='mkt-footer-wordmark';mark.append(document.createTextNode('MKT '));
+      const visibility=document.createElement('span');visibility.className='mkt-footer-visibility';visibility.textContent='VISIBILITY';mark.append(visibility);
+      const tagline=document.createElement('span');tagline.className='mkt-footer-tagline';tagline.textContent='We Keep Your Business Visible.';
+      footerPartner.replaceChildren(mark,tagline);
+      footerPartner.href='https://mktvisibility.com/';footerPartner.target='_blank';footerPartner.rel='noopener noreferrer';
+      if(!document.getElementById('mkt-footer-wordmark-style')){
+        const style=document.createElement('style');style.id='mkt-footer-wordmark-style';
+        style.textContent=`
+          .ll-bottom .co-partners a.mkt-footer-brand,.ll-bottom .partners.partners-text a.mkt-footer-brand{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:4px}
+          .ll-bottom a.mkt-footer-brand .mkt-footer-wordmark{display:block;color:#fff;font:800 clamp(13px,1.3vw,19px)/1.1 Arial,Helvetica,sans-serif;letter-spacing:-.025em;white-space:nowrap}
+          .ll-bottom a.mkt-footer-brand .mkt-footer-visibility{display:inline;color:#7ec34b;font:inherit;letter-spacing:inherit}
+          .ll-bottom a.mkt-footer-brand .mkt-footer-tagline{display:block;color:#fff;font:400 12px/1.25 Arial,Helvetica,sans-serif;white-space:normal}
+          @media(max-width:550px){.ll-bottom a.mkt-footer-brand .mkt-footer-wordmark{font-size:13px}.ll-bottom a.mkt-footer-brand .mkt-footer-tagline{font-size:11px}}
+        `;
+        document.head.append(style);
+      }
+    }
+    // Loving Longmont uses the same compact navigation and Creative Partners layout as Loving Colorado.
+    if(current==='longmont'){
+      const emblem=header.querySelector('.lln-wordmark .lln-heart');
+      if(emblem)emblem.textContent='★';
+      const nav=header.querySelector('.lln-main');
+      if(nav){
+        for(const a of nav.querySelectorAll(':scope > a')){
+          const label=a.textContent.trim();
+          if(label==='Stories')a.textContent='In the Spotlight';
+          if(label==='LL Shop')a.textContent='MKT Shop';
+        }
+      }
+      document.querySelectorAll('.ll-bottom .foot-links a').forEach(a=>{if(a.textContent.trim()==='LL Shop')a.textContent='MKT Shop'});
+      if(!document.getElementById('ll-colorado-navigation-style')){
+        const style=document.createElement('style');style.id='ll-colorado-navigation-style';
+        style.textContent=`
+          .lln-header .lln-main{background:#082e4c}
+          .lln-header .lln-main>.lln-business-nav-link{background:#c8101e}
+          .lln-header .lln-main>.lln-business-nav-link:hover,.lln-header .lln-main>.lln-business-nav-link:focus-visible{background:#a90016}
+          @media(min-width:1181px){.lln-header .lln-main{flex-wrap:nowrap!important;gap:0!important;padding-inline:10px!important}.lln-header .lln-main>a,.lln-header .lln-main summary{padding-inline:clamp(9px,1.1vw,16px)!important;font-size:clamp(13px,1.03vw,15px)!important;white-space:nowrap}.lln-header .lln-main>.lln-business-nav-link{margin-inline:5px!important;padding-inline:12px!important}}
+          @media(min-width:1001px){.ll-bottom .partners.partners-text:has(.mkt-network-mtn){grid-template-columns:minmax(0,.78fr) repeat(5,minmax(0,1fr));gap:12px 10px;align-items:center}.ll-bottom .partners.partners-text:has(.mkt-network-mtn) h2{grid-column:auto;text-align:left}}
+        `;
+        document.head.append(style);
+      }
+    }
     // Upgrade older pre-rendered statewide links without altering intentional portfolio links.
     bar.querySelectorAll('a[href]').forEach(a => {
       const label=a.textContent.trim();
