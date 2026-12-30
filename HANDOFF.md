@@ -33,3 +33,6 @@ Date: 2026-12-25
 - 2026-12-29 — Full-width profile flow: the shared 5280 profile layout now places the business story after the top introduction and contact/photo rail, spanning the complete content grid. Preserve the upper-right rail, original story content, related galleries, links, custom book/video layouts and responsive stacking. JavaScript syntax checked; live representative QA after deployment.
 
 - 2026-12-29 — Compact standard profile flow and scoped prose cleanup implemented. JavaScript syntax checked; individual profile image editorial review and live desktop/mobile QA remain outstanding. Preserve custom and upgraded profiles.
+
+## 2026-12-29 — Profile content preservation
+- Expanded Biscuit Mike’s profile with sources, preserved the existing photo and contact information, refreshed the local search index, and added a content-preservation instruction for future profile edits. Committed source verified; live desktop/mobile rendering still to be checked.
