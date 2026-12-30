@@ -40,3 +40,7 @@ Date: 2026-12-25
 ## 2026-12-30 — Network-wide public search
 - General search forms route title/topic queries to `https://lovingcolorado.org/search.html?q=…`; dedicated local directory/category filters remain local. Existing query links are handled without losing search terms. The centralized search includes this site's public sitemap pages. When adding/updating public content or a sitemap, refresh Loving Colorado's `assets/network-search-index.json` using the refresh script or equivalent verified metadata. Never index noindex, archive, private upgrade or preview pages.
 - Shared search routing syntax checked; use the central search to verify the published site after deployment.
+
+
+## 2026-12-30 — Profile content consistency
+Restored confirmed profile indicators, owner-supplied farm description and visitor details; corrected cheer category and removed outdated hours from affected profile pages. Source checks passed; deployment and remaining image checks pending.
