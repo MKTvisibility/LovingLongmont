@@ -354,3 +354,14 @@ function recoverImage(im){
 }
 document.addEventListener('error',ev=>{if(ev.target instanceof HTMLImageElement)recoverImage(ev.target)},true);
 document.querySelectorAll('img[data-fallback]').forEach(im=>{if(im.complete&&!im.naturalWidth)recoverImage(im)});
+
+/* Load shared navigation on older Longmont pages that do not include the network script. */
+;(function(){
+  const source=document.currentScript?.src;
+  if(!source||/\/(?:archive|archives|design-draft|backup)(?:\/|$)/i.test(location.pathname))return;
+  if(!document.querySelector('header.lln-header')||document.querySelector('script[src*="network-navigation.js"]')||window.__mktNetworkNavigationLoaded)return;
+  const script=document.createElement('script');
+  script.src=new URL('network-navigation.js?v=20261229-longmont-brand-sync',source).href;
+  script.dataset.mktNetworkLoader='true';
+  document.head.append(script);
+})();
