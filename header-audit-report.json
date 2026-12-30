@@ -3,14 +3,15 @@
   "site": "longmont",
   "scanned": 258,
   "status_counts": {
-    "verified-static": 245,
+    "verified-static": 244,
     "non-community-template": 2,
     "excluded-archive": 1,
-    "redirect": 10
+    "redirect": 10,
+    "approved-custom-masthead": 1
   },
   "themes": {
     "shopping": 20,
-    "community": 36,
+    "community": 35,
     "professional": 24,
     "pets": 22,
     "food": 35,
@@ -24,6 +25,7 @@
     "wellness": 11,
     "auto": 5,
     "trades": 2,
+    "custom-video": 1,
     "authors": 1
   },
   "pages": {
@@ -689,9 +691,8 @@
       "classification": "reviewed-override"
     },
     "longmont-public-media.html": {
-      "status": "verified-static",
-      "theme": "community",
-      "classification": "reviewed-override"
+      "status": "approved-custom-masthead",
+      "theme": "custom-video"
     },
     "longmont-recreation-center.html": {
       "status": "verified-static",
