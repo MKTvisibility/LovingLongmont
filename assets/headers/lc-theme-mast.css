@@ -16,3 +16,11 @@
     .lc-theme-mast .mkt-mast-tagline{font-size:clamp(19px,4.2vw,28px)}
     .lc-theme-mast .mkt-mast-visual{height:auto;aspect-ratio:4.88;--slant:clamp(9px,2.4vw,19px);--seam:3px}
   }
+
+
+/* Shared teal sweep fallback for community content headings. The regular site styles may override positioning. */
+:where(main) :is(h2, .pet-group h3, .info h3, .story h3, .article h3, .tsw-story h3, .profile-contact h3, .history-chapters h3, .band h3, .claimarea h3):not(:where(nav *, footer *, .card *, .media-card *, .ll-about aside *, .event-body *, [role="dialog"] *))::after {
+  content:""; display:block; width:min(100%,4.15em,13rem); aspect-ratio:240 / 19;
+  margin:.14em 0 .32em; background:url("/assets/section-sweep.svg") center / contain no-repeat; pointer-events:none;
+}
+:where(main) :is(.sp-intro,.sp-finale,.sp-social,.media-cta,.sp-why,.sp-sponsor-value) h2::after {margin-inline:auto}
