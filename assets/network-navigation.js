@@ -375,7 +375,7 @@
       moreGrid.append(col);
     });
     more.append(moreGrid);
-    const partnerStrip=el('div','lc-sf-partner-strip');partnerStrip.append(el('div','lc-sf-tag','When local businesses thrive, Colorado thrives.'));
+    const partnerStrip=el('div','lc-sf-partner-strip');partnerStrip.append(el('div','lc-sf-heading','Creative partners'));
     const partners=el('div','lc-sf-partners');
     [
       ['MKT VISIBILITY','https://mktvisibility.com/','#a2cd77'],
@@ -391,7 +391,7 @@
     right.append(link('☕ Buy Us a Coffee',coffee?.href||'https://square.link/u/XkYtV3yn','lc-sf-coffee'));
     split.append(left,right);
     const bottom=el('div','lc-sf-bottom');
-    const copyright=el('span','lc-sf-copy','© '+new Date().getFullYear()+' LovingColorado.org · Powered by ');copyright.append(link('MKT Visibility','https://mktvisibility.com/'));bottom.append(copyright,link('Become a sponsor',root+'contact.html','lc-sf-sponsor-link'));
+    const copyright=el('span','lc-sf-copy','© '+new Date().getFullYear()+' LovingColorado.org · Powered by ');copyright.append(link('MKT Visibility','https://mktvisibility.com/'),document.createTextNode(' · When local businesses thrive, Colorado thrives.'));bottom.append(copyright,link('Become a sponsor',root+'contact.html','lc-sf-sponsor-link'));
     inner.append(split,partnerStrip,bottom);
     // Preserve existing photograph/asset attribution and other legal credit paragraphs.
     old.querySelectorAll('p').forEach(n=>{if(!/^(?:©|Copyright\b|When local businesses thrive)/i.test(norm(n.textContent))&&(/credit|attribution/i.test(n.className)||/photograph|photo credit|CC BY|image credit/i.test(n.textContent))){const copy=n.cloneNode(true);copy.removeAttribute('style');copy.className='lc-sf-credit';inner.append(copy);}});
@@ -505,6 +505,9 @@
       @media(max-width:640px){
         footer[data-lc-sponsor-footer] .lc-sf-partner-strip{margin-top:11px!important;padding-top:10px!important}
       }
+      footer[data-lc-sponsor-footer] .lc-sf-copy{font:400 12px/1.45 Arial,Helvetica,sans-serif!important;min-width:0;max-width:100%;overflow-wrap:anywhere}
+      footer[data-lc-sponsor-footer] .lc-sf-copy a{font:inherit!important;color:inherit!important}
+      @media(max-width:640px){footer[data-lc-sponsor-footer] .lc-sf-copy{flex:1 1 100%}}
     `;
     if(!document.getElementById(style.id))document.head.append(style);
     old.replaceWith(footer);
