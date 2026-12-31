@@ -52,3 +52,5 @@ Restored confirmed profile indicators, owner-supplied farm description and visit
 ## 2026-12-30 — Colorado Reptile Humane Society nonprofit showcase
 - Published an owner-reviewed full-bleed responsive showcase with a habitat-inspired background, inline 60-second promotional video, and direct links to adoption, volunteering, donations and injured-wildlife guidance. Retained existing contact information, story, attribution, canonical URL and network navigation; added video indicators to the profile and relevant directory entries.
 - Verified static HTML, video encoding, duration, poster and all media blob hashes. Full desktop/mobile browser playback remains to be checked after deployment.
+
+- 2026-12-30 — `tinkermill.html` now contains the complete makerspace story, based on its existing Spotlight and official About/FAQ/Startups pages. Existing gallery, contacts and responsive profile layout preserved; source checked, live visual verification pending.
