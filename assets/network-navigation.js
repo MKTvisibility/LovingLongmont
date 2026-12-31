@@ -302,3 +302,35 @@
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initEditorialNavigation,{once:true});else initEditorialNavigation();
 })();
+
+/* Unified Loving Colorado shop: keep product-specific Printify URLs intact. */
+(function unifiedLovingColoradoShop(){
+  'use strict';
+  const url="https://loving-colorado-shop-preview.mskolyak.chatgpt.site/";
+  function init(){
+    if(/\/(?:archive|archives|design-draft|backup|backups|upgrade-previews|upgrade|preview|previews)(?:\/|$)/i.test(location.pathname))return;
+    const rootShop=a=>{try{const u=new URL(a.href);return /^(mkt-colorado|lovinglongmont)\.printify\.me$/i.test(u.hostname)&&u.pathname==='/'&&!u.search&&!u.hash;}catch{return false;}};
+    const isShop=a=>a.href===url;
+    const footer=document.querySelector('footer.ll-bottom,footer.footer');
+    const header=document.querySelector('header.lln-header,header.ll-live-header,header');
+    [header,footer].filter(Boolean).forEach(section=>{
+      section.querySelectorAll('a[href]').forEach(a=>{if(rootShop(a)||isShop(a)){a.href=url;a.target='_blank';a.rel='noopener noreferrer';if(section===footer)a.textContent='Loving Colorado Shop';}});
+    });
+    if(footer && header && Array.from(header.querySelectorAll('a[href]')).some(isShop)&&!Array.from(footer.querySelectorAll('a[href]')).some(isShop)){
+      const groups=Array.from(footer.querySelectorAll('.co-links>div,.footer-links>div,.foot-links>details'));
+      const group=groups.find(g=>/^(shop|discover)/i.test((g.querySelector('strong,summary')?.textContent||'').trim()))||groups[0];
+      if(group){const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.textContent='Loving Colorado Shop';group.append(a);}
+    }
+    if(/\/(?:site-map|sitemap)\.html$/i.test(location.pathname)){
+      const main=document.querySelector('main');
+      if(main){
+        main.querySelectorAll('a[href]').forEach(a=>{if(rootShop(a)){a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.textContent='Loving Colorado Shop';}});
+        if(!Array.from(main.querySelectorAll('a[href]')).some(isShop)){
+          const container=main.querySelector('.co-list,.ll-launch-links,ul');
+          if(container){const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.textContent='Loving Colorado Shop';if(/^(UL|OL)$/.test(container.tagName)){const li=document.createElement('li');li.append(a);container.prepend(li);}else container.prepend(a);}
+        }
+      }
+    }
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+})();
