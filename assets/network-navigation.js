@@ -334,3 +334,128 @@
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
+
+
+/* Shared LovingColorado.org Sponsor-ready footer — approved December 30, 2026. */
+(function lovingColoradoSponsorFooter(){
+  'use strict';
+  function init(){
+    if(/\/(?:archive|archives|design-draft|backup|backups|upgrade-previews|upgrade|preview|previews)(?:\/|$)/i.test(location.pathname))return;
+    const old=document.querySelector('footer.ll-bottom,footer.footer');
+    if(!old||old.hasAttribute('data-lc-sponsor-footer'))return;
+    const nav=old.querySelector('.co-links,.foot-links,.footer-links');
+    if(!nav)return;
+    const items=Array.from(nav.querySelectorAll('a[href]'));
+    const norm=s=>s.trim().replace(/\s+/g,' ');
+    const get=(re)=>items.find(a=>re.test(norm(a.textContent)));
+    const pageTitle=norm(nav.querySelector('summary,strong')?.textContent||'');
+    const edition=/^Loving\s+.+/i.test(pageTitle)?pageTitle:'Loving Colorado';
+    const el=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(txt)n.textContent=txt;return n;};
+    const link=(label,url,cls)=>{const a=el('a',cls,label);a.href=url;const u=new URL(a.href);if(u.protocol==='https:'&&!/^(?:www\.)?loving(?:colorado\.org|longmont\.com)$/i.test(u.hostname)){a.target='_blank';a.rel='noopener noreferrer';}return a;};
+    const from=(label,re,fallback)=>link(label,get(re)?.href||fallback);
+    const root='https://lovingcolorado.org/';
+    const footer=el('footer','lc-sponsor-footer');footer.setAttribute('data-lc-sponsor-footer','');if(old.id)footer.id=old.id;
+    const ribbon=el('div','lc-sf-ribbon'),ribbonInner=el('div','lc-sf-ribbon-inner'),intro=el('div','lc-sf-intro');
+    intro.append(el('strong','','Support Colorado communities'),el('span','lc-sf-desc','Statewide & local sponsorship opportunities'));
+    ribbonInner.append(intro,link('Become a sponsor',root+'contact.html','lc-sf-sponsor-btn'));ribbon.append(ribbonInner);
+    const inner=el('div','lc-sf-inner'),split=el('div','lc-sf-split'),left=el('div','lc-sf-left'),right=el('div','lc-sf-right');
+    const brand=link('LovingColorado.org',root,'lc-sf-brand');const heart=el('span','lc-sf-heart','♥');heart.setAttribute('aria-hidden','true');brand.append(heart);
+    const townLink=from(edition,/^Home$/,root);townLink.className='lc-sf-town';
+    if(edition!=='Loving Colorado')townLink.append(document.createTextNode(' · Local edition'));else townLink.textContent='Your statewide community network';
+    const primary=el('nav','lc-sf-nav');primary.setAttribute('aria-label','Footer navigation');
+    primary.append(link('All Towns',root+'towns.html'),from('Directory',/^(?:Browse All Businesses|All Categories|View All Categories|Businesses)$/,root+'businesses.html'),from('Events',/^Events$/,root+'events.html'),from('About',/^About$/,root+'about.html'),from('Contact',/^Contact$/,root+'contact.html'),from('Claim Your Listing',/^Claim (?:or Add )?Your Business$/,'https://mktvisibility.com/claim-your-business.html'),from('Site Map',/^Site Map$/,root+'site-map.html'));
+    left.append(brand,townLink,primary);
+    const more=el('details','lc-sf-more');const summary=el('summary','','More local links');more.append(summary);
+    const moreGrid=el('div','lc-sf-more-grid');
+    Array.from(nav.children).forEach(group=>{
+      const groupLinks=Array.from(group.querySelectorAll('a[href]'));if(!groupLinks.length)return;
+      const col=el('div','lc-sf-group'),heading=group.querySelector('summary,strong');
+      if(heading)col.append(el('strong','',norm(heading.textContent)));
+      groupLinks.forEach(a=>col.append(link(norm(a.textContent),a.href)));
+      moreGrid.append(col);
+    });
+    more.append(moreGrid);if(moreGrid.children.length)left.append(more);
+    right.append(el('div','lc-sf-heading','Our creative partners'));
+    const partners=el('div','lc-sf-partners');
+    [
+      ['MKT VISIBILITY','https://mktvisibility.com/','#a2cd77'],
+      ['Open Theory Cove','https://opentheorycove.com/','#89d5d4'],
+      ['Boulder County Photography','https://bouldercountyphotography.com/','#f3d99e'],
+      ['Grimm Fairytales','https://linktr.ee/art.ificially_intelligent','#d2c0fa'],
+      ['MTN Customs','https://www.facebook.com/mtn.customs.co','#f5bba9']
+    ].forEach(([name,url,color],i)=>{
+      const a=link(name,url);a.style.color=color;if(i===0){a.replaceChildren(el('b','','MKT '),document.createTextNode('VISIBILITY'));}partners.append(a);
+    });
+    right.append(partners);
+    const coffee=old.querySelector('a[aria-label*="Buy Us a Coffee"],a.coffee,a.mkt-coffee-support,.mkt-coffee-support a');
+    right.append(link('☕ Buy Us a Coffee',coffee?.href||'https://square.link/u/XkYtV3yn','lc-sf-coffee'));
+    split.append(left,right);
+    const bottom=el('div','lc-sf-bottom');
+    bottom.append(el('span','lc-sf-copy','© '+new Date().getFullYear()+' LovingColorado.org'),el('span','lc-sf-tag','When local businesses thrive, Colorado thrives.'));
+    inner.append(split,bottom);
+    // Preserve existing photograph/asset attribution and other legal credit paragraphs.
+    old.querySelectorAll('p').forEach(n=>{if(!/^(?:©|Copyright\b|When local businesses thrive)/i.test(norm(n.textContent))&&(/credit|attribution/i.test(n.className)||/photograph|photo credit|CC BY|image credit/i.test(n.textContent))){const copy=n.cloneNode(true);copy.removeAttribute('style');copy.className='lc-sf-credit';inner.append(copy);}});
+    footer.append(ribbon,inner);
+    const style=el('style');style.id='lc-sponsor-footer-style';
+    style.textContent=`
+      footer[data-lc-sponsor-footer]{display:block!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important;border:0!important;border-top:4px solid #20a8b8!important;background:#0b2030!important;color:#f8fcfd!important;font:14px/1.45 Arial,Helvetica,sans-serif!important;box-sizing:border-box!important;text-align:left!important}
+      footer[data-lc-sponsor-footer] *{box-sizing:border-box}
+      footer[data-lc-sponsor-footer] a{color:inherit;text-decoration:none!important;overflow-wrap:anywhere}
+      footer[data-lc-sponsor-footer] a:hover{text-decoration:underline!important}
+      footer[data-lc-sponsor-footer] a:focus-visible,footer[data-lc-sponsor-footer] summary:focus-visible{outline:2px solid #f6cc8c;outline-offset:3px}
+      .lc-sf-ribbon{background:#edf4f2;color:#133344;border-bottom:1px solid #d0dbd9}
+      .lc-sf-ribbon-inner,.lc-sf-inner{width:min(1160px,100%);margin:0 auto;padding-left:24px;padding-right:24px}
+      .lc-sf-ribbon-inner{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-top:10px;padding-bottom:10px}
+      .lc-sf-intro{display:flex;align-items:center;flex-wrap:wrap;column-gap:12px;row-gap:2px;min-width:0}
+      .lc-sf-intro strong{font-size:12px;text-transform:uppercase;letter-spacing:.08em}
+      .lc-sf-desc{font-size:12px;color:#49636b}
+      footer[data-lc-sponsor-footer] .lc-sf-sponsor-btn{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;background:#173c4a;color:#fff!important;border-radius:5px;font-weight:700;font-size:13px;padding:9px 14px;min-height:36px}
+      .lc-sf-inner{padding-top:20px;padding-bottom:14px}
+      .lc-sf-split{display:grid;grid-template-columns:1fr .9fr;align-items:start;gap:28px}
+      .lc-sf-left,.lc-sf-right{min-width:0}
+      footer[data-lc-sponsor-footer] .lc-sf-brand{display:inline-block;color:#fff!important;font:700 clamp(24px,3vw,35px)/1.1 Georgia,serif;letter-spacing:-.035em}
+      .lc-sf-heart{color:#e04b5c;margin-left:3px}
+      footer[data-lc-sponsor-footer] .lc-sf-town{display:block;color:#89d5d4!important;font-size:12px;font-weight:600;margin-top:5px;line-height:1.5}
+      footer[data-lc-sponsor-footer] .lc-sf-nav{display:flex;flex-wrap:wrap;gap:4px 17px;position:static!important;background:none!important;border:0!important;padding:0!important;margin:12px 0 0!important;width:auto!important;max-width:none!important;min-height:0!important;box-shadow:none!important;font-size:13px;justify-content:flex-start}
+      footer[data-lc-sponsor-footer] .lc-sf-nav a{display:inline-flex;align-items:center;padding:4px 0;color:#f8fcfd!important;line-height:1.4}
+      .lc-sf-more{margin-top:3px;color:#b9d4d8;font-size:12px}
+      .lc-sf-more summary{cursor:pointer;font-weight:600;padding:5px 0;width:max-content;max-width:100%;color:#89d5d4}
+      .lc-sf-more-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(140px,100%),1fr));gap:13px;padding:10px 0 5px}
+      .lc-sf-group{display:grid;gap:4px;align-content:start}
+      .lc-sf-group strong{color:#89d5d4;font-size:12px}
+      footer[data-lc-sponsor-footer] .lc-sf-group a{color:#e1ebee;font-size:12px;line-height:1.4}
+      .lc-sf-right{border-left:1px solid #ffffff25;padding-left:24px}
+      .lc-sf-heading{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:#89d5d4}
+      .lc-sf-partners{display:flex;align-items:center;flex-wrap:wrap;gap:8px 17px;margin-top:9px}
+      .lc-sf-partners a{font-size:13px;font-weight:700;line-height:1.4}
+      .lc-sf-partners b{color:#fff}
+      footer[data-lc-sponsor-footer] .lc-sf-coffee{display:inline-flex;align-items:center;margin-top:12px;background:#ffffff0c;color:#f2d4a2!important;border:1px solid #d5ad756f;border-radius:5px;padding:7px 11px;font-size:13px;font-weight:700}
+      .lc-sf-bottom{border-top:1px solid #ffffff25;padding-top:10px;margin-top:15px;display:flex;justify-content:space-between;gap:8px 18px;align-items:center;flex-wrap:wrap}
+      .lc-sf-copy{font-size:12px;color:#bdd0d7}
+      .lc-sf-tag{font:700 16px/1.4 Georgia,serif;color:#f3f7f8}
+      footer[data-lc-sponsor-footer] .lc-sf-credit{margin:8px 0 0!important;font-size:11px!important;color:#bdd0d7;text-align:left!important}
+      @media(max-width:640px){
+        .lc-sf-ribbon-inner,.lc-sf-inner{padding-left:18px;padding-right:18px}
+        .lc-sf-ribbon-inner{align-items:center;gap:8px;padding-top:9px;padding-bottom:9px}
+        .lc-sf-intro{display:block}.lc-sf-intro strong{display:block;font-size:11px;letter-spacing:.04em}
+        .lc-sf-desc{display:none}
+        footer[data-lc-sponsor-footer] .lc-sf-sponsor-btn{font-size:12px;padding:8px 10px;min-height:44px;text-align:center;max-width:48%}
+        .lc-sf-inner{padding-top:17px;padding-bottom:15px}
+        .lc-sf-split{grid-template-columns:minmax(0,1fr);gap:12px}
+        footer[data-lc-sponsor-footer] .lc-sf-brand{font-size:clamp(24px,7.5vw,31px)}
+        footer[data-lc-sponsor-footer] .lc-sf-nav{gap:0 14px;margin-top:6px!important}
+        footer[data-lc-sponsor-footer] .lc-sf-nav a{min-height:36px;padding:6px 0}
+        .lc-sf-more summary{min-height:34px;padding:8px 0}
+        .lc-sf-right{border-left:0;border-top:1px solid #ffffff25;padding:13px 0 0}
+        .lc-sf-partners{gap:3px 14px;margin-top:6px}
+        .lc-sf-partners a{display:inline-flex;align-items:center;min-height:30px;font-size:12px}
+        footer[data-lc-sponsor-footer] .lc-sf-coffee{min-height:40px;margin-top:7px}
+        .lc-sf-bottom{margin-top:13px;gap:5px}.lc-sf-tag{font-size:15px}
+        footer[data-lc-sponsor-footer] .lc-sf-group a{display:block;min-height:32px;padding:5px 0}
+      }
+    `;
+    if(!document.getElementById(style.id))document.head.append(style);
+    old.replaceWith(footer);
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+})();
