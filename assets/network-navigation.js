@@ -514,3 +514,12 @@
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
+
+/* Loving Colorado network: red-heart browser favicon on every community page. */
+(function lovingColoradoRedHeartFavicon(){
+  if(!document.head)return;
+  const href='/favicon.svg?v=20261230-red-heart';
+  document.querySelectorAll('link[rel~="icon" i]').forEach(node=>node.remove());
+  const icon=document.createElement('link');
+  icon.rel='icon';icon.type='image/svg+xml';icon.href=href;icon.setAttribute('sizes','any');document.head.append(icon);
+})();
