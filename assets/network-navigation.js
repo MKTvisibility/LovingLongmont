@@ -364,7 +364,7 @@
     if(edition!=='Loving Colorado')townLink.append(document.createTextNode(' · A Loving Colorado community'));else townLink.textContent='Your statewide community network';
     const primary=el('nav','lc-sf-nav');primary.setAttribute('aria-label','Footer navigation');
     primary.append(link('Explore Colorado',root),from('Local Directory',/^(?:Browse All Businesses|All Categories|View All Categories|Businesses)$/,root+'businesses.html'),from('Events',/^Events$/,root+'events.html'),from('About',/^About$/,root+'about.html'),from('Contact',/^Contact$/,root+'contact.html'),from('Claim Your Listing',/^Claim (?:or Add )?Your Business$/,'https://mktvisibility.com/claim-your-business.html'),from('Site Map',/^Site Map$/,root+'site-map.html'));
-    left.append(brand,townLink,el('div','lc-sf-tag','When local businesses thrive, Colorado thrives.'));right.append(primary);
+    left.append(brand,townLink);right.append(primary);
     const more=el('details','lc-sf-more');const summary=el('summary','','More local links');more.append(summary);
     const moreGrid=el('div','lc-sf-more-grid');
     Array.from(nav.children).forEach(group=>{
@@ -375,7 +375,7 @@
       moreGrid.append(col);
     });
     more.append(moreGrid);
-    const partnerStrip=el('div','lc-sf-partner-strip');partnerStrip.append(el('div','lc-sf-heading','Creative partners'));
+    const partnerStrip=el('div','lc-sf-partner-strip');partnerStrip.append(el('div','lc-sf-tag','When local businesses thrive, Colorado thrives.'));
     const partners=el('div','lc-sf-partners');
     [
       ['MKT VISIBILITY','https://mktvisibility.com/','#a2cd77'],
@@ -491,6 +491,19 @@
         footer[data-lc-sponsor-footer] .lc-sf-partners a{font-size:12px!important;min-height:24px!important;display:inline-flex!important;align-items:center!important}
         footer[data-lc-sponsor-footer] .lc-sf-bottom{gap:8px!important;margin-top:10px!important;align-items:flex-start!important}
         footer[data-lc-sponsor-footer] .lc-sf-sponsor-link{min-height:28px!important}
+      }
+
+      /* Compact footer refinements: one-row desktop navigation and mission above partners. */
+      @media(min-width:1000px){
+        footer[data-lc-sponsor-footer] .lc-sf-split{grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr)!important;gap:14px!important}
+        footer[data-lc-sponsor-footer] .lc-sf-nav{gap:4px 13px!important}
+        footer[data-lc-sponsor-footer] .lc-sf-nav a{white-space:nowrap!important}
+      }
+      footer[data-lc-sponsor-footer] .lc-sf-partner-strip{margin-top:12px!important;padding-top:10px!important}
+      footer[data-lc-sponsor-footer] .lc-sf-partner-strip .lc-sf-tag{margin:0!important}
+      footer[data-lc-sponsor-footer] .lc-sf-partners{margin-top:8px!important}
+      @media(max-width:640px){
+        footer[data-lc-sponsor-footer] .lc-sf-partner-strip{margin-top:11px!important;padding-top:10px!important}
       }
     `;
     if(!document.getElementById(style.id))document.head.append(style);
