@@ -243,7 +243,7 @@ def transform(source,path,site,town_ids):
     masts=[n for n in nodes if n.tag in {'section','div'} and n.classes & MASTS and n.end]
     # A full-width bespoke profile hero replaces the generic community masthead.
     # Ordinary profile photos, logos, inline videos and introductions do not qualify.
-    custom_classes={'skunk-concert-hero':'custom-concert','motp-showcase':'custom-video','book-hero':'custom-book','ms-book-hero':'custom-book'}
+    custom_classes={'skunk-concert-hero':'custom-concert','motp-showcase':'custom-video','book-hero':'custom-book','ms-book-hero':'custom-book','corhs-hero':'custom-video'}
     custom=first(nodes,lambda n:n.tag=='section' and n.end and bool(n.classes & custom_classes.keys()))
     if custom:
         custom_theme=next(custom_classes[k] for k in custom_classes if k in custom.classes)
