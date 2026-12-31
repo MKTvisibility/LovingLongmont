@@ -185,7 +185,7 @@
   const mast=document.querySelector('.mkt-network-community-mast,.community-mast,.ll-live-banner,.mkt-makers-header');
   if(!mast||mast.hidden||mast.getAttribute('aria-hidden')==='true'||!Array.from(mast.querySelectorAll('img,svg image')).some(node=>!node.closest('.mkt-mast-brand,.community-mast-brand,.colorado-communities-brand')))return;
   window.__lcSupportLocalLoader=true;
-  const script=document.createElement('script');script.src=new URL('headers/lc-support-local.js?v=20261230-approved',source).href;document.head.append(script);
+  const script=document.createElement('script');script.src=new URL('headers/lc-support-local.js?v=20261230-hdphotos',source).href;document.head.append(script);
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
