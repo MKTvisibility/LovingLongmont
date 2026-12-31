@@ -336,7 +336,7 @@
 })();
 
 
-/* Shared LovingColorado.org Sponsor-ready footer — approved December 30, 2026. */
+/* Shared LovingColorado.org compact footer — reference-matched December 30, 2026. */
 (function lovingColoradoSponsorFooter(){
   'use strict';
   function init(){
@@ -359,12 +359,12 @@
     intro.append(el('strong','','Support Colorado communities'),el('span','lc-sf-desc','Statewide & local sponsorship opportunities'));
     ribbonInner.append(intro,link('Become a sponsor',root+'contact.html','lc-sf-sponsor-btn'));ribbon.append(ribbonInner);
     const inner=el('div','lc-sf-inner'),split=el('div','lc-sf-split'),left=el('div','lc-sf-left'),right=el('div','lc-sf-right');
-    const brand=link('LovingColorado.org',root,'lc-sf-brand');const heart=el('span','lc-sf-heart','♥');heart.setAttribute('aria-hidden','true');brand.append(heart);
+    const brand=link('LovingColorado.org',root,'lc-sf-brand');const heart=el('span','lc-sf-heart','♥');heart.setAttribute('aria-hidden','true');brand.append(heart);const flag=el('span','lc-sf-flag');flag.setAttribute('role','img');flag.setAttribute('aria-label','Colorado flag');brand.append(flag);
     const townLink=from(edition,/^Home$/,root);townLink.className='lc-sf-town';
-    if(edition!=='Loving Colorado')townLink.append(document.createTextNode(' · Local edition'));else townLink.textContent='Your statewide community network';
+    if(edition!=='Loving Colorado')townLink.append(document.createTextNode(' · A Loving Colorado community'));else townLink.textContent='Your statewide community network';
     const primary=el('nav','lc-sf-nav');primary.setAttribute('aria-label','Footer navigation');
-    primary.append(link('All Towns',root+'towns.html'),from('Directory',/^(?:Browse All Businesses|All Categories|View All Categories|Businesses)$/,root+'businesses.html'),from('Events',/^Events$/,root+'events.html'),from('About',/^About$/,root+'about.html'),from('Contact',/^Contact$/,root+'contact.html'),from('Claim Your Listing',/^Claim (?:or Add )?Your Business$/,'https://mktvisibility.com/claim-your-business.html'),from('Site Map',/^Site Map$/,root+'site-map.html'));
-    left.append(brand,townLink,primary);
+    primary.append(link('Explore Colorado',root),from('Local Directory',/^(?:Browse All Businesses|All Categories|View All Categories|Businesses)$/,root+'businesses.html'),from('Events',/^Events$/,root+'events.html'),from('About',/^About$/,root+'about.html'),from('Contact',/^Contact$/,root+'contact.html'),from('Claim Your Listing',/^Claim (?:or Add )?Your Business$/,'https://mktvisibility.com/claim-your-business.html'),from('Site Map',/^Site Map$/,root+'site-map.html'));
+    left.append(brand,townLink,el('div','lc-sf-tag','When local businesses thrive, Colorado thrives.'));right.append(primary);
     const more=el('details','lc-sf-more');const summary=el('summary','','More local links');more.append(summary);
     const moreGrid=el('div','lc-sf-more-grid');
     Array.from(nav.children).forEach(group=>{
@@ -374,8 +374,8 @@
       groupLinks.forEach(a=>col.append(link(norm(a.textContent),a.href)));
       moreGrid.append(col);
     });
-    more.append(moreGrid);if(moreGrid.children.length)left.append(more);
-    right.append(el('div','lc-sf-heading','Our creative partners'));
+    more.append(moreGrid);
+    const partnerStrip=el('div','lc-sf-partner-strip');partnerStrip.append(el('div','lc-sf-heading','Creative partners'));
     const partners=el('div','lc-sf-partners');
     [
       ['MKT VISIBILITY','https://mktvisibility.com/','#a2cd77'],
@@ -386,16 +386,16 @@
     ].forEach(([name,url,color],i)=>{
       const a=link(name,url);a.style.color=color;if(i===0){a.replaceChildren(el('b','','MKT '),document.createTextNode('VISIBILITY'));}partners.append(a);
     });
-    right.append(partners);
+    partnerStrip.append(partners);
     const coffee=old.querySelector('a[aria-label*="Buy Us a Coffee"],a.coffee,a.mkt-coffee-support,.mkt-coffee-support a');
     right.append(link('☕ Buy Us a Coffee',coffee?.href||'https://square.link/u/XkYtV3yn','lc-sf-coffee'));
     split.append(left,right);
     const bottom=el('div','lc-sf-bottom');
-    bottom.append(el('span','lc-sf-copy','© '+new Date().getFullYear()+' LovingColorado.org'),el('span','lc-sf-tag','When local businesses thrive, Colorado thrives.'));
-    inner.append(split,bottom);
+    const copyright=el('span','lc-sf-copy','© '+new Date().getFullYear()+' LovingColorado.org · Powered by ');copyright.append(link('MKT Visibility','https://mktvisibility.com/'));bottom.append(copyright,link('Become a sponsor',root+'contact.html','lc-sf-sponsor-link'));
+    inner.append(split,partnerStrip,bottom);
     // Preserve existing photograph/asset attribution and other legal credit paragraphs.
     old.querySelectorAll('p').forEach(n=>{if(!/^(?:©|Copyright\b|When local businesses thrive)/i.test(norm(n.textContent))&&(/credit|attribution/i.test(n.className)||/photograph|photo credit|CC BY|image credit/i.test(n.textContent))){const copy=n.cloneNode(true);copy.removeAttribute('style');copy.className='lc-sf-credit';inner.append(copy);}});
-    footer.append(ribbon,inner);
+    footer.append(inner);
     const style=el('style');style.id='lc-sponsor-footer-style';
     style.textContent=`
       footer[data-lc-sponsor-footer]{display:block!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important;border:0!important;border-top:4px solid #20a8b8!important;background:#0b2030!important;color:#f8fcfd!important;font:14px/1.45 Arial,Helvetica,sans-serif!important;box-sizing:border-box!important;text-align:left!important}
@@ -452,6 +452,45 @@
         footer[data-lc-sponsor-footer] .lc-sf-coffee{min-height:40px;margin-top:7px}
         .lc-sf-bottom{margin-top:13px;gap:5px}.lc-sf-tag{font-size:15px}
         footer[data-lc-sponsor-footer] .lc-sf-group a{display:block;min-height:32px;padding:5px 0}
+      }
+
+      /* Match the compact reference with one navy canvas and no separate ribbon. */
+      footer[data-lc-sponsor-footer] .lc-sf-inner{width:min(1160px,100%)!important;max-width:1160px!important;padding:18px 24px 12px!important;margin:0 auto!important}
+      footer[data-lc-sponsor-footer] .lc-sf-split{display:grid!important;grid-template-columns:1.1fr .9fr!important;gap:18px!important;align-items:start!important;margin:0!important;padding:0!important}
+      footer[data-lc-sponsor-footer] .lc-sf-left,footer[data-lc-sponsor-footer] .lc-sf-right{display:block!important;border:0!important;margin:0!important;padding:0!important;min-width:0}
+      footer[data-lc-sponsor-footer] .lc-sf-brand{font:700 clamp(25px,3vw,35px)/1.08 Georgia,serif!important;letter-spacing:-.035em!important;margin:0!important;padding:0!important}
+      footer[data-lc-sponsor-footer] .lc-sf-heart{margin:0 3px 0 1px;color:#db354a}
+      .lc-sf-flag{display:inline-block;width:23px;height:14px;position:relative;vertical-align:4px;margin-left:3px;background:linear-gradient(to bottom,#17497a 0 33%,#fff 33% 67%,#17497a 67%);border-radius:2px}
+      .lc-sf-flag::before{content:"";position:absolute;left:7px;top:2px;width:10px;height:10px;background:#c91b33;border-radius:50%}
+      .lc-sf-flag::after{content:"";position:absolute;left:10px;top:5px;width:5px;height:5px;background:#fbc739;border-radius:50%}
+      footer[data-lc-sponsor-footer] .lc-sf-town{font-size:13px!important;line-height:1.4!important;margin:6px 0 0!important;padding:0!important}
+      footer[data-lc-sponsor-footer] .lc-sf-tag{display:block!important;font:700 17px/1.4 Georgia,serif!important;margin:10px 0 0!important;padding:0!important;color:#f3f7f8}
+      footer[data-lc-sponsor-footer] .lc-sf-right{text-align:right!important}
+      footer[data-lc-sponsor-footer] .lc-sf-nav{margin:0!important;display:flex!important;justify-content:flex-end!important;gap:4px 16px!important;flex-wrap:wrap!important;align-items:center!important}
+      footer[data-lc-sponsor-footer] .lc-sf-nav a{font-size:13px!important;font-weight:500!important;margin:0!important;padding:3px 0!important;line-height:1.35!important;min-height:0!important}
+      footer[data-lc-sponsor-footer] .lc-sf-coffee{margin:10px 0 0!important;padding:6px 11px!important;font-size:13px!important;min-height:0!important}
+      footer[data-lc-sponsor-footer] .lc-sf-partner-strip{border-top:1px solid #ffffff25;margin:16px 0 0!important;padding:11px 0 0!important;display:block!important;text-align:left!important}
+      footer[data-lc-sponsor-footer] .lc-sf-heading{font-size:12px!important;letter-spacing:.1em!important;margin:0!important;padding:0!important}
+      footer[data-lc-sponsor-footer] .lc-sf-partners{display:flex!important;justify-content:flex-start!important;align-items:center!important;flex-wrap:wrap!important;gap:8px 18px!important;margin:10px 0 0!important;padding:0!important}
+      footer[data-lc-sponsor-footer] .lc-sf-partners a{display:inline-block!important;min-height:0!important;font-size:13px!important;line-height:1.35!important;margin:0!important;padding:0!important}
+      footer[data-lc-sponsor-footer] .lc-sf-bottom{display:flex!important;justify-content:space-between!important;align-items:center!important;border-top:1px solid #ffffff25;margin:15px 0 0!important;padding:10px 0 0!important}
+      footer[data-lc-sponsor-footer] .lc-sf-copy{font-size:12px!important;font-weight:400!important}
+      footer[data-lc-sponsor-footer] .lc-sf-sponsor-link{color:#89d5d4!important;font-size:13px!important;font-weight:700!important;margin:0!important;padding:0!important}
+      @media(max-width:640px){
+        footer[data-lc-sponsor-footer] .lc-sf-inner{padding:16px 17px 13px!important}
+        footer[data-lc-sponsor-footer] .lc-sf-split{grid-template-columns:minmax(0,1fr)!important;gap:12px!important}
+        footer[data-lc-sponsor-footer] .lc-sf-brand{font-size:clamp(24px,7.1vw,31px)!important}
+        footer[data-lc-sponsor-footer] .lc-sf-town{font-size:12px!important}
+        footer[data-lc-sponsor-footer] .lc-sf-tag{font-size:16px!important;margin-top:8px!important}
+        footer[data-lc-sponsor-footer] .lc-sf-right{text-align:left!important}
+        footer[data-lc-sponsor-footer] .lc-sf-nav{justify-content:flex-start!important;gap:0 14px!important}
+        footer[data-lc-sponsor-footer] .lc-sf-nav a{min-height:34px!important;padding:7px 0!important}
+        footer[data-lc-sponsor-footer] .lc-sf-coffee{min-height:40px!important;margin-top:5px!important}
+        footer[data-lc-sponsor-footer] .lc-sf-partner-strip{margin-top:13px!important;padding-top:10px!important}
+        footer[data-lc-sponsor-footer] .lc-sf-partners{gap:8px 15px!important}
+        footer[data-lc-sponsor-footer] .lc-sf-partners a{font-size:12px!important;min-height:24px!important;display:inline-flex!important;align-items:center!important}
+        footer[data-lc-sponsor-footer] .lc-sf-bottom{gap:8px!important;margin-top:10px!important;align-items:flex-start!important}
+        footer[data-lc-sponsor-footer] .lc-sf-sponsor-link{min-height:28px!important}
       }
     `;
     if(!document.getElementById(style.id))document.head.append(style);
