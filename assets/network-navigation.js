@@ -523,3 +523,37 @@
   const icon=document.createElement('link');
   icon.rel='icon';icon.type='image/svg+xml';icon.href=href;icon.setAttribute('sizes','any');document.head.append(icon);
 })();
+
+/* Town mug catalog — exact products verified against the Printify pop-up shop, 2026-12-30. */
+(function lovingColoradoTownMugDisplay(){
+  'use strict';
+  const catalog={"estes park":"https://mkt-colorado.printify.me/product/35046431","longmont":"https://mkt-colorado.printify.me/product/35019048","breckenridge":"https://mkt-colorado.printify.me/product/34670191","morrison":"https://mkt-colorado.printify.me/product/35019450","akron":"https://mkt-colorado.printify.me/product/32740779","alamosa":"https://mkt-colorado.printify.me/product/32741537","allenspark":"https://mkt-colorado.printify.me/product/32755237","alma":"https://mkt-colorado.printify.me/product/32776309","almont":"https://mkt-colorado.printify.me/product/32783024","antonito":"https://mkt-colorado.printify.me/product/32799411","arapahoe basin":"https://mkt-colorado.printify.me/product/32806764","arvada":"https://mkt-colorado.printify.me/product/32811787","aspen":"https://mkt-colorado.printify.me/product/34600719","atwood":"https://mkt-colorado.printify.me/product/34601055","ault":"https://mkt-colorado.printify.me/product/34602568","aurora":"https://mkt-colorado.printify.me/product/34603382","avon":"https://mkt-colorado.printify.me/product/34603882","bailey":"https://mkt-colorado.printify.me/product/34605605","basalt":"https://mkt-colorado.printify.me/product/34608381","battlement mesa":"https://mkt-colorado.printify.me/product/34609030","bayfield":"https://mkt-colorado.printify.me/product/34609506","beaver creek":"https://mkt-colorado.printify.me/product/34609795","bellvue":"https://mkt-colorado.printify.me/product/34610010","bennett":"https://mkt-colorado.printify.me/product/34612141","berthoud":"https://mkt-colorado.printify.me/product/34612457","beulah":"https://mkt-colorado.printify.me/product/34612918","black hawk":"https://mkt-colorado.printify.me/product/34613520","blanca":"https://mkt-colorado.printify.me/product/34617845","bond":"https://mkt-colorado.printify.me/product/34618110","boulder":"https://mkt-colorado.printify.me/product/34620462","bow mar":"https://mkt-colorado.printify.me/product/34620776","brighton":"https://mkt-colorado.printify.me/product/34670488","castle rock":"https://mkt-colorado.printify.me/product/35018592","elizabeth":"https://mkt-colorado.printify.me/product/35018717","kiowa":"https://mkt-colorado.printify.me/product/35018970","agate":"https://mkt-colorado.printify.me/product/36162837"};
+  const storeUrl='https://loving-colorado-shop-preview.mskolyak.chatgpt.site/';
+  function setLink(a,href){if(!a)return;a.href=href;a.target='_blank';a.rel='noopener noreferrer';}
+  function init(){
+    document.querySelectorAll('main.te-home .te-shop, main .lc-town-mug').forEach(section=>{
+      const headline=section.querySelector('h2');if(!headline)return;
+      const town=headline.textContent.trim().replace(/^Give a little\s+/i,'').trim();if(!town)return;
+      const key=town.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+      const product=catalog[key],photo=section.querySelector(':scope > a'),actions=section.querySelector('.te-buttons');
+      if(!photo||!actions)return;
+      const primary=actions.querySelector('a:not(.te-outline)'),secondary=actions.querySelector('a.te-outline');
+      const hasImage=!!photo.querySelector('img');
+      if(product){
+        setLink(photo,product);setLink(primary,product);
+        const label='Buy this '+town+' mug';
+        if(photo.hasAttribute('aria-label'))photo.setAttribute('aria-label',label);
+        if(primary)primary.textContent=label;
+        const note=section.querySelector(':scope > div > small');if(note&&!note.querySelector('a'))note.textContent='Secure checkout through Printify.';
+        const ey=section.querySelector('.te-ey');if(ey)ey.textContent=town+' collection · 15 oz ceramic mug';
+        const desc=section.querySelector(':scope > div > p');
+        if(desc&&desc.textContent.trim().length<65&&!desc.classList.contains('denver-art-credit'))desc.textContent='Bring a little '+town+' home with a colorful, town-inspired ceramic coffee mug. A cheerful way to start the day, a keepsake from a Colorado adventure, or a thoughtful gift for someone who loves this community.';
+      }else{
+        const request=[photo,primary].find(a=>a&&a.href.includes('tally.so/r/Eq0Vpl'));
+        if(request){const url=request.href;setLink(photo,url);setLink(primary,url);const label=hasImage?'Request this '+town+' mug':'Request a custom '+town+' mug';if(primary)primary.textContent=label;if(photo.hasAttribute('aria-label'))photo.setAttribute('aria-label',label);}
+      }
+      setLink(secondary,storeUrl);if(secondary)secondary.textContent='Explore Loving Colorado Shop';
+    });
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+})();
