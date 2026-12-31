@@ -88,7 +88,7 @@
     // Loving Longmont uses the same compact navigation and Creative Partners layout as Loving Colorado.
     if(current==='longmont'){
       const emblem=header.querySelector('.lln-wordmark .lln-heart');
-      if(emblem)emblem.textContent='★';
+      if(emblem)emblem.textContent='♥';
       const nav=header.querySelector('.lln-main');
       if(nav){
         for(const a of nav.querySelectorAll(':scope > a')){
@@ -329,6 +329,8 @@
     const brandGroup=document.createElement('div');brandGroup.className='lc-editorial-brand';
     const tools=document.createElement('div');tools.className='lc-editorial-tools';
     row.insertBefore(brandGroup,town);brandGroup.append(brand,town);
+    // Community wordmark only — leave business profile status stars unchanged.
+    town.querySelectorAll('.lln-heart,.heart').forEach(mark=>{mark.textContent='♥';mark.setAttribute('aria-hidden','true');});
     brandGroup.querySelector('.mkt-network-brand-tagline')?.setAttribute('hidden','');
     if(search)search.classList.add('lc-editorial-search');
     if(utility){utility.classList.add('lc-editorial-utility');tools.append(utility);}
@@ -349,7 +351,7 @@
     header.lln-header[data-lc-editorial] .mkt-network-brand-visibility{color:#507a37!important;font:inherit!important}
     header.lln-header[data-lc-editorial] .mkt-network-brand-tagline{display:none!important}
     header.lln-header[data-lc-editorial] .lc-editorial-brand :is(.lln-brand,.lln-wordmark,.wordmark){font:700 clamp(25px,2.65vw,38px)/1.06 Georgia,'Times New Roman',serif!important;letter-spacing:-.025em!important;color:var(--editorial-ink)!important;white-space:normal!important;text-decoration:none!important;max-width:100%;margin:0!important;padding:0!important}
-    header.lln-header[data-lc-editorial] .lc-editorial-brand :is(.lln-heart,.heart){color:#b82c36!important;margin-left:5px;font-size:.78em}
+    header.lln-header[data-lc-editorial] .lc-editorial-brand :is(.lln-heart,.heart){color:#c8101e!important;margin-left:5px;font-size:.78em}
     header.lln-header[data-lc-editorial] .lc-editorial-search{display:flex!important;position:relative!important;width:100%!important;min-width:0!important;max-width:300px!important;border:1px solid #bcc8cc!important;border-radius:22px!important;background:#fff!important;box-shadow:none!important;margin:0!important;padding:0!important;overflow:visible!important;align-items:stretch;order:0!important}
     header.lln-header[data-lc-editorial] .lc-editorial-search input{flex:1;width:0!important;min-width:0!important;max-width:none!important;border:0!important;background:transparent!important;border-radius:22px 0 0 22px!important;padding:9px 13px!important;margin:0!important;font:14px/1.3 Arial,Helvetica,sans-serif!important;color:var(--editorial-ink)!important;box-shadow:none!important}
     header.lln-header[data-lc-editorial] .lc-editorial-search button{flex-shrink:0;min-height:38px!important;min-width:0!important;padding:8px 13px!important;border:0!important;border-left:1px solid var(--editorial-line)!important;border-radius:0 22px 22px 0!important;background:#edf3f3!important;color:var(--editorial-ink)!important;font:700 13px/1.25 Arial,Helvetica,sans-serif!important;margin:0!important;cursor:pointer}
