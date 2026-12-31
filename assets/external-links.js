@@ -170,10 +170,10 @@
     const input=form.querySelector('input[name="q"]');
     if(!input)return;
     form.action=endpoint; form.method='get';
-    input.placeholder='Search all websites';
+    input.placeholder='Search All Towns';
     const label=form.querySelector('label');
-    if(label)label.textContent='Search all websites';
-    input.setAttribute('aria-label','Search all websites');
+    if(label)label.textContent='Search All Towns';
+    input.setAttribute('aria-label','Search All Towns');
   }
   function init(){document.querySelectorAll(selector).forEach(normalize)}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
@@ -191,7 +191,7 @@
     const out=form.querySelector('.results');if(!out)return;
     e.stopImmediatePropagation();out.replaceChildren();
     const q=input.value.trim();if(!q)return;
-    const a=document.createElement('a');a.href=searchUrl(q);a.textContent='Search all websites for “'+q+'”';
+    const a=document.createElement('a');a.href=searchUrl(q);a.textContent='Search All Towns for “'+q+'”';
     // A search submission is navigation, not an outbound result link.
     a.setAttribute('data-open-same-tab','');out.append(a);
   },true);
