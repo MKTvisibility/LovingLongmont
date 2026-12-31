@@ -69,3 +69,5 @@ Append short, dated public-safe summaries of meaningful changes. Include relevan
 ## 2026-12-30 — Colorado Reptile Humane Society nonprofit showcase
 - Published an owner-reviewed full-bleed responsive showcase with a habitat-inspired background, inline 60-second promotional video, and direct links to adoption, volunteering, donations and injured-wildlife guidance. Retained existing contact information, story, attribution, canonical URL and network navigation; added video indicators to the profile and relevant directory entries.
 - Verified static HTML, video encoding, duration, poster and all media blob hashes. Full desktop/mobile browser playback remains to be checked after deployment.
+
+- 2026-12-30 — Consolidated the TinkerMill Spotlight story into its confirmed business profile, with source links, current electronics/contact details and removal of expired December events. Removed the extra title star; confirmation remains in directory lists.
