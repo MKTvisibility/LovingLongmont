@@ -557,3 +557,18 @@
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
+
+/* Shared town wordmark emblem: same Colorado flag-heart as the statewide banner and footer.
+   Cap-height sizing preserves the existing town name line box on desktop and mobile. */
+(function lovingColoradoTownWordmarkHeart(){
+  function init(){
+    if(/\/(?:archive|archives|design-draft|backup|backups)(?:\/|$)/i.test(location.pathname))return;
+    const marks=document.querySelectorAll('header.lln-header :is(.lln-brand,.lln-wordmark,.wordmark) :is(.lln-heart,.heart)');
+    if(!marks.length)return;
+    const style=document.createElement('style');style.id='lc-town-wordmark-heart-style';
+    style.textContent=`header.lln-header :is(.lln-brand,.lln-wordmark,.wordmark) .lc-town-flag-heart{display:inline-block!important;box-sizing:content-box!important;font-size:inherit!important;line-height:0!important;width:.82em!important;height:.78em!important;width:1.15cap!important;height:1.10cap!important;vertical-align:baseline!important;margin:0 0 0 5px!important;padding:0!important;border:0!important;background:transparent url('/assets/colorado-flag-heart.svg?v=20261231') center/contain no-repeat!important;flex:none;overflow:hidden!important}`;
+    if(!document.getElementById(style.id))document.head.append(style);
+    marks.forEach(mark=>{mark.classList.add('lc-town-flag-heart');mark.textContent='';mark.setAttribute('aria-hidden','true');});
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+})();
