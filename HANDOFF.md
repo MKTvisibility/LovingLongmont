@@ -71,3 +71,5 @@ Restored confirmed profile indicators, owner-supplied farm description and visit
 2027-01-01 — Favicon-only change: existing approved flag-heart artwork reused as SVG and raster ICO; shared navigation selects the versioned icon and fallback. Main entry pages explicitly declare both. Verify published icons after deployment and browser cache refresh.
 
 2027-01-01 — Upgraded video profiles use the custom video scene immediately after navigation. Removed Longmont Humane Society's generic masthead; existing Longmont Public Media and Colorado Reptile Humane Society scenes retained. Updated masthead audit and instructions to preserve video-first structure. Confirm live deployment and responsive presentation after publication.
+
+2027-01-01 — Applied approved television-frame spotlight treatment to the Loving Longmont homepage business/community montage. Preserved the original source, autoplay/muted/loop/controls, original player-card footprint, and surrounding layout. Added original illustrative community-room backdrop and reusable scoped TV mount CSS. Other promotional videos unchanged. Verify desktop and mobile after publication.

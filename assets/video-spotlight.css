@@ -1,0 +1,14 @@
+/* Approved television-style homepage video spotlights. The existing card owns its dimensions. */
+.lc-tv-backdrop.lc-tv-backdrop{position:relative;min-width:0;overflow:hidden;background-color:#37261e;background-image:var(--lc-tv-art,none);background-position:center;background-size:cover;background-repeat:no-repeat}
+.lc-tv-mount{position:absolute;inset:0;box-sizing:border-box;display:grid;place-items:center;container-type:size;padding:clamp(8px,1.2vw,15px) clamp(20px,5vw,72px) clamp(18px,3vw,42px);min-width:0;min-height:0}
+.lc-tv-set{position:relative;box-sizing:border-box;aspect-ratio:16/9;width:90%;max-width:100%;max-height:100%;min-width:0;min-height:0;overflow:hidden;border:clamp(4px,.5vw,7px) solid #211c1a;border-bottom-width:clamp(6px,.7vw,9px);border-radius:5px;background:#0c0c0c;box-shadow:0 4px 0 #140d0b,0 10px 12px -3px #190b07e0,0 22px 22px -9px #170a07b3}
+@supports(width:1cqh){.lc-tv-set{width:min(100%,177.777cqh)}}
+.lc-tv-set>video,.lc-tv-set>iframe{position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;margin:0!important;padding:0!important;object-fit:contain!important;object-position:center!important;aspect-ratio:auto!important;border:0!important;border-radius:0!important;background:#0c0c0c!important}
+.lc-tv-set>.guide-video-end,.lc-tv-set>.te-estes-video-end{position:absolute;inset:0;z-index:2}
+.lc-tv-set>.guide-video-end[hidden],.lc-tv-set>.te-estes-video-end[hidden]{display:none!important}
+.lc-tv-state .lc-tv-mount{padding-bottom:clamp(35px,3.8vw,52px)}
+.lc-tv-state .guide-video-caption{top:auto;bottom:0;left:0;right:0;box-sizing:border-box;background:#2e1813ef;color:#fff4dc!important;white-space:normal;font:700 clamp(12px,1.05vw,14px)/1.35 Arial,sans-serif;padding:7px 13px}
+.lc-tv-longmont.lc-tv-backdrop{display:block!important}
+.lc-tv-longmont::before{content:"";display:block;width:100%;aspect-ratio:16/9}
+@media(max-width:900px){.lc-tv-state::before{content:"";display:block;width:100%;aspect-ratio:953/574}}
+@media(max-width:650px){.lc-tv-mount{padding:8px 20px 18px}.lc-tv-state .lc-tv-mount{padding-bottom:33px}.lc-tv-state .guide-video-caption{padding:6px 9px;font-size:12px}}
