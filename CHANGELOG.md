@@ -78,3 +78,5 @@ Append short, dated public-safe summaries of meaningful changes. Include relevan
 2026-12-31 — Standardized the LovingColorado.org support-local masthead and footer on the same approved red-heart/Colorado-flag emblem. Correctly proportioned red C with an unbroken gold disk, no arrow; Georgia white wordmark and spacing. Preserved the slogan, photos, responsive banner layout and footer links. Both scripts passed JavaScript syntax validation.
 
 2026-12-31 — Town navigation wordmarks now use the approved Colorado flag-heart vector already used in the statewide banner/footer. Cap-height-aware sizing keeps the emblem slightly shorter than capitals without growing the existing line box. Business/video indicators are unchanged.
+
+2026-12-31 — Removed the duplicate flag-heart from the statewide support-local photo banner only. The white LovingColorado.org wordmark, slogan, imagery and layout remain; town-name and footer hearts are unchanged.
