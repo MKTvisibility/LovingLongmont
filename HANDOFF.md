@@ -63,3 +63,5 @@ Restored confirmed profile indicators, owner-supplied farm description and visit
 2026-12-31 — Shared navigation adds the corrected flag-heart to town-name heart spans after editorial navigation initializes. CSS uses cap sizing with em fallback and the existing local SVG; script syntax checked. Verify published desktop/mobile header without line-height changes.
 
 2026-12-31 — Removed the support-local masthead emblem in `assets/headers/lc-support-local.js` and bumped the shared loader cache version. Existing town-name and footer flag-hearts preserved. Both scripts syntax-checked; live deployment to verify.
+
+2026-12-31 — Updated `assets/headers/lc-support-local.js` and `assets/network-navigation.js` for the approved bold editorial masthead and cache version. Both JavaScript files passed syntax validation. First public check showed cached previous version; verify deployed mobile/desktop masthead and unchanged photos after propagation.
