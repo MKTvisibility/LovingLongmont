@@ -54,3 +54,6 @@ Restored confirmed profile indicators, owner-supplied farm description and visit
 - Verified static HTML, video encoding, duration, poster and all media blob hashes. Full desktop/mobile browser playback remains to be checked after deployment.
 
 - 2026-12-30 — `tinkermill.html` now contains the complete makerspace story, based on its existing Spotlight and official About/FAQ/Startups pages. Existing gallery, contacts and responsive profile layout preserved; source checked, live visual verification pending.
+
+## 2026-12-31 — Footer identity
+- Shared public footer now uses the approved flag-heart vector and wider spacing in `assets/network-navigation.js`. No header, favicon, navigation or archived-page changes. JavaScript syntax checked. Check the deployed footer on desktop and mobile; existing shared-footer eligibility rules remain unchanged.

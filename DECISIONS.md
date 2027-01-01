@@ -29,3 +29,6 @@ Public, durable technical decisions only. For each new entry record date, decisi
 
 ## 2026-12-29 — Compact business-profile flow
 - Standard profiles: place the first descriptive story section immediately after the introduction, using the available left-hand space beside the right photo/contact rail. Later story sections, gallery-wide captions and media span the full content width. Eliminate empty paragraphs, unnecessary hard line breaks in ordinary prose and blank media placeholders; preserve meaningful address lines, accessibility, owner-approved images and custom/upgraded video or book designs. Do not publish opening hours.
+
+## 2026-12-31 — Approved Colorado flag heart footer identity
+- Keep the white Georgia-style LovingColorado.org wordmark on navy with additional spacing before the red heart. The heart has a blue–white–blue Colorado flag band across its center, a right-opening red C around a complete gold disk, and red top and bottom. The inline vector in `assets/network-navigation.js` is the approved reference for future logo exploration; do not change header or favicon without approval.

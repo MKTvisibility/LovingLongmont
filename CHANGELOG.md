@@ -71,3 +71,6 @@ Append short, dated public-safe summaries of meaningful changes. Include relevan
 - Verified static HTML, video encoding, duration, poster and all media blob hashes. Full desktop/mobile browser playback remains to be checked after deployment.
 
 - 2026-12-30 — Consolidated the TinkerMill Spotlight story into its confirmed business profile, with source links, current electronics/contact details and removal of expired December events. Removed the extra title star; confirmation remains in directory lists.
+
+## 2026-12-31 — Shared footer logo
+- Replaced the separate red heart and Colorado flag in `assets/network-navigation.js` with the approved combined vector emblem and added wordmark spacing; retained footer links, slogan, partners and responsive layout. JavaScript syntax checked; published visual verification pending.

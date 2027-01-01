@@ -359,7 +359,12 @@
     intro.append(el('strong','','Support Colorado communities'),el('span','lc-sf-desc','Statewide & local sponsorship opportunities'));
     ribbonInner.append(intro,link('Become a sponsor',root+'contact.html','lc-sf-sponsor-btn'));ribbon.append(ribbonInner);
     const inner=el('div','lc-sf-inner'),split=el('div','lc-sf-split'),left=el('div','lc-sf-left'),right=el('div','lc-sf-right');
-    const brand=link('LovingColorado.org',root,'lc-sf-brand');const heart=el('span','lc-sf-heart','♥');heart.setAttribute('aria-hidden','true');brand.append(heart);const flag=el('span','lc-sf-flag');flag.setAttribute('role','img');flag.setAttribute('aria-label','Colorado flag');brand.append(flag);
+    const brand=link('LovingColorado.org',root,'lc-sf-brand');
+    // Approved footer emblem: red heart with the Colorado flag across its center.
+    const heart=document.createElementNS('http://www.w3.org/2000/svg','svg');
+    heart.setAttribute('class','lc-sf-heart');heart.setAttribute('viewBox','468 0 84 80');heart.setAttribute('aria-hidden','true');heart.setAttribute('focusable','false');
+    heart.innerHTML='<defs><clipPath id="lc-sf-heart-clip"><path d="M510 77 C500 68 468 47 468 27 C468 7 495 1 510 20 C525 1 552 7 552 27 C552 47 520 68 510 77Z"/></clipPath></defs><g clip-path="url(#lc-sf-heart-clip)"><rect x="468" y="0" width="84" height="80" fill="#ce1833"/><rect x="468" y="25" width="84" height="36" fill="#002868"/><rect x="468" y="37" width="84" height="12" fill="#fff"/><circle cx="506" cy="43" r="7.5" fill="#ffd700"/><path d="M518.99 35.5 A15 15 0 1 0 518.99 50.5 L512.5 46.75 A7.5 7.5 0 1 1 512.5 39.25 Z" fill="#bf0a30"/></g>';
+    brand.append(heart);
     const townLink=from(edition,/^Home$/,root);townLink.className='lc-sf-town';
     if(edition!=='Loving Colorado')townLink.append(document.createTextNode(' · A Loving Colorado community'));else townLink.textContent='Your statewide community network';
     const primary=el('nav','lc-sf-nav');primary.setAttribute('aria-label','Footer navigation');
@@ -414,7 +419,6 @@
       .lc-sf-split{display:grid;grid-template-columns:1fr .9fr;align-items:start;gap:28px}
       .lc-sf-left,.lc-sf-right{min-width:0}
       footer[data-lc-sponsor-footer] .lc-sf-brand{display:inline-block;color:#fff!important;font:700 clamp(24px,3vw,35px)/1.1 Georgia,serif;letter-spacing:-.035em}
-      .lc-sf-heart{color:#e04b5c;margin-left:3px}
       footer[data-lc-sponsor-footer] .lc-sf-town{display:block;color:#89d5d4!important;font-size:12px;font-weight:600;margin-top:5px;line-height:1.5}
       footer[data-lc-sponsor-footer] .lc-sf-nav{display:flex;flex-wrap:wrap;gap:4px 17px;position:static!important;background:none!important;border:0!important;padding:0!important;margin:12px 0 0!important;width:auto!important;max-width:none!important;min-height:0!important;box-shadow:none!important;font-size:13px;justify-content:flex-start}
       footer[data-lc-sponsor-footer] .lc-sf-nav a{display:inline-flex;align-items:center;padding:4px 0;color:#f8fcfd!important;line-height:1.4}
@@ -459,10 +463,8 @@
       footer[data-lc-sponsor-footer] .lc-sf-split{display:grid!important;grid-template-columns:1.1fr .9fr!important;gap:18px!important;align-items:start!important;margin:0!important;padding:0!important}
       footer[data-lc-sponsor-footer] .lc-sf-left,footer[data-lc-sponsor-footer] .lc-sf-right{display:block!important;border:0!important;margin:0!important;padding:0!important;min-width:0}
       footer[data-lc-sponsor-footer] .lc-sf-brand{font:700 clamp(25px,3vw,35px)/1.08 Georgia,serif!important;letter-spacing:-.035em!important;margin:0!important;padding:0!important}
-      footer[data-lc-sponsor-footer] .lc-sf-heart{margin:0 3px 0 1px;color:#db354a}
-      .lc-sf-flag{display:inline-block;width:23px;height:14px;position:relative;vertical-align:4px;margin-left:3px;background:linear-gradient(to bottom,#17497a 0 33%,#fff 33% 67%,#17497a 67%);border-radius:2px}
-      .lc-sf-flag::before{content:"";position:absolute;left:7px;top:2px;width:10px;height:10px;background:#c91b33;border-radius:50%}
-      .lc-sf-flag::after{content:"";position:absolute;left:10px;top:5px;width:5px;height:5px;background:#fbc739;border-radius:50%}
+      footer[data-lc-sponsor-footer] .lc-sf-brand{display:inline-flex!important;align-items:center;gap:.30em;max-width:100%;white-space:nowrap}
+      footer[data-lc-sponsor-footer] .lc-sf-heart{display:block;flex:0 0 auto;width:1.55em;height:1.48em;margin:0;overflow:visible}
       footer[data-lc-sponsor-footer] .lc-sf-town{font-size:13px!important;line-height:1.4!important;margin:6px 0 0!important;padding:0!important}
       footer[data-lc-sponsor-footer] .lc-sf-tag{display:block!important;font:700 17px/1.4 Georgia,serif!important;margin:10px 0 0!important;padding:0!important;color:#f3f7f8}
       footer[data-lc-sponsor-footer] .lc-sf-right{text-align:right!important}
