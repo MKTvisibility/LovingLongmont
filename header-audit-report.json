@@ -3,17 +3,17 @@
   "site": "longmont",
   "scanned": 258,
   "status_counts": {
-    "verified-static": 243,
+    "verified-static": 242,
     "non-community-template": 2,
     "excluded-archive": 1,
     "redirect": 10,
-    "approved-custom-masthead": 2
+    "approved-custom-masthead": 3
   },
   "themes": {
     "shopping": 20,
     "community": 35,
     "professional": 24,
-    "pets": 21,
+    "pets": 20,
     "food": 35,
     "history": 7,
     "arts": 30,
@@ -21,7 +21,7 @@
     "farm": 17,
     "photography": 2,
     "education": 1,
-    "custom-video": 2,
+    "custom-video": 3,
     "outdoors": 16,
     "wellness": 11,
     "auto": 5,
@@ -655,9 +655,8 @@
       "classification": "explicit-profile-tag"
     },
     "longmont-humane-society.html": {
-      "status": "verified-static",
-      "theme": "pets",
-      "classification": "profile-name"
+      "status": "approved-custom-masthead",
+      "theme": "custom-video"
     },
     "longmont-humane-veterinary-clinic.html": {
       "status": "verified-static",
