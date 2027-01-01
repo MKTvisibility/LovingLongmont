@@ -65,3 +65,5 @@ Restored confirmed profile indicators, owner-supplied farm description and visit
 2026-12-31 — Removed the support-local masthead emblem in `assets/headers/lc-support-local.js` and bumped the shared loader cache version. Existing town-name and footer flag-hearts preserved. Both scripts syntax-checked; live deployment to verify.
 
 2026-12-31 — Updated `assets/headers/lc-support-local.js` and `assets/network-navigation.js` for the approved bold editorial masthead and cache version. Both JavaScript files passed syntax validation. First public check showed cached previous version; verify deployed mobile/desktop masthead and unchanged photos after propagation.
+
+2026-12-31 — Corrected `NAV_VERSION` in `.github/scripts/community-masthead-audit.py` to match the approved teal-sweep header loader. Python syntax checked. The existing audit workflow will refresh eligible public HTML references across Loving Longmont; verify completed workflow and live desktop/mobile rendering separately from Loving Colorado.
