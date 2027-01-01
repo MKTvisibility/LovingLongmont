@@ -6,7 +6,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 VERSION = '20261229-static-four-panels-v2'
-NAV_VERSION = '20261231-bold-editorial-sweep'
+NAV_VERSION = '20261231-longmont-editorial-sweep-v2'
 THEMES = {
     'authors':('creative',0), 'arts':('creative',1), 'food':('creative',2), 'shopping':('creative',3),
     'professional':('services',0), 'trades':('services',1), 'wellness':('services',2), 'farm':('services',3),
@@ -312,7 +312,7 @@ def main():
             updated,item=transform(source,path,args.site,town_ids)
             if item['status'] in {'verified-static','approved-custom-masthead','approved-home-reference'}:
                 # Refresh shared navigation assets even on approved home/custom templates.
-                updated=re.sub(r'(src\s*=\s*["\'](?:[^"\']*/)?network-navigation\.js)(?:\?[^"\']*)?(["\'])',lambda m:m[1]+'?v='+NAV_VERSION+m[2],updated,flags=re.I)
+                updated=re.sub(r'(src\s*=\s*["\'](?:[^"\']*/)?(?:network-navigation|masthead)\.js)(?:\?[^"\']*)?(["\'])',lambda m:m[1]+'?v='+NAV_VERSION+m[2],updated,flags=re.I)
                 updated=re.sub(r'<link\b[^>]*data-lc-section-headings=["\']true["\'][^>]*>','',updated,flags=re.I)
 
                 if updated!=source:
