@@ -80,3 +80,5 @@ Append short, dated public-safe summaries of meaningful changes. Include relevan
 2026-12-31 — Town navigation wordmarks now use the approved Colorado flag-heart vector already used in the statewide banner/footer. Cap-height-aware sizing keeps the emblem slightly shorter than capitals without growing the existing line box. Business/video indicators are unchanged.
 
 2026-12-31 — Removed the duplicate flag-heart from the statewide support-local photo banner only. The white LovingColorado.org wordmark, slogan, imagery and layout remain; town-name and footer hearts are unchanged.
+
+2026-12-31 — Verified the live support-local banner displays the wordmark without a heart. Updated the shared navigation cache version on home pages and the existing masthead audit so public community pages pick up that change rather than cached scripts. No visual/content changes.
