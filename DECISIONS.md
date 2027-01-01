@@ -40,3 +40,5 @@ Public, durable technical decisions only. For each new entry record date, decisi
 2026-12-31 — Avoid repeated hearts: the statewide support-local banner now uses the LovingColorado.org wordmark alone, without an emblem. Keep the Colorado flag-heart beside town names and in the footer.
 
 2026-12-31 — Use bold editorial typography for the shared support-local masthead: prominent white Georgia LovingColorado.org wordmark, signature teal sweep beneath, and smaller two-line slogan. No heart in this banner; existing town-name and footer hearts remain.
+
+2026-12-31 — Loving Longmont is an independently maintained website, not a town page within Loving Colorado. Treat its releases, content updates, review and deployment checks separately; share approved brand treatments only as explicitly requested. Its local masthead audit must retain the approved bold editorial sweep asset version.
