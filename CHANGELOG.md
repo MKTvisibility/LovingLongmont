@@ -84,3 +84,5 @@ Append short, dated public-safe summaries of meaningful changes. Include relevan
 2026-12-31 — Verified the live support-local banner displays the wordmark without a heart. Updated the shared navigation cache version on home pages and the existing masthead audit so public community pages pick up that change rather than cached scripts. No visual/content changes.
 
 2026-12-31 — Approved bold editorial support-local masthead: larger white LovingColorado.org wordmark, teal signature sweep and smaller two-line slogan. Kept the existing imagery, desktop height, mobile stacking and banner exclusions; updated shared loader cache identifier and main entry pages.
+
+2026-12-31 — Fixed Longmont's independent masthead audit cache identifier, which had reverted the approved bold editorial sweep on the published HTML. Existing page classifications, imagery and custom showcases are unchanged.
