@@ -566,7 +566,7 @@
     const marks=document.querySelectorAll('header.lln-header :is(.lln-brand,.lln-wordmark,.wordmark) :is(.lln-heart,.heart)');
     if(!marks.length)return;
     const style=document.createElement('style');style.id='lc-town-wordmark-heart-style';
-    style.textContent=`header.lln-header :is(.lln-brand,.lln-wordmark,.wordmark) .lc-town-flag-heart{display:inline-block!important;box-sizing:content-box!important;font-size:inherit!important;line-height:0!important;width:.72em!important;height:.68em!important;width:1.02cap!important;height:.96cap!important;vertical-align:baseline!important;margin:0 .06em 0 .20em!important;padding:0!important;border:0!important;background:transparent url('/assets/colorado-flag-heart.svg?v=20261231') center/contain no-repeat!important;flex:none;overflow:hidden!important}`;
+    style.textContent=`header.lln-header :is(.lln-brand,.lln-wordmark,.wordmark) .lc-town-flag-heart{display:inline-block!important;box-sizing:content-box!important;font-size:inherit!important;line-height:0!important;width:.72em!important;height:.68em!important;width:1.02cap!important;height:.96cap!important;vertical-align:baseline!important;margin:0 .05em!important;padding:0!important;border:0!important;background:transparent url('/assets/colorado-flag-heart.svg?v=20261231') center/contain no-repeat!important;flex:none;overflow:hidden!important}`;
     if(!document.getElementById(style.id))document.head.append(style);
     marks.forEach(mark=>{
       mark.classList.add('lc-town-flag-heart');mark.textContent='';mark.setAttribute('aria-hidden','true');
@@ -577,6 +577,9 @@
         const prefix=node.textContent.match(/^\s*Loving(?=\s+\S)/i);
         if(!prefix)continue;
         const town=node.splitText(prefix[0].length);
+        // The same word space and margin on either side keeps the heart optically centered.
+        node.textContent=node.textContent.trimEnd()+' ';
+        town.textContent=' '+town.textContent.trimStart();
         node.parentNode.insertBefore(mark,town);
         wordmark.dataset.lcHeartBetween='true';
         break;
