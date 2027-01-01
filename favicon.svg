@@ -1,1 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><path fill="#c8102e" d="M32 58 7 33C-9 17 8 0 23 9c4 2 7 5 9 9 2-4 5-7 9-9 15-9 32 8 16 24Z"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 84 80">
+  <defs><clipPath id="heart"><path d="M42 77C32 68 0 47 0 27C0 7 27 1 42 20C57 1 84 7 84 27C84 47 52 68 42 77Z"/></clipPath></defs>
+  <g clip-path="url(#heart)">
+    <rect width="84" height="80" fill="#ce1833"/>
+    <rect y="22" width="84" height="42" fill="#002868"/>
+    <rect y="36" width="84" height="14" fill="#fff"/>
+    <path d="M47.124 36 A14 14 0 1 0 47.124 50 L41.062 46.5 A7 7 0 1 1 41.062 39.5Z" fill="#bf0a30"/>
+    <circle cx="35" cy="43" r="7" fill="#ffd700"/>
+  </g>
+</svg>

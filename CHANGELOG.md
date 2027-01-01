@@ -86,3 +86,5 @@ Append short, dated public-safe summaries of meaningful changes. Include relevan
 2026-12-31 — Approved bold editorial support-local masthead: larger white LovingColorado.org wordmark, teal signature sweep and smaller two-line slogan. Kept the existing imagery, desktop height, mobile stacking and banner exclusions; updated shared loader cache identifier and main entry pages.
 
 2026-12-31 — Fixed Longmont's independent masthead audit cache identifier, which had reverted the approved bold editorial sweep on the published HTML. Existing page classifications, imagery and custom showcases are unchanged.
+
+2027-01-01 — Replaced the solid-red browser favicon with the approved Colorado flag-heart vector; updated shared navigation favicon cache key and multi-size ICO fallback, and added explicit current links on main entry pages. No site layout or content changed.
