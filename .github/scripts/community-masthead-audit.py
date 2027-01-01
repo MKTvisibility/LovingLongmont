@@ -6,7 +6,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 VERSION = '20261229-static-four-panels-v2'
-NAV_VERSION = '20261231-heart-centered-cap-height-v3'
+NAV_VERSION = '20261231-bold-editorial-sweep'
 THEMES = {
     'authors':('creative',0), 'arts':('creative',1), 'food':('creative',2), 'shopping':('creative',3),
     'professional':('services',0), 'trades':('services',1), 'wellness':('services',2), 'farm':('services',3),
