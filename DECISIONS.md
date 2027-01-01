@@ -38,3 +38,5 @@ Public, durable technical decisions only. For each new entry record date, decisi
 2026-12-31 — Use the shared `assets/colorado-flag-heart.svg` next to each town name in the community navigation header; visible emblem should be slightly shorter than uppercase lettering. Use cap-relative sizing with em fallback and preserve line spacing; do not alter directory video indicators or browser favicon.
 
 2026-12-31 — Avoid repeated hearts: the statewide support-local banner now uses the LovingColorado.org wordmark alone, without an emblem. Keep the Colorado flag-heart beside town names and in the footer.
+
+2026-12-31 — Use bold editorial typography for the shared support-local masthead: prominent white Georgia LovingColorado.org wordmark, signature teal sweep beneath, and smaller two-line slogan. No heart in this banner; existing town-name and footer hearts remain.
