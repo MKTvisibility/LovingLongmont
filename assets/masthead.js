@@ -9,7 +9,7 @@
   const mast=document.querySelector('.mkt-network-community-mast,.community-mast,.ll-live-banner,.mkt-makers-header');
   if(!mast||mast.hidden||mast.getAttribute('aria-hidden')==='true'||!Array.from(mast.querySelectorAll('img,svg image')).some(node=>!node.closest('.mkt-mast-brand,.community-mast-brand,.colorado-communities-brand')))return;
   window.__lcSupportLocalLoader=true;
-  const script=document.createElement('script');script.src=new URL('headers/lc-support-local.js?v=20261230-approved',source).href;document.head.append(script);
+  const script=document.createElement('script');script.src=new URL('headers/lc-support-local.js?v=20261231-bold-editorial-sweep',source).href;document.head.append(script);
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
@@ -245,7 +245,7 @@ document.querySelectorAll('img[data-fallback]').forEach(im=>{if(im.complete&&!im
   if(!source||/\/(?:archive|archives|design-draft|backup)(?:\/|$)/i.test(location.pathname))return;
   if(!document.querySelector('header.lln-header')||document.querySelector('script[src*="network-navigation.js"]')||window.__mktNetworkNavigationLoaded)return;
   const script=document.createElement('script');
-  script.src=new URL('network-navigation.js?v=20261229-longmont-brand-sync',source).href;
+  script.src=new URL('network-navigation.js?v=20261231-longmont-editorial-sweep-v2',source).href;
   script.dataset.mktNetworkLoader='true';
   document.head.append(script);
 })();
