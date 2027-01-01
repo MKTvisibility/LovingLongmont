@@ -57,3 +57,5 @@ Restored confirmed profile indicators, owner-supplied farm description and visit
 
 ## 2026-12-31 — Footer identity
 - Shared public footer now uses the approved flag-heart vector and wider spacing in `assets/network-navigation.js`. No header, favicon, navigation or archived-page changes. JavaScript syntax checked. Check the deployed footer on desktop and mobile; existing shared-footer eligibility rules remain unchanged.
+
+2026-12-31 — Statewide support-local banner and compact footer now use the same `assets/colorado-flag-heart.svg`, with the corrected C and gold circle. `assets/headers/lc-support-local.js` and `assets/network-navigation.js` syntax checks passed; live desktop/mobile rendering to verify after deployment. Existing banner eligibility and archived/preview exclusions preserved.

@@ -74,3 +74,5 @@ Append short, dated public-safe summaries of meaningful changes. Include relevan
 
 ## 2026-12-31 — Shared footer logo
 - Replaced the separate red heart and Colorado flag in `assets/network-navigation.js` with the approved combined vector emblem and added wordmark spacing; retained footer links, slogan, partners and responsive layout. JavaScript syntax checked; published visual verification pending.
+
+2026-12-31 — Standardized the LovingColorado.org support-local masthead and footer on the same approved red-heart/Colorado-flag emblem. Correctly proportioned red C with an unbroken gold disk, no arrow; Georgia white wordmark and spacing. Preserved the slogan, photos, responsive banner layout and footer links. Both scripts passed JavaScript syntax validation.

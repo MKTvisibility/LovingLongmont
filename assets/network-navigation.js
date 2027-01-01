@@ -185,7 +185,7 @@
   const mast=document.querySelector('.mkt-network-community-mast,.community-mast,.ll-live-banner,.mkt-makers-header');
   if(!mast||mast.hidden||mast.getAttribute('aria-hidden')==='true'||!Array.from(mast.querySelectorAll('img,svg image')).some(node=>!node.closest('.mkt-mast-brand,.community-mast-brand,.colorado-communities-brand')))return;
   window.__lcSupportLocalLoader=true;
-  const script=document.createElement('script');script.src=new URL('headers/lc-support-local.js?v=20261230-org',source).href;document.head.append(script);
+  const script=document.createElement('script');script.src=new URL('headers/lc-support-local.js?v=20261231-flag-heart',source).href;document.head.append(script);
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
@@ -360,10 +360,8 @@
     ribbonInner.append(intro,link('Become a sponsor',root+'contact.html','lc-sf-sponsor-btn'));ribbon.append(ribbonInner);
     const inner=el('div','lc-sf-inner'),split=el('div','lc-sf-split'),left=el('div','lc-sf-left'),right=el('div','lc-sf-right');
     const brand=link('LovingColorado.org',root,'lc-sf-brand');
-    // Approved footer emblem: red heart with the Colorado flag across its center.
-    const heart=document.createElementNS('http://www.w3.org/2000/svg','svg');
-    heart.setAttribute('class','lc-sf-heart');heart.setAttribute('viewBox','468 0 84 80');heart.setAttribute('aria-hidden','true');heart.setAttribute('focusable','false');
-    heart.innerHTML='<defs><clipPath id="lc-sf-heart-clip"><path d="M510 77 C500 68 468 47 468 27 C468 7 495 1 510 20 C525 1 552 7 552 27 C552 47 520 68 510 77Z"/></clipPath></defs><g clip-path="url(#lc-sf-heart-clip)"><rect x="468" y="0" width="84" height="80" fill="#ce1833"/><rect x="468" y="25" width="84" height="36" fill="#002868"/><rect x="468" y="37" width="84" height="12" fill="#fff"/><circle cx="506" cy="43" r="7.5" fill="#ffd700"/><path d="M518.99 35.5 A15 15 0 1 0 518.99 50.5 L512.5 46.75 A7.5 7.5 0 1 1 512.5 39.25 Z" fill="#bf0a30"/></g>';
+    // The same approved flag-heart artwork is used in the statewide banner.
+    const heart=el('img','lc-sf-heart');heart.src='/assets/colorado-flag-heart.svg?v=20261231';heart.alt='';heart.setAttribute('aria-hidden','true');heart.width=84;heart.height=80;
     brand.append(heart);
     const townLink=from(edition,/^Home$/,root);townLink.className='lc-sf-town';
     if(edition!=='Loving Colorado')townLink.append(document.createTextNode(' · A Loving Colorado community'));else townLink.textContent='Your statewide community network';
@@ -464,7 +462,7 @@
       footer[data-lc-sponsor-footer] .lc-sf-left,footer[data-lc-sponsor-footer] .lc-sf-right{display:block!important;border:0!important;margin:0!important;padding:0!important;min-width:0}
       footer[data-lc-sponsor-footer] .lc-sf-brand{font:700 clamp(25px,3vw,35px)/1.08 Georgia,serif!important;letter-spacing:-.035em!important;margin:0!important;padding:0!important}
       footer[data-lc-sponsor-footer] .lc-sf-brand{display:inline-flex!important;align-items:center;gap:.30em;max-width:100%;white-space:nowrap}
-      footer[data-lc-sponsor-footer] .lc-sf-heart{display:block;flex:0 0 auto;width:1.55em;height:1.48em;margin:0;overflow:visible}
+      footer[data-lc-sponsor-footer] .lc-sf-heart{display:block;flex:0 0 auto;width:1.55em!important;height:1.48em!important;max-width:none!important;border:0!important;border-radius:0!important;object-fit:contain;margin:0!important}
       footer[data-lc-sponsor-footer] .lc-sf-town{font-size:13px!important;line-height:1.4!important;margin:6px 0 0!important;padding:0!important}
       footer[data-lc-sponsor-footer] .lc-sf-tag{display:block!important;font:700 17px/1.4 Georgia,serif!important;margin:10px 0 0!important;padding:0!important;color:#f3f7f8}
       footer[data-lc-sponsor-footer] .lc-sf-right{text-align:right!important}

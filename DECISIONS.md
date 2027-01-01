@@ -32,3 +32,5 @@ Public, durable technical decisions only. For each new entry record date, decisi
 
 ## 2026-12-31 — Approved Colorado flag heart footer identity
 - Keep the white Georgia-style LovingColorado.org wordmark on navy with additional spacing before the red heart. The heart has a blue–white–blue Colorado flag band across its center, a right-opening red C around a complete gold disk, and red top and bottom. The inline vector in `assets/network-navigation.js` is the approved reference for future logo exploration; do not change header or favicon without approval.
+
+2026-12-31 — Use `assets/colorado-flag-heart.svg` for the LovingColorado.org identity wherever the statewide masthead or shared footer shows the wordmark. Red heart top/bottom, horizontal blue/white/blue flag bands, correctly proportioned right-opening circular red C and complete gold disk; never add an arrow or cut the disk. Retain existing town wordmarks and favicon until separately approved.
