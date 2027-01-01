@@ -69,3 +69,5 @@ Restored confirmed profile indicators, owner-supplied farm description and visit
 2026-12-31 — Corrected `NAV_VERSION` in `.github/scripts/community-masthead-audit.py` to match the approved teal-sweep header loader. Python syntax checked. The existing audit workflow will refresh eligible public HTML references across Loving Longmont; verify completed workflow and live desktop/mobile rendering separately from Loving Colorado.
 
 2027-01-01 — Favicon-only change: existing approved flag-heart artwork reused as SVG and raster ICO; shared navigation selects the versioned icon and fallback. Main entry pages explicitly declare both. Verify published icons after deployment and browser cache refresh.
+
+2027-01-01 — Upgraded video profiles use the custom video scene immediately after navigation. Removed Longmont Humane Society's generic masthead; existing Longmont Public Media and Colorado Reptile Humane Society scenes retained. Updated masthead audit and instructions to preserve video-first structure. Confirm live deployment and responsive presentation after publication.

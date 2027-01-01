@@ -33,3 +33,7 @@ For all website pages and templates in this repository:
 ## 2026-12-30 — Network-wide public search
 - General search forms route title/topic queries to `https://lovingcolorado.org/search.html?q=…`; dedicated local directory/category filters remain local. Existing query links are handled without losing search terms. The centralized search includes this site's public sitemap pages. When adding/updating public content or a sitemap, refresh Loving Colorado's `assets/network-search-index.json` using the refresh script or equivalent verified metadata. Never index noindex, archive, private upgrade or preview pages.
 - Shared search routing syntax checked; use the central search to verify the published site after deployment.
+
+## Upgraded video profiles
+
+All upgraded video profiles and video-upgrade previews must place the bespoke, full-width video scene directly after the standard site navigation, before any generic community masthead, breadcrumbs, story or contact sections. Suppress the generic masthead using the custom scene class and `data-lc-custom-masthead="true"`; maintain the scene's custom artwork, readable text, existing video controls, and responsive mobile layout. Preserve noindex on previews and never publish a proposed upgrade as a live profile without approval. If no video has been supplied, retain the explicit placeholder in the proposed scene.
